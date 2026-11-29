@@ -36,12 +36,14 @@ The config file is generated on first launch at `BepInEx/config/com.kydldev.Carg
 | `General` / `Enable Repack` | `true` | Alt + Destroy turns a piece that was built from a cargo back into a cargo. |
 | `General` / `Enable Effects` | `true` | Play build dust, sound and the piece's break effect when packing. |
 | `General` / `Enable Key Hints` | `true` | Show the Pack cargo / Repack hints in the build-mode key hint bar. |
+| `General` / `PackPad` | `LT + LB + X` | Gamepad: hold LT and LB and press X to pack / unpack a cargo, in place of Ctrl + Alt + click. `None` = off. |
 | `General` / `Enable Cargo Tab` | `true` | Add the Cargos tab to the build menu. Needs a game restart. |
 | `General` / `Weight multiplier` | `1` | Cargo weight = weight of its contents x this value. Needs a game restart. |
 | `Containers` / `Range` | `20` | Radius in metres to search for chests when packing. `0` turns CargoToGo's own search off. |
 | `Containers` / `UseAzuCraftyBoxes` | `true` | Also pack from containers reached by AzuCraftyBoxes, if installed. Needs `Enable Containers`. |
 | `Containers` / `ContainersFirst` | `true` | Take materials from chests before your inventory. |
 | `Repack` / `AnyPiece` | `false` | Alt + Destroy returns a cargo even for pieces that were not built from one. |
+| `Repack` / `AltPad` | `LT + LB + Y` | Gamepad: hold LT, LB and Y in place of Alt for repacking. `None` = off. |
 | `DebugLog` / `Enable` | `false` | Also write DEBUG lines to the BepInEx log. |
 
 ## Multiplayer

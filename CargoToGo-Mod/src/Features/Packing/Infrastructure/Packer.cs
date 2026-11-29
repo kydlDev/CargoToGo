@@ -15,10 +15,10 @@ internal static class Packer
 {
     public const string BuiltFromCargoKey = "CC_FromCargo";
 
-    public static bool Alt { get { return ZInput.GetKey(KeyCode.LeftAlt, false) || ZInput.GetKey(KeyCode.RightAlt, false); } }
+    public static bool Alt { get { return ZInput.GetKey(KeyCode.LeftAlt, false) || ZInput.GetKey(KeyCode.RightAlt, false) || ModSettings.AltPad.Held(); } }
     public static bool Ctrl { get { return ZInput.GetKey(KeyCode.LeftControl, false) || ZInput.GetKey(KeyCode.RightControl, false); } }
     /// <summary>Ctrl + Alt: the "pack a cargo" modifier (used together with left click).</summary>
-    public static bool PackChord { get { return Alt && Ctrl; } }
+    public static bool PackChord { get { return (Alt && Ctrl) || ModSettings.PackPad.Held(); } }
 
     private static readonly MethodInfo CheckAccess = AccessTools.Method(typeof(Container), "CheckAccess");
     private static int _cacheFrame = -1;

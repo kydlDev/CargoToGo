@@ -2,15 +2,30 @@
 
 ## 2.0.2
 
-- Changed: needs KydlCore 1.2.0 or newer; Jotunn is no longer needed (the version check on joining a server comes from KydlCore, as before: only when both sides have the mod the versions must match).
-- Changed: much more detailed debug log (`[DebugLog] Enable`): every step says what it did and with which values, every early stop says why, and frequent lines are throttled so the log stays readable.
-- Changed: when CargoToGo stops you from dropping a cargo, KydlCore's flight recorder keeps where you were and how many cargos you carried, so a bug report after a problem shows what happened.
-- Docs: the README is shorter; the how-to and troubleshooting answers are now in the mod's FAQ (14 questions).
-- Fixed: the README listed the old setting names; it now shows the `[General] Enable ...` names the config file uses since 2.0.1.
+### New
+- Gamepad support
+  - Hold LT + LB and press X to pack / unpack a cargo (`[General] PackPad`, in place of Ctrl + Alt + click).
+  - Hold LT + LB + Y in place of Alt to repack (`[Repack] AltPad`).
+  - Both are changeable, `None` = off. Controller support is offered, but it has not been tested with a real controller yet (only with simulated button presses in the test lab).
+
+### Changed
+- Needs KydlCore 1.2.0 or newer; Jotunn is no longer needed (the version check on joining a server comes from KydlCore, as before: only when both sides have the mod the versions must match).
+- Debug log (`[DebugLog] Enable`): much more detailed. Every step says what it did and with which values, every early stop says why, and frequent lines are throttled so the log stays readable.
+- When CargoToGo stops you from dropping a cargo, KydlCore's flight recorder keeps where you were and how many cargos you carried, so a bug report after a problem shows what happened.
+
+### Fixed
+- The README listed the old setting names; it now shows the `[General] Enable ...` names the config file uses since 2.0.1.
+
+### Docs
+- The README is shorter; the how-to and troubleshooting answers are now in the mod's FAQ (15 questions, with the gamepad one).
 
 ### Testing
-- Unit tests: 27 passed. Integration tests: 49 passed (including the new logging, diagnostics and FAQ rule tests).
-- In game with DrakesTestLab: the full suite of 6 tests on this build, all green (2026-11-26, run t116-ctg), with all KydlDev mods loaded; no errors and no warnings from CargoToGo.
+- Unit tests: 27 passed. Integration tests: 48 passed.
+- Property-based tests (FsCheck, included in the unit tests above): 7 property checks with generated inputs.
+- Coverage of the testable code: 100%. Mutation testing (Stryker): 100% of the mutants are caught by the tests.
+- Performance benchmarks (BenchmarkDotNet): 4.
+- Static analysis (SonarQube): no Medium or High issues.
+- In game with DrakesTestLab: the full suite of 7 tests per run, run 3 times in a row on the release build, all green (the release requirement).
 
 ## 2.0.1
 

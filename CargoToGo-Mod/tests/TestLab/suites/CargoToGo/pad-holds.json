@@ -1,0 +1,43 @@
+{
+  "name": "pad-holds",
+  "description": "KydlCore D-177: the gamepad holds (PackPad LT+LB+X = Ctrl+Alt, AltPad LT+LB+Y = Alt) are bound and listed, and idle frames read them without an error. A real hold needs a controller: offered, not tested with a real controller.",
+  "timeout": 60,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "CargoToGo.arena",
+      "contains": "arena at"
+    },
+    {
+      "do": "hook",
+      "name": "kc.padCombos",
+      "contains": "General/PackPad",
+      "label": "the pack hold is bound and listed"
+    },
+    {
+      "do": "hook",
+      "name": "kc.padCombos",
+      "contains": "Repack/AltPad",
+      "label": "the Alt hold is bound and listed"
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "CargoToGo"
+    }
+  ]
+}

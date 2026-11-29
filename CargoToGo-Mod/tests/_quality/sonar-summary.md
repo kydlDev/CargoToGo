@@ -1,6 +1,6 @@
 ﻿# SonarQube CargoToGo - OK (Medium/High impact issues: 0; Sonar server gate: OK)
 
-Run 2026-11-28 00:30:01, http://localhost:9000/dashboard?id=CargoToGo
+Run 2026-11-29 15:06:25, http://localhost:9000/dashboard?id=CargoToGo
 
 | Measure | Value |
 |---|---|
@@ -10,7 +10,7 @@ Run 2026-11-28 00:30:01, http://localhost:9000/dashboard?id=CargoToGo
 | coverage | 84.5 |
 | duplicated_lines_density | 0.0 |
 | line_coverage | 100.0 |
-| ncloc | 2213 |
+| ncloc | 2216 |
 | reliability_rating | 1.0 |
 | security_hotspots | 0 |
 | security_rating | 1.0 |

@@ -21,6 +21,8 @@ internal static class ModSettings
     public static ConfigEntry<bool> PackInWorld;
     public static ConfigEntry<bool> Repack;
     public static ConfigEntry<bool> AltDestroyAnyPiece;
+    /// Gamepad holds (KydlCore D-177): PackPad = Ctrl+Alt, AltPad = Alt. Hold LT + LB and keep a face button held. "None" = off.
+    public static KyPadCombo PackPad, AltPad;
     public static ConfigEntry<bool> PackEffects;
     public static ConfigEntry<bool> ShowKeyHints;
     public static ConfigEntry<bool> ShowCargoTab;
@@ -85,6 +87,8 @@ internal static class ModSettings
 
         PackInWorld = c.Bind("General", "Enable Pack In World", Old(c, "PackInWorld", "Enable"), "Ctrl+Alt + left click with a piece selected (in the world) packs a cargo instead of placing the piece.");
         Repack = c.Bind("General", "Enable Repack", Old(c, "Repack", "Enable"), "ALT + destroy turns a piece that was built from a cargo back into a cargo.");
+        PackPad = KyPadCombo.Bind(c, "General", "PackPad", "JoyLTrigger+JoyLBumper+JoyButtonX", "Gamepad: hold LT + LB + X while you place / destroy, the same as holding Ctrl + Alt (pack a piece into a cargo, unpack a cargo).");
+        AltPad = KyPadCombo.Bind(c, "Repack", "AltPad", "JoyLTrigger+JoyLBumper+JoyButtonY", "Gamepad: hold LT + LB + Y, the same as holding Alt (destroying a piece returns a cargo).");
         AltDestroyAnyPiece = c.Bind("Repack", "AnyPiece", false, "ALT + destroy returns a cargo even for pieces that were not built from a cargo.");
         PackEffects = c.Bind("General", "Enable Effects", Old(c, "Effects", "Enable"), "Play build dust / sound / the piece's break effect when a cargo is packed.");
         ShowKeyHints = c.Bind("General", "Enable Key Hints", Old(c, "KeyHints", "Enable"), "Show the Pack cargo / Repack shortcuts in the build-mode key hint bar (keyboard only).");
