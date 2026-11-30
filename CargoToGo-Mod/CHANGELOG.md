@@ -14,6 +14,7 @@
 - When CargoToGo stops you from dropping a cargo, KydlCore's flight recorder keeps where you were and how many cargos you carried, so a bug report after a problem shows what happened.
 
 ### Fixed
+- The debug log no longer warns about a missing "CargoCrate" prefab on every start (the mod uses the stone item as the cargo base, as designed; the line is now a plain debug note).
 - The README listed the old setting names; it now shows the `[General] Enable ...` names the config file uses since 2.0.1.
 
 ### Docs

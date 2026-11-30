@@ -47,7 +47,7 @@ internal static class CargoFactory
         }
         if (basePrefab == null) basePrefab = fallback;
         if (basePrefab == null) { ModLog.Error("Neither 'CargoCrate' nor 'Stone' found in ObjectDB (" + existingCargo.Count + " cargo prefabs seen); no cargo items were registered."); return; }
-        if (basePrefab.name != "CargoCrate") ModLog.Warn("Prefab 'CargoCrate' not found, using '" + basePrefab.name + "' as the cargo base.");
+        if (basePrefab.name != "CargoCrate") ModLog.Verbose("CargoFactory.Ensure: cargo base is '" + basePrefab.name + "' (no inventory item named 'CargoCrate' in the ObjectDB; the cart crate is a world object, not an item)");
 
         var added = 0;
         RestrictedCount = 0;
