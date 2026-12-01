@@ -10,7 +10,7 @@ namespace CargoToGo.Bootstrap;
 [BepInPlugin(ModGuid, ModName, ModVersion)]
 [BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.2.0")]
 [BepInDependency(AzuCompat.Guid, BepInDependency.DependencyFlags.SoftDependency)]
-// Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly; no Jotunn - MIGRATION_PLAN part 0).
+// Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly - MIGRATION_PLAN part 0).
 public class CargoToGoPlugin : BaseUnityPlugin
 {
     public const string ModGuid = "com.kydldev.CargoToGo";   // also the config file name: com.kydldev.CargoToGo.cfg
