@@ -4,7 +4,7 @@
     "requireMods":  [
                         {
                             "guid":  "com.kydldev.CargoToGo",
-                            "minVersion":  "2.0.2"
+                            "minVersion":  "2.0.3"
                         },
                         {
                             "guid":  "com.kydldev.KydlCore",
