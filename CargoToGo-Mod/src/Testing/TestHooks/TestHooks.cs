@@ -171,6 +171,61 @@ internal static class TestHooks
         return "gave " + n + " stack(s)";
     }
 
+    /// <summary>
+    ///     Puts the materials of the piece into the storage of a tagged object (a chest, a cart, a ship: the Container
+    ///     may sit on a child). Expected outcome: "stored N stack(s)".
+    /// </summary>
+    [TestHook("CargoToGo.materialsInto")]
+    private static string MaterialsInto(string piece, GameObject target)
+    {
+        Piece pc = PieceByName(piece);
+        Container c = target != null ? target.GetComponentInChildren<Container>() : null;
+        if (pc == null || pc.m_resources == null || c == null || c.GetInventory() == null)
+        {
+            return "no piece / storage: piece=" + piece + ", target=" + target;
+        }
+
+        PackSources.ViewOf(c).ClaimOwnership();
+        int n = 0;
+        foreach (Piece.Requirement r in pc.m_resources)
+        {
+            if (r.m_resItem == null || r.m_amount <= 0)
+            {
+                continue;
+            }
+
+            ItemDrop.ItemData d = r.m_resItem.m_itemData.Clone();
+            d.m_dropPrefab = r.m_resItem.gameObject;
+            d.m_stack = r.m_amount;
+            d.m_quality = 1;
+            if (c.GetInventory().AddItem(d))
+            {
+                n++;
+            }
+        }
+
+        return "stored " + n + " stack(s)";
+    }
+
+    /// <summary>Items (all stacks added up) in the storage of a tagged object; -1 when it has no storage.</summary>
+    [TestHook("CargoToGo.storageItems")]
+    private static int StorageItems(GameObject target)
+    {
+        Container c = target != null ? target.GetComponentInChildren<Container>() : null;
+        if (c == null || c.GetInventory() == null)
+        {
+            return -1;
+        }
+
+        int n = 0;
+        foreach (ItemDrop.ItemData d in c.GetInventory().GetAllItems())
+        {
+            n += d.m_stack;
+        }
+
+        return n;
+    }
+
     /// <summary>How many of an item (prefab name) the player's inventory holds.</summary>
     [TestHook("CargoToGo.itemCount")]
     private static int ItemCount(string prefab)

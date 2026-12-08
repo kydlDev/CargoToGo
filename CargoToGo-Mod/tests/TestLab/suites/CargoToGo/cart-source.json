@@ -1,0 +1,21 @@
+{
+  "name": "cart-source",
+  "description": "2.1.0: a cart in range is a material source - its storage hands the materials to the cargo (Container on a child, data on the cart's ZNetView)",
+  "timeout": 90,
+  "steps": [
+    { "do": "hook", "name": "CargoToGo.arena", "contains": "arena at" },
+    { "do": "spawn", "prefab": "Cart", "dz": 5, "as": "cart" },
+    { "do": "wait", "seconds": 1 },
+    { "do": "hook", "name": "CargoToGo.materialsInto", "args": { "piece": "wood_floor", "target": "cart" }, "contains": "stored", "label": "materials are in the cart", "stop": true },
+    { "do": "hook", "name": "CargoToGo.itemCount", "args": { "prefab": "Wood" }, "expect": 0, "label": "the player carries no wood" },
+    { "do": "hook", "name": "CargoToGo.pack", "args": { "piece": "wood_floor" }, "expect": true, "label": "packing takes the cart's materials" },
+    { "do": "hook", "name": "CargoToGo.cargoCount", "args": { "piece": "wood_floor" }, "expect": 1 },
+    { "do": "hook", "name": "CargoToGo.storageItems", "args": { "target": "cart" }, "expect": 0, "label": "the cart is empty now" },
+    { "do": "destroy", "target": "cart" },
+    { "do": "console", "command": "killall" }
+  ],
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    { "check": "noErrors", "source": "CargoToGo" }
+  ]
+}

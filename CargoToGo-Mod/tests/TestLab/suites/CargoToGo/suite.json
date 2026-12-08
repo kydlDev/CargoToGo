@@ -105,6 +105,8 @@
                   "pack-unpack",
                   "cargo-stays-in-inventory",
                   "death-gravestone",
-                  "pad-holds"
+                  "pad-holds",
+              "cart-source",
+              "cart-source-off"
               ]
 }

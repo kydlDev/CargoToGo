@@ -1,0 +1,22 @@
+{
+  "name": "cart-source-off",
+  "description": "2.1.0: with [Containers] IncludeCartsAndShips off, a cart's storage is not a material source (packing fails, the cart keeps everything)",
+  "timeout": 90,
+  "steps": [
+    { "do": "hook", "name": "CargoToGo.arena", "contains": "arena at" },
+    { "do": "setConfig", "values": { "Containers/IncludeCartsAndShips": false } },
+    { "do": "spawn", "prefab": "Cart", "dz": 5, "as": "cart" },
+    { "do": "wait", "seconds": 1 },
+    { "do": "hook", "name": "CargoToGo.materialsInto", "args": { "piece": "wood_floor", "target": "cart" }, "contains": "stored", "label": "materials are in the cart", "stop": true },
+    { "do": "hook", "name": "CargoToGo.storageItems", "args": { "target": "cart" }, "expect": 2, "label": "wood_floor costs 2 wood" },
+    { "do": "hook", "name": "CargoToGo.pack", "args": { "piece": "wood_floor" }, "expect": false, "label": "the cart is not a source with the setting off" },
+    { "do": "hook", "name": "CargoToGo.cargoCount", "args": { "piece": "wood_floor" }, "expect": 0 },
+    { "do": "hook", "name": "CargoToGo.storageItems", "args": { "target": "cart" }, "expect": 2, "label": "the cart keeps its materials" },
+    { "do": "destroy", "target": "cart" },
+    { "do": "console", "command": "killall" }
+  ],
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    { "check": "noErrors", "source": "CargoToGo" }
+  ]
+}
