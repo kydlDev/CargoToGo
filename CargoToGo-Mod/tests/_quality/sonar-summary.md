@@ -1,25 +1,24 @@
-# SonarQube CargoToGo - ERROR (Medium/High impact issues: 1; Sonar server gate: ERROR)
+# SonarQube CargoToGo - OK (Medium/High impact issues: 0; Sonar server gate: ERROR)
 
-Run 2026-12-08 11:44:26, http://localhost:9000/dashboard?id=CargoToGo
+Run 2026-12-08 11:47:11, http://localhost:9000/dashboard?id=CargoToGo
 
 | Measure | Value |
 |---|---|
 | branch_coverage | 88.9 |
 | bugs | 0 |
-| code_smells | 71 |
+| code_smells | 70 |
 | coverage | 85.6 |
 | duplicated_lines_density | 3.0 |
 | line_coverage | 84.2 |
-| ncloc | 4927 |
+| ncloc | 4930 |
 | reliability_rating | 1.0 |
 | security_hotspots | 0 |
 | security_rating | 1.0 |
 | sqale_rating | 1.0 |
 | vulnerabilities | 0 |
 
-## Open issues (71), most severe first
+## Open issues (70), most severe first
 
-- [CRITICAL CODE_SMELL] CargoToGo : - Provide an 'AssemblyVersion' attribute for assembly 'CargoToGo'. (csharpsquid:S3904)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Features/Packing/Domain/PackPlan.cs :122 - Loops should be simplified using the "Where" LINQ method (csharpsquid:S3267)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Features/Packing/Infrastructure/Rules.cs :47 - Extract this nested code block into a separate method. (csharpsquid:S1199)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/CargoRulesPatches.cs :236 - Rename class 'Hum_Use' to match pascal case naming rules, consider using 'HumUse'. (csharpsquid:S101)
