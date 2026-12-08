@@ -1,3 +1,5 @@
+// PackPlan.cs - the game-free rules of a cargo: splitting a requirement over the sources.
+
 using System;
 using CargoToGo.Core;
 
@@ -14,7 +16,7 @@ internal static class PackPlan
     ///     Result[i] is what to take from source i: never more than it has, earlier sources first, sum = min(wanted,
     ///     total available). Negative counts count as 0; wanted &lt;= 0 takes nothing.
     /// </summary>
-    public static int[] Allocate(int[] available, int wanted)
+    internal static int[] Allocate(int[] available, int wanted)
     {
         if (RuleLog.IsOn())
         {
@@ -57,7 +59,7 @@ internal static class PackPlan
     /// <summary>
     ///     True when the sources together hold at least <paramref name="wanted" />. wanted &lt;= 0 is always covered.
     /// </summary>
-    public static bool Covers(int[] available, int wanted)
+    internal static bool Covers(int[] available, int wanted)
     {
         if (RuleLog.IsOn())
         {
@@ -121,7 +123,7 @@ internal static class PackPlan
     /// <summary>
     ///     How much of a requirement could not be taken: wanted minus what was really removed (never negative).
     /// </summary>
-    public static int Shortfall(int wanted, int[] took)
+    internal static int Shortfall(int wanted, int[] took)
     {
         if (RuleLog.IsOn())
         {
@@ -158,11 +160,11 @@ internal static class PackPlan
 /// </summary>
 internal static class CargoNames
 {
-    public const string PrefabPrefix = "CC_Cargo_";
-    public const string NamePrefix = "Cargo: ";
+    internal const string PrefabPrefix = "CC_Cargo_";
+    internal const string NamePrefix = "Cargo: ";
 
     /// <summary>The cargo item prefab name for a piece prefab name.</summary>
-    public static string CargoFor(string piecePrefab)
+    internal static string CargoFor(string piecePrefab)
     {
         if (RuleLog.IsOn())
         {
@@ -183,7 +185,7 @@ internal static class CargoNames
     /// <summary>
     ///     True for a name that is a cargo prefab of some piece (the prefix alone, with no piece, is not).
     /// </summary>
-    public static bool IsCargo(string prefabName)
+    internal static bool IsCargo(string prefabName)
     {
         if (RuleLog.IsOn())
         {
@@ -203,7 +205,7 @@ internal static class CargoNames
     }
 
     /// <summary>The piece prefab a cargo prefab name stands for, or null when the name is not a cargo.</summary>
-    public static string PieceOf(string cargoPrefab)
+    internal static string PieceOf(string cargoPrefab)
     {
         if (RuleLog.IsOn())
         {

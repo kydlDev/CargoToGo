@@ -1,3 +1,5 @@
+// KeyHintUi.cs - builds the Pack cargo / Repack hints in the build-mode key hint bar.
+
 using System;
 using System.Collections.Generic;
 using CargoToGo.Configuration;
@@ -18,12 +20,12 @@ namespace CargoToGo.Features.KeyHints.Infrastructure;
 internal static class KeyHintUi
 {
     private static global::KeyHints _builtFor;
-    private static GameObject _row, _packHint, _repackHint;
+    private static GameObject _row, _packHint;
     private static TMP_Text _packKey, _repackKey;
     private static bool _disabled;
     private static int _lastRefresh;
 
-    public static void Tick(global::KeyHints kh)
+    internal static void Tick(global::KeyHints kh)
     {
         if (_disabled || kh == null)
         {
@@ -128,8 +130,7 @@ internal static class KeyHintUi
     {
         GameObject bh = kh.m_buildHints;
         TMP_Text label = null, key = null;
-        Transform tpl = FindHintRoot(bh.transform);
-        if (tpl != null)
+        if (TryFindHintRoot(bh.transform, out Transform tpl))
         {
             var t = new List<TMP_Text>(tpl.GetComponentsInChildren<TMP_Text>(false));
             if (t.Count != 2)
@@ -214,7 +215,7 @@ internal static class KeyHintUi
 
         var style = new HintStyle(label, key, labelSize, keySize, chipImg);
         _packHint = AddHint("Pack", style, "Pack cargo", PackKeys(), out _packKey);
-        _repackHint = AddHint("Repack", style, "Repack", RepackKeys(), out _repackKey);
+        _ = AddHint("Repack", style, "Repack", RepackKeys(), out _repackKey);
         _builtFor = kh;
         ModLog.Info("Key hint bar: added Pack/Repack hints (font " + labelSize + "/" + keySize + ")" + (tpl != null
             ? " (style copied from '" + tpl.name + "')."
@@ -222,11 +223,13 @@ internal static class KeyHintUi
         return true;
     }
 
-    private static Transform FindHintRoot(Transform root)
+    // A Transform enumerates its children, so a null return reads as a null collection (S1168): the hint root comes
+    // back through an out parameter instead.
+    private static bool TryFindHintRoot(Transform root, out Transform found)
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"KeyHintUi.FindHintRoot(root={root})");
+            ModLog.Verbose($"KeyHintUi.TryFindHintRoot(root={root})");
         }
 
         // Breadth-first walk (List + index instead of Queue<T>, which fails to resolve against the game reference set).
@@ -246,13 +249,13 @@ internal static class KeyHintUi
 
             if (t.GetComponentsInChildren<TMP_Text>(false).Length == 2)
             {
-                Transform returnedAt127 = t;
+                found = t;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"KeyHintUi.FindHintRoot: returns {returnedAt127} (line 127)");
+                    ModLog.Verbose($"KeyHintUi.TryFindHintRoot: returns true, found {found}");
                 }
 
-                return returnedAt127;
+                return true;
             }
 
             foreach (Transform c in t)
@@ -261,14 +264,13 @@ internal static class KeyHintUi
             }
         }
 
+        found = null;
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"KeyHintUi.FindHintRoot: returns null (line 130) - inputs (root={root})");
-            }
-
-            return null;
+            ModLog.Verbose($"KeyHintUi.TryFindHintRoot: returns false, no hint with two texts under {root}");
         }
+
+        return false;
     }
 
     private static GameObject AddHint(string name, HintStyle style, string labelText, string keyText,
@@ -276,7 +278,7 @@ internal static class KeyHintUi
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"HintStyle.AddHint(name={name}, style={style}, labelText={labelText}, keyText={keyText})");
+            ModLog.Verbose($"KeyHintUi.AddHint(name={name}, style={style}, labelText={labelText}, keyText={keyText})");
         }
 
         TMP_Text labelStyle = style.LabelStyle;
@@ -321,7 +323,7 @@ internal static class KeyHintUi
             GameObject returnedAt180 = hint;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"HintStyle.AddHint: returns {returnedAt180} (line 180)");
+                ModLog.Verbose($"KeyHintUi.AddHint: returns {returnedAt180} (line 180)");
             }
 
             return returnedAt180;
@@ -341,7 +343,7 @@ internal static class KeyHintUi
                 float returnedAt191 = ti.characterInfo[0].pointSize;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"HintStyle.EffectiveSize: returns {returnedAt191} (line 191)");
+                    ModLog.Verbose($"KeyHintUi.EffectiveSize: returns {returnedAt191} (line 191)");
                 }
 
                 return returnedAt191;
@@ -359,7 +361,7 @@ internal static class KeyHintUi
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"HintStyle.NewObj(name={name}, parent={parent})");
+            ModLog.Verbose($"KeyHintUi.NewObj(name={name}, parent={parent})");
         }
 
         var go = new GameObject(name, typeof(RectTransform));
@@ -369,7 +371,7 @@ internal static class KeyHintUi
             GameObject returnedAt203 = go;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"HintStyle.NewObj: returns {returnedAt203} (line 203)");
+                ModLog.Verbose($"KeyHintUi.NewObj: returns {returnedAt203} (line 203)");
             }
 
             return returnedAt203;
@@ -380,7 +382,7 @@ internal static class KeyHintUi
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"HintStyle.Spacer(parent={parent}, width={width})");
+            ModLog.Verbose($"KeyHintUi.Spacer(parent={parent}, width={width})");
         }
 
         GameObject s = NewObj("Spacer", parent);
@@ -392,7 +394,7 @@ internal static class KeyHintUi
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"HintStyle.NewText(name={name}, parent={parent}, style={style}, size={size})");
+            ModLog.Verbose($"KeyHintUi.NewText(name={name}, parent={parent}, style={style}, size={size})");
         }
 
         GameObject go = NewObj(name, parent);
@@ -412,7 +414,7 @@ internal static class KeyHintUi
             TextMeshProUGUI returnedAt230 = t;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"HintStyle.NewText: returns {returnedAt230} (line 230)");
+                ModLog.Verbose($"KeyHintUi.NewText: returns {returnedAt230} (line 230)");
             }
 
             return returnedAt230;
@@ -425,7 +427,7 @@ internal static class KeyHintUi
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"HintStyle.Position(buildHints={buildHints})");
+            ModLog.Verbose($"KeyHintUi.Position(buildHints={buildHints})");
         }
 
         TMP_Text[] texts = buildHints.GetComponentsInChildren<TMP_Text>(false);
@@ -433,7 +435,7 @@ internal static class KeyHintUi
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"HintStyle.Position: returns (line 239) - inputs (buildHints={buildHints})");
+                ModLog.Verbose($"KeyHintUi.Position: returns (line 239) - inputs (buildHints={buildHints})");
             }
 
             return;
@@ -473,7 +475,7 @@ internal static class KeyHintUi
                         string returnedAt266 = s;
                         if (RuleLog.IsOn())
                         {
-                            ModLog.Verbose($"HintStyle.BoundKey: returns {returnedAt266} (line 266)");
+                            ModLog.Verbose($"KeyHintUi.BoundKey: returns {returnedAt266} (line 266)");
                         }
 
                         return returnedAt266;
@@ -515,8 +517,8 @@ internal static class KeyHintUi
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("HintStyle.RefreshKeys", 2d,
-                $"HintStyle.RefreshKeys: pack '{PackKeys()}', repack '{RepackKeys()}'");
+            ModLog.Every("KeyHintUi.RefreshKeys", 2d,
+                $"KeyHintUi.RefreshKeys: pack '{PackKeys()}', repack '{RepackKeys()}'");
         }
 
         string a = PackKeys();
@@ -547,7 +549,7 @@ internal static class KeyHintUi
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"HintStyle.Walk: returns (line 294) - inputs (t={t}, depth={depth}, lines={lines})");
+                ModLog.Verbose($"KeyHintUi.Walk: returns (line 294) - inputs (t={t}, depth={depth}, lines={lines})");
             }
 
             return;
@@ -575,7 +577,7 @@ internal static class KeyHintUi
     /// <summary>
     ///     How a hint looks: the text styles copied from the game's own hints, their sizes and the chip background.
     /// </summary>
-    private readonly struct HintStyle
+    private sealed class HintStyle
     {
         internal HintStyle(TMP_Text labelStyle, TMP_Text keyStyle, float labelSize, float keySize, Image chipImg)
         {

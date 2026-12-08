@@ -1,3 +1,5 @@
+// DiagnosticsRulesTests.cs - tests of the diagnostics rules (PROJECT_RULES 28) on the sources.
+
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,5 @@
+// LoggingRulesTests.cs - tests of the logging rules (PROJECT_RULES 8 / 38) on the sources.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

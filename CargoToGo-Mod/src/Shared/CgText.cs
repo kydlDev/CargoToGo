@@ -1,3 +1,5 @@
+// CgText.cs - all player-facing texts of CargoToGo (English).
+
 using System.Collections.Generic;
 
 namespace CargoToGo.Shared;
@@ -8,7 +10,7 @@ namespace CargoToGo.Shared;
 /// </summary>
 internal static class CgText
 {
-    public static readonly Dictionary<string, string> En = new()
+    internal static readonly Dictionary<string, string> En = new()
     {
         { "cg_cant_pack", "This piece can't be packed into a cargo." },
         { "cg_no_slot", "No free inventory slot for a cargo." },

@@ -1,3 +1,5 @@
+// CargoRegistrationPatches.cs - Harmony patches that register the cargo items with ObjectDB and ZNetScene.
+
 using System;
 using CargoToGo.Features.Packing.Infrastructure;
 using HarmonyLib;
@@ -12,7 +14,7 @@ namespace CargoToGo.Integrations.Harmony;
 [HarmonyPriority(Priority.Last)]
 internal static class ObjectDB_Awake
 {
-    private static void Postfix(ObjectDB __instance)
+    internal static void Postfix(ObjectDB __instance)
     {
         try
         {
@@ -29,7 +31,7 @@ internal static class ObjectDB_Awake
 [HarmonyPriority(Priority.Last)]
 internal static class ObjectDB_Copy
 {
-    private static void Postfix(ObjectDB __instance)
+    internal static void Postfix(ObjectDB __instance)
     {
         try
         {
@@ -47,7 +49,7 @@ internal static class ObjectDB_Copy
 [HarmonyPriority(Priority.Last)]
 internal static class ZNetScene_Awake
 {
-    private static void Postfix()
+    internal static void Postfix()
     {
         try
         {

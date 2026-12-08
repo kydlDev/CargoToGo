@@ -1,3 +1,5 @@
+// GravestonePatches.cs - Harmony patches that move cargos to the gravestone and back.
+
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -19,7 +21,7 @@ namespace CargoToGo.Integrations.Harmony;
 [HarmonyPatch]
 internal static class Inv_Load_Allow
 {
-    private static IEnumerable<MethodBase> TargetMethods()
+    internal static IEnumerable<MethodBase> TargetMethods()
     {
         var found = AccessTools.GetDeclaredMethods(typeof(Inventory)).Where(m => m.Name == "Load").Cast<MethodBase>()
             .ToList();
@@ -31,7 +33,7 @@ internal static class Inv_Load_Allow
         return found;
     }
 
-    private static bool Prepare()
+    internal static bool Prepare()
     {
         int n = TargetMethods().Count();
         if (n > 0)
@@ -50,7 +52,7 @@ internal static class Inv_Load_Allow
         return false;
     }
 
-    private static void Prefix(out bool __state)
+    internal static void Prefix(out bool __state)
     {
         Rules.AllowDepth++;
         __state = true;
@@ -62,7 +64,7 @@ internal static class Inv_Load_Allow
     }
 
     // Finalizer, not Postfix: runs even if Load throws, so the rule can never stay switched off.
-    private static void Finalizer(bool __state)
+    internal static void Finalizer(bool __state)
     {
         if (__state)
         {
@@ -84,7 +86,7 @@ internal static class Inv_Load_Allow
 [HarmonyPatch(typeof(Player), nameof(Player.CreateTombStone))]
 internal static class Player_CreateTombStone
 {
-    private static void Prefix(Player __instance, out bool __state)
+    internal static void Prefix(Player __instance, out bool __state)
     {
         __state = GravestoneTracker.Begin(__instance);
         if (RuleLog.IsOn())
@@ -94,7 +96,7 @@ internal static class Player_CreateTombStone
         }
     }
 
-    private static void Finalizer(Player __instance, bool __state)
+    internal static void Finalizer(Player __instance, bool __state)
     {
         if (RuleLog.IsOn())
         {
@@ -112,7 +114,7 @@ internal static class Player_CreateTombStone
 [HarmonyPatch(typeof(TombStone), nameof(TombStone.Setup))]
 internal static class TombStone_Setup
 {
-    private static void Postfix(TombStone __instance)
+    internal static void Postfix(TombStone __instance)
     {
         if (RuleLog.IsOn())
         {

@@ -1,3 +1,5 @@
+// KeyHintsFeature.cs - the Pack cargo / Repack key hint feature and its gate.
+
 using CargoToGo.Configuration;
 using CargoToGo.Core;
 using KydlCore.Common;

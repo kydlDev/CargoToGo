@@ -1,3 +1,5 @@
+// TestSupport.cs - shared test helpers: repository paths, the mod assembly and the game assembly resolver.
+
 using System;
 using System.IO;
 using System.Reflection;

@@ -1,3 +1,5 @@
+// UiTextRulesTests.cs - tests of the player-facing text rules.
+
 using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;

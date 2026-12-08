@@ -1,3 +1,5 @@
+// CargoFactory.cs - creates one cargo item prefab per buildable piece.
+
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -18,8 +20,8 @@ namespace CargoToGo.Features.Packing.Infrastructure;
 /// </summary>
 internal static class CargoFactory
 {
-    public const string PrefabPrefix = CargoNames.PrefabPrefix;
-    public const string NamePrefix = CargoNames.NamePrefix;
+    internal const string PrefabPrefix = CargoNames.PrefabPrefix;
+    internal const string NamePrefix = CargoNames.NamePrefix;
     private static GameObject _holder;
     private static int RestrictedCount; // cargos created in the current Ensure() pass that can't go through portals
 
@@ -50,7 +52,7 @@ internal static class CargoFactory
         }
     }
 
-    public static void Ensure(ObjectDB db)
+    internal static void Ensure(ObjectDB db)
     {
         if (db == null || db.m_items == null || db.m_items.Count == 0)
         {
@@ -262,7 +264,7 @@ internal static class CargoFactory
     ///     ingots / scrap etc. are not, so a cargo holding them isn't either. Follows modded items too, because it
     ///     reads the live flag instead of a hard-coded list. Unknown piece -> false (fail closed).
     /// </summary>
-    public static bool ContentsTeleportable(Piece piece, out string blocker)
+    internal static bool ContentsTeleportable(Piece piece, out string blocker)
     {
         if (RuleLog.IsOn())
         {
@@ -323,7 +325,7 @@ internal static class CargoFactory
     ///     Inventory.IsTeleportable, so changes made to material flags by other mods after our registration still
     ///     count. The ItemData.m_shared object is shared with the cargo prefab, so this also fixes the tooltip.
     /// </summary>
-    public static void RefreshTeleportable(ItemDrop.ItemData cargo)
+    internal static void RefreshTeleportable(ItemDrop.ItemData cargo)
     {
         string blocker;
         Piece piece = PrefabPieceOf(cargo);
@@ -338,7 +340,7 @@ internal static class CargoFactory
     }
 
     // ---------- helpers ----------
-    public static bool IsCargo(ItemDrop.ItemData item)
+    internal static bool IsCargo(ItemDrop.ItemData item)
     {
         if (RuleLog.IsOn())
         {
@@ -361,7 +363,7 @@ internal static class CargoFactory
     /// <summary>
     ///     Piece prefab name of a cargo item; null when the item is not a cargo (callers check IsCargo first).
     /// </summary>
-    public static string PieceNameOf(ItemDrop.ItemData item)
+    internal static string PieceNameOf(ItemDrop.ItemData item)
     {
         if (RuleLog.IsOn())
         {
@@ -382,7 +384,7 @@ internal static class CargoFactory
         }
     }
 
-    public static GameObject GetCargoPrefab(Piece piece)
+    internal static GameObject GetCargoPrefab(Piece piece)
     {
         if (RuleLog.IsOn())
         {
@@ -413,7 +415,7 @@ internal static class CargoFactory
         }
     }
 
-    public static ItemDrop.ItemData FindCargoFor(Inventory inv, Piece piece)
+    internal static ItemDrop.ItemData FindCargoFor(Inventory inv, Piece piece)
     {
         if (RuleLog.IsOn())
         {
@@ -463,7 +465,7 @@ internal static class CargoFactory
     ///     terrain tools raise_v2 / paved_road_v2, ...) are not there, so the hammer's piece tables are searched too.
     ///     Without that fallback those cargos could never be unpacked.
     /// </summary>
-    public static Piece PrefabPieceOf(ItemDrop.ItemData cargo)
+    internal static Piece PrefabPieceOf(ItemDrop.ItemData cargo)
     {
         if (RuleLog.IsOn())
         {
@@ -496,7 +498,7 @@ internal static class CargoFactory
         }
     }
 
-    public static Piece PieceFromTables(string pieceName)
+    internal static Piece PieceFromTables(string pieceName)
     {
         if (RuleLog.IsOn())
         {

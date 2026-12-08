@@ -1,3 +1,5 @@
+// Rules.cs - the game-side cargo rules: which inventory moves of a cargo are allowed.
+
 using CargoToGo.Core;
 using KydlCore.Common;
 
@@ -12,9 +14,9 @@ internal static class Rules
     ///     "cargo stays in your inventory" rule is for player actions only, so it is off in those moments (see
     ///     Gravestone.cs).
     /// </summary>
-    public static int AllowDepth;
+    internal static int AllowDepth { get; set; }
 
-    public static bool Blocked(Inventory target, ItemDrop.ItemData item)
+    internal static bool Blocked(Inventory target, ItemDrop.ItemData item)
     {
         if (RuleLog.IsOn())
         {
@@ -53,7 +55,7 @@ internal static class Rules
         }
     }
 
-    public static void Warn(string text)
+    internal static void Warn(string text)
     {
         if (Player.m_localPlayer != null)
         {

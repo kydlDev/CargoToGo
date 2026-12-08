@@ -1,3 +1,5 @@
+// RuleLog.cs - the debug log of the pure code (Core and the features' Domain).
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;

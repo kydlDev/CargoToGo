@@ -1,3 +1,5 @@
+// Plugin.cs - the BepInEx entry point of CargoToGo (log, config, texts, features, Harmony).
+
 using System;
 using System.Reflection;
 using BepInEx;
@@ -17,9 +19,9 @@ namespace CargoToGo.Bootstrap;
 // Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly - MIGRATION_PLAN part 0).
 public class CargoToGoPlugin : BaseUnityPlugin
 {
-    public const string ModGuid = "com.kydldev.CargoToGo"; // also the config file name: com.kydldev.CargoToGo.cfg
-    public const string ModName = "CargoToGo";
-    public const string ModVersion = "2.0.2";
+    internal const string ModGuid = "com.kydldev.CargoToGo"; // also the config file name: com.kydldev.CargoToGo.cfg
+    internal const string ModName = "CargoToGo";
+    internal const string ModVersion = "2.0.2";
 
     private ModInstaller _installer;
 

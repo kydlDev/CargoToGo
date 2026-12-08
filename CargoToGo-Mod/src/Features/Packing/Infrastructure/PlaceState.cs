@@ -1,3 +1,5 @@
+// PlaceState.cs - the piece and cargo of the build in progress with a cargo.
+
 using CargoToGo.Core;
 
 namespace CargoToGo.Features.Packing.Infrastructure;
@@ -5,10 +7,10 @@ namespace CargoToGo.Features.Packing.Infrastructure;
 // ---------------------------------------------------------------- building with cargo
 internal static class PlaceState
 {
-    public static Piece Piece;
-    public static ItemDrop.ItemData Cargo;
+    internal static Piece Piece { get; set; }
+    internal static ItemDrop.ItemData Cargo { get; set; }
 
-    public static void Clear()
+    internal static void Clear()
     {
         if (RuleLog.IsOn())
         {

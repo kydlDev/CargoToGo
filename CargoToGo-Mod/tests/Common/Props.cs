@@ -1,3 +1,5 @@
+// Props.cs - a small property-based test helper (random inputs, a rule that must hold for all).
+
 using System;
 using FsCheck;
 

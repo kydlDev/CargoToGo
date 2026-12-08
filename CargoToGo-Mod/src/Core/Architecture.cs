@@ -1,3 +1,5 @@
+// Architecture.cs - the KydlDev spec marker the lab wrapper checks.
+
 namespace CargoToGo.Core;
 
 /// <summary>Marker the lab wrapper checks (lab-guarded.ps1 -Marker CargoToGo-KYDL-SPEC-V1).</summary>

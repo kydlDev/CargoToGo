@@ -1,3 +1,5 @@
+// InGameTestsContractTests.cs - tests of the name and signature contract of the in-game tests.
+
 using System;
 using System.Linq;
 using System.Reflection;

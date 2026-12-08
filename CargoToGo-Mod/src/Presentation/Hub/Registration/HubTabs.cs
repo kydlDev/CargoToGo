@@ -1,3 +1,5 @@
+// HubTabs.cs - what CargoToGo declares to the KY hub: its title and settings tab.
+
 using BepInEx.Configuration;
 using CargoToGo.Bootstrap;
 using CargoToGo.Core;

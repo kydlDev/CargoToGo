@@ -1,3 +1,5 @@
+// CargoSources.cs - the places a cargo can pull materials from (inventory, chests, AzuCraftyBoxes).
+
 using CargoToGo.Core;
 using KydlCore.Common;
 using UnityEngine;
@@ -18,17 +20,17 @@ internal enum SourceKind
 /// </summary>
 internal abstract class Source
 {
-    public abstract SourceKind Kind { get; }
+    internal abstract SourceKind Kind { get; }
 
     /// <summary>How many of the item this source can hand over right now.</summary>
     /// <param name="sharedName">Item shared name, e.g. "$item_wood".</param>
     /// <param name="itemPrefab">Item prefab name, e.g. "Wood".</param>
-    public abstract int Count(string sharedName, string itemPrefab);
+    internal abstract int Count(string sharedName, string itemPrefab);
 
     /// <summary>
     ///     Removes up to <paramref name="amount" /> of the item and returns how many were really removed.
     /// </summary>
-    public abstract int Take(string sharedName, string itemPrefab, int amount);
+    internal abstract int Take(string sharedName, string itemPrefab, int amount);
 }
 
 /// <summary>The player's own inventory (Cont == null) or a vanilla chest found by CargoToGo itself.</summary>
@@ -37,7 +39,7 @@ internal sealed class InventorySource : Source
     private readonly Container _cont;
     private readonly Inventory _inv;
 
-    public InventorySource(Inventory inv, Container cont)
+    internal InventorySource(Inventory inv, Container cont)
     {
         if (RuleLog.IsOn())
         {
@@ -49,9 +51,9 @@ internal sealed class InventorySource : Source
         _cont = cont;
     }
 
-    public override SourceKind Kind => _cont != null ? SourceKind.Chest : SourceKind.Inventory;
+    internal override SourceKind Kind => _cont != null ? SourceKind.Chest : SourceKind.Inventory;
 
-    public override int Count(string sharedName, string itemPrefab)
+    internal override int Count(string sharedName, string itemPrefab)
     {
         if (RuleLog.IsOn())
         {
@@ -71,7 +73,7 @@ internal sealed class InventorySource : Source
         }
     }
 
-    public override int Take(string sharedName, string itemPrefab, int amount)
+    internal override int Take(string sharedName, string itemPrefab, int amount)
     {
         if (RuleLog.IsOn())
         {

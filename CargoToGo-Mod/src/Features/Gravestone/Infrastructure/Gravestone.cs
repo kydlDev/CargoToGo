@@ -1,3 +1,5 @@
+// Gravestone.cs - the state and decisions behind the gravestone patches (cargos survive death).
+
 using System;
 using CargoToGo.Core;
 using CargoToGo.Features.Packing.Infrastructure;
@@ -36,9 +38,11 @@ namespace CargoToGo.Features.Gravestone.Infrastructure;
 /// </summary>
 internal static class GravestoneTracker
 {
-    internal static bool Active;
-    internal static int Before; // cargos in the inventory when the player died
-    internal static int InGrave; // cargos in the freshly created gravestone, -1 = no gravestone was set up
+    internal static bool Active { get; private set; }
+    internal static int Before { get; private set; } // cargos in the inventory when the player died
+
+    // cargos in the freshly created gravestone, -1 = no gravestone was set up
+    internal static int InGrave { get; private set; }
 
     /// <summary>Expected outcome: the number of cargo items in the inventory (0 for null).</summary>
     internal static int CountCargos(Inventory inv)

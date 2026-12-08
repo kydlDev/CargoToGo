@@ -1,3 +1,5 @@
+// SettingsTests.cs - tests that the player config holds only player settings and the rest are Tunables.
+
 using System;
 using System.Collections.Generic;
 using System.IO;

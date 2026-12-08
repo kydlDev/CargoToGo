@@ -1,3 +1,5 @@
+// InGameTests.cs - the in-game tests Kydl.GameProbe runs by name.
+
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -19,7 +21,7 @@ namespace CargoToGo.Testing;
 /// </summary>
 internal static class InGameTests
 {
-    private static string Startup_ConfigBound()
+    internal static string Startup_ConfigBound()
     {
         bool bound = ModSettings.ContainerRange != null && ModSettings.PullFromContainers != null &&
                      ModSettings.WeightMultiplier != null;
@@ -30,7 +32,7 @@ internal static class InGameTests
     }
 
     /// The config rule (PROJECT_RULES 11): [General] Enable Mod and [DebugLog] Enable exist, the mod is on.
-    private static string Startup_ConfigRules()
+    internal static string Startup_ConfigRules()
     {
         if (ModSettings.EnableMod == null || ModSettings.DebugLog == null)
         {
@@ -43,7 +45,7 @@ internal static class InGameTests
     }
 
     /// KydlCore (hard dependency) is loaded: it owns the KY hub (F6) with this mod's Settings tab.
-    private static string Startup_CoreLoaded()
+    internal static string Startup_CoreLoaded()
     {
         bool loaded = Chainloader.PluginInfos.ContainsKey(Plugin.ModGuid);
         ModLog.Verbose("InGameTests: Startup_CoreLoaded " + loaded);
@@ -55,7 +57,7 @@ internal static class InGameTests
     }
 
     /// All player-facing texts are registered (a missing key would show as the raw key in game).
-    private static string Startup_TextsRegistered()
+    internal static string Startup_TextsRegistered()
     {
         var missing = new List<string>();
         foreach (KeyValuePair<string, string> kv in CgText.En)
@@ -72,7 +74,7 @@ internal static class InGameTests
     }
 
     /// One cargo item exists in the item database for pieces of the hammer (CargoFactory.Ensure ran).
-    private static string World_CargoItemsExist()
+    internal static string World_CargoItemsExist()
     {
         ObjectDB db = ObjectDB.instance;
         if (db == null)
@@ -98,7 +100,7 @@ internal static class InGameTests
     /// Every cargo is consistent with the piece it stands for: the piece exists and has materials, the weight is the
     /// materials' weight times the multiplier, the portal flag is exactly "every material may pass a portal", it is a
     /// single non-stacking item.
-    private static string World_CargoContentsConsistent()
+    internal static string World_CargoContentsConsistent()
     {
         ObjectDB db = ObjectDB.instance;
         if (db == null || ZNetScene.instance == null)

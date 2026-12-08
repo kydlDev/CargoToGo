@@ -1,3 +1,5 @@
+// CargoTabFeature.cs - the Cargos tab feature of the build menu and its gate.
+
 using CargoToGo.Configuration;
 using CargoToGo.Core;
 using KydlCore.Common;

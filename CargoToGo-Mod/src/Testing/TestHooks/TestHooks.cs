@@ -1,3 +1,5 @@
+// TestHooks.cs - the DrakesTestLab hooks of the CargoToGo suite.
+
 using System.Collections.Generic;
 using CargoToGo.Bootstrap;
 using CargoToGo.Features.Packing.Infrastructure;

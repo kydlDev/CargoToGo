@@ -1,3 +1,5 @@
+// RepackPatches.cs - Harmony patches that turn a destroyed piece back into a cargo.
+
 using System;
 using CargoToGo.Configuration;
 using CargoToGo.Core;
@@ -14,10 +16,10 @@ namespace CargoToGo.Integrations.Harmony;
 [HarmonyPatch(typeof(Player), "RemovePiece")]
 internal static class Player_RemovePiece
 {
-    public static Piece Pending;
-    public static float PendingTime;
+    internal static Piece Pending { get; set; }
+    internal static float PendingTime { get; set; }
 
-    private static bool Prefix(Player __instance)
+    internal static bool Prefix(Player __instance)
     {
         Pending = null;
         try
@@ -102,7 +104,7 @@ internal static class Player_RemovePiece
         return true;
     }
 
-    private static void Postfix(bool __result)
+    internal static void Postfix(bool __result)
     {
         if (!__result)
         {
@@ -120,7 +122,7 @@ internal static class Player_RemovePiece
 [HarmonyPatch(typeof(Piece), nameof(Piece.DropResources))]
 internal static class Piece_DropResources
 {
-    private static bool Prefix(Piece __instance)
+    internal static bool Prefix(Piece __instance)
     {
         try
         {

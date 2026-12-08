@@ -1,3 +1,5 @@
+// Packer.cs - packs the materials of a piece into a cargo item.
+
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -13,7 +15,7 @@ namespace CargoToGo.Features.Packing.Infrastructure;
 
 internal static class Packer
 {
-    public const string BuiltFromCargoKey = "CC_FromCargo";
+    internal const string BuiltFromCargoKey = "CC_FromCargo";
 
     private static readonly MethodInfo CheckAccess = AccessTools.Method(typeof(Container), "CheckAccess");
     private static int _cacheFrame = -1;
@@ -23,15 +25,16 @@ internal static class Packer
     private static int _sourcesFrame = -1;
     private static List<Source> _sourcesCache = new();
 
-    public static bool Alt => ZInput.GetKey(KeyCode.LeftAlt, false) || ZInput.GetKey(KeyCode.RightAlt, false) ||
-                              ModSettings.AltPad.Held();
+    internal static bool Alt => ZInput.GetKey(KeyCode.LeftAlt, false) || ZInput.GetKey(KeyCode.RightAlt, false) ||
+                                ModSettings.AltPad.Held();
 
-    public static bool Ctrl => ZInput.GetKey(KeyCode.LeftControl, false) || ZInput.GetKey(KeyCode.RightControl, false);
+    internal static bool Ctrl =>
+        ZInput.GetKey(KeyCode.LeftControl, false) || ZInput.GetKey(KeyCode.RightControl, false);
 
     /// <summary>Ctrl + Alt: the "pack a cargo" modifier (used together with left click).</summary>
-    public static bool PackChord => (Alt && Ctrl) || ModSettings.PackPad.Held();
+    internal static bool PackChord => (Alt && Ctrl) || ModSettings.PackPad.Held();
 
-    public static void Say(Player p, string text)
+    internal static void Say(Player p, string text)
     {
         if (RuleLog.IsOn())
         {
@@ -41,7 +44,7 @@ internal static class Packer
         p.Message(MessageHud.MessageType.Center, text);
     }
 
-    public static string PName(Player p)
+    internal static string PName(Player p)
     {
         string name = p != null ? p.GetPlayerName() : "?";
         if (RuleLog.IsOn())
@@ -52,7 +55,7 @@ internal static class Packer
         return name;
     }
 
-    public static string PrefabOf(ItemDrop r)
+    internal static string PrefabOf(ItemDrop r)
     {
         string prefab = Utils.GetPrefabName(r.gameObject);
         if (RuleLog.IsOn())
@@ -64,7 +67,7 @@ internal static class Packer
     }
 
     /// <summary>Chests in range that the player may open and nobody is currently using.</summary>
-    public static List<Container> NearbyContainers(Player p)
+    internal static List<Container> NearbyContainers(Player p)
     {
         if (RuleLog.IsOn())
         {
@@ -224,7 +227,7 @@ internal static class Packer
     ///     The piece's free-build WORLD key is set (NoBuildCost, or NoCraftCost for crafting-station type pieces).
     ///     Vanilla then needs no materials, consumes none, and Piece.DropResources refunds none.
     /// </summary>
-    public static bool FreeKeyActive(Piece piece)
+    internal static bool FreeKeyActive(Piece piece)
     {
         if (RuleLog.IsOn())
         {
@@ -247,7 +250,7 @@ internal static class Packer
     /// <summary>
     ///     Vanilla lets you place a piece when the nocost dev flag is on OR the free-build world key is set.
     /// </summary>
-    public static bool BuildIsFree(Player p, Piece piece)
+    internal static bool BuildIsFree(Player p, Piece piece)
     {
         if (RuleLog.IsOn())
         {
@@ -265,7 +268,7 @@ internal static class Packer
         }
     }
 
-    public static bool CanPack(Player p, Piece piece)
+    internal static bool CanPack(Player p, Piece piece)
     {
         if (RuleLog.IsOn())
         {
@@ -381,7 +384,7 @@ internal static class Packer
     }
 
     /// <summary>Pulls the piece's materials from chests/inventory into a new cargo in the player's inventory.</summary>
-    public static bool TryPack(Player p, Piece piece)
+    internal static bool TryPack(Player p, Piece piece)
     {
         try
         {
@@ -589,7 +592,7 @@ internal static class Packer
     ///     Destroying a cargo: the cargo is removed and its materials go back into the inventory (whatever does not fit
     ///     is dropped at the player's feet).
     /// </summary>
-    public static bool Unpack(Player p, ItemDrop.ItemData cargo)
+    internal static bool Unpack(Player p, ItemDrop.ItemData cargo)
     {
         try
         {
@@ -711,7 +714,7 @@ internal static class Packer
         }
     }
 
-    public static bool IsBuiltFromCargo(Piece piece)
+    internal static bool IsBuiltFromCargo(Piece piece)
     {
         if (RuleLog.IsOn())
         {

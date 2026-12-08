@@ -1,3 +1,5 @@
+// ModSettings.cs - the player config of CargoToGo and its dev-only Tunable values.
+
 using System.Collections;
 using System.Globalization;
 using System.Reflection;
@@ -14,38 +16,40 @@ namespace CargoToGo.Configuration;
 /// </summary>
 internal static class ModSettings
 {
-    public static ConfigEntry<bool> EnableMod;
-    public static ConfigEntry<float> WeightMultiplier;
+    internal static ConfigEntry<bool> EnableMod { get; private set; }
+    internal static ConfigEntry<float> WeightMultiplier { get; private set; }
 
     // [Containers]: where the materials of a cargo come from
-    public static ConfigEntry<bool> PullFromContainers;
-    public static ConfigEntry<float> ContainerRange;
-    public static ConfigEntry<bool> UseAzuCraftyBoxes;
-    public static ConfigEntry<bool> ContainersFirst;
+    internal static ConfigEntry<bool> PullFromContainers { get; private set; }
+    internal static ConfigEntry<float> ContainerRange { get; private set; }
+    internal static ConfigEntry<bool> UseAzuCraftyBoxes { get; private set; }
+    internal static ConfigEntry<bool> ContainersFirst { get; private set; }
 
     // one switch per functionality
-    public static ConfigEntry<bool> PackInWorld;
-    public static ConfigEntry<bool> Repack;
-    public static ConfigEntry<bool> AltDestroyAnyPiece;
+    internal static ConfigEntry<bool> PackInWorld { get; private set; }
+    internal static ConfigEntry<bool> Repack { get; private set; }
+    internal static ConfigEntry<bool> AltDestroyAnyPiece { get; private set; }
 
     /// Gamepad holds (KydlCore D-177): PackPad = Ctrl+Alt, AltPad = Alt. Hold LT + LB and keep a face button held.
     /// "None" = off.
-    public static KyPadCombo PackPad, AltPad;
+    internal static KyPadCombo PackPad { get; private set; }
 
-    public static ConfigEntry<bool> PackEffects;
-    public static ConfigEntry<bool> ShowKeyHints;
-    public static ConfigEntry<bool> ShowCargoTab;
+    internal static KyPadCombo AltPad { get; private set; }
 
-    public static ConfigEntry<bool> DebugLog;
+    internal static ConfigEntry<bool> PackEffects { get; private set; }
+    internal static ConfigEntry<bool> ShowKeyHints { get; private set; }
+    internal static ConfigEntry<bool> ShowCargoTab { get; private set; }
+
+    internal static ConfigEntry<bool> DebugLog { get; private set; }
 
     /// <summary>
     ///     Is the mod switched on ([General] Enable Mod)? Off = inert: no packing, no repacking, no hints, no tab.
     ///     Cargos you already hold stay safe (they can still be unpacked, and still cannot be lost into a chest or the
     ///     ground).
     /// </summary>
-    public static bool On => EnableMod == null || EnableMod.Value;
+    internal static bool On => EnableMod == null || EnableMod.Value;
 
-    public static bool Verbose => DebugLog != null && DebugLog.Value;
+    internal static bool Verbose => DebugLog != null && DebugLog.Value;
 
     /// The value the player had in an entry that moved (still in the file as an orphan before DropRemoved deletes it):
     /// the first of the given (section, key, section, key, ...) pairs that holds a bool; true when there is none.
@@ -132,7 +136,7 @@ internal static class ModSettings
         }
     }
 
-    public static void Bind(ConfigFile c)
+    internal static void Bind(ConfigFile c)
     {
         EnableMod = c.Bind("General", "Enable Mod", Old(c, "General", "Enable mod", "General", "EnableAll"),
             ConfigOrder.First(

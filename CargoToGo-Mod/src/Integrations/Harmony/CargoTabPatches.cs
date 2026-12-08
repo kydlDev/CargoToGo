@@ -1,3 +1,5 @@
+// CargoTabPatches.cs - Harmony patches that add the Cargos tab to the build menu.
+
 using System;
 using CargoToGo.Core;
 using CargoToGo.Features.CargoTab.Infrastructure;
@@ -11,7 +13,7 @@ namespace CargoToGo.Integrations.Harmony;
 [HarmonyPatch(typeof(BuildUi), "Awake")]
 internal static class BuildUi_Awake
 {
-    private static void Postfix(BuildUi __instance)
+    internal static void Postfix(BuildUi __instance)
     {
         try
         {
@@ -27,7 +29,7 @@ internal static class BuildUi_Awake
 [HarmonyPatch(typeof(BuildUi), "Update")]
 internal static class BuildUi_Update
 {
-    private static void Postfix(BuildUi __instance)
+    internal static void Postfix(BuildUi __instance)
     {
         if (RuleLog.IsOn())
         {

@@ -1,3 +1,5 @@
+// CargoRulesPatches.cs - Harmony patches that apply the cargo rules to inventories and containers.
+
 using System;
 using System.Linq;
 using CargoToGo.Core;
@@ -13,7 +15,7 @@ namespace CargoToGo.Integrations.Harmony;
 [HarmonyPatch(typeof(Inventory), nameof(Inventory.AddItem), typeof(ItemDrop.ItemData))]
 internal static class Inv_Add1
 {
-    private static bool Prefix(Inventory __instance, ItemDrop.ItemData item, ref bool __result)
+    internal static bool Prefix(Inventory __instance, ItemDrop.ItemData item, ref bool __result)
     {
         if (!Rules.Blocked(__instance, item))
         {
@@ -41,7 +43,7 @@ internal static class Inv_Add1
 [HarmonyPatch(typeof(Inventory), nameof(Inventory.AddItem), typeof(ItemDrop.ItemData), typeof(Vector2i))]
 internal static class Inv_Add2
 {
-    private static bool Prefix(Inventory __instance, ItemDrop.ItemData item, ref bool __result)
+    internal static bool Prefix(Inventory __instance, ItemDrop.ItemData item, ref bool __result)
     {
         if (!Rules.Blocked(__instance, item))
         {
@@ -70,7 +72,7 @@ internal static class Inv_Add2
     typeof(bool))]
 internal static class Inv_Add3
 {
-    private static bool Prefix(Inventory __instance, ItemDrop.ItemData item, ref bool __result)
+    internal static bool Prefix(Inventory __instance, ItemDrop.ItemData item, ref bool __result)
     {
         if (!Rules.Blocked(__instance, item))
         {
@@ -98,7 +100,7 @@ internal static class Inv_Add3
 [HarmonyPatch(typeof(Inventory), nameof(Inventory.MoveItemToThis), typeof(Inventory), typeof(ItemDrop.ItemData))]
 internal static class Inv_Move1
 {
-    private static bool Prefix(Inventory __instance, ItemDrop.ItemData item)
+    internal static bool Prefix(Inventory __instance, ItemDrop.ItemData item)
     {
         if (!Rules.Blocked(__instance, item))
         {
@@ -127,7 +129,7 @@ internal static class Inv_Move1
     typeof(int), typeof(int), typeof(int))]
 internal static class Inv_Move2
 {
-    private static bool Prefix(Inventory __instance, ItemDrop.ItemData item, ref bool __result)
+    internal static bool Prefix(Inventory __instance, ItemDrop.ItemData item, ref bool __result)
     {
         if (!Rules.Blocked(__instance, item))
         {
@@ -156,7 +158,7 @@ internal static class Inv_Move2
 [HarmonyPatch(typeof(InventoryGrid), nameof(InventoryGrid.DropItem))]
 internal static class Grid_Drop
 {
-    private static bool Prefix(InventoryGrid __instance, ItemDrop.ItemData item, ref bool __result)
+    internal static bool Prefix(InventoryGrid __instance, ItemDrop.ItemData item, ref bool __result)
     {
         if (!Rules.Blocked(__instance.GetInventory(), item))
         {
@@ -185,7 +187,7 @@ internal static class Grid_Drop
 [HarmonyPatch(typeof(Humanoid), nameof(Humanoid.DropItem))]
 internal static class Hum_Drop
 {
-    private static bool Prefix(Inventory inventory, ItemDrop.ItemData item, ref bool __result)
+    internal static bool Prefix(Inventory inventory, ItemDrop.ItemData item, ref bool __result)
     {
         if (RuleLog.IsOn())
         {
@@ -233,7 +235,7 @@ internal static class Hum_Drop
 [HarmonyPatch(typeof(Humanoid), nameof(Humanoid.UseItem))]
 internal static class Hum_Use
 {
-    private static bool Prefix(ItemDrop.ItemData item)
+    internal static bool Prefix(ItemDrop.ItemData item)
     {
         if (!CargoFactory.IsCargo(item))
         {
@@ -262,7 +264,7 @@ internal static class Hum_Use
 [HarmonyPatch(typeof(InventoryGui), "OnRightClickItem")]
 internal static class Gui_RightClick
 {
-    private static bool Prefix(InventoryGrid grid, ItemDrop.ItemData item)
+    internal static bool Prefix(InventoryGrid grid, ItemDrop.ItemData item)
     {
         try
         {
@@ -331,7 +333,7 @@ internal static class Gui_RightClick
 [HarmonyPatch(typeof(Inventory), "IsTeleportable")]
 internal static class Inv_IsTeleportable
 {
-    private static void Prefix(Inventory __instance)
+    internal static void Prefix(Inventory __instance)
     {
         try
         {

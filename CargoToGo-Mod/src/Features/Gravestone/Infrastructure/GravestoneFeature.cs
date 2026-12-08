@@ -1,3 +1,5 @@
+// GravestoneFeature.cs - the feature that moves cargos to the gravestone and back.
+
 using CargoToGo.Core;
 using KydlCore.Common;
 using KydlCore.Core;

@@ -1,3 +1,5 @@
+// FaqRulesTests.cs - tests that the mod ships its FAQ files (PROJECT_RULES 41).
+
 using System.IO;
 using System.Linq;
 

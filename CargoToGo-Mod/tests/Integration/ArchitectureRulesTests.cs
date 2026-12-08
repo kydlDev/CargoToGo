@@ -1,3 +1,5 @@
+// ArchitectureRulesTests.cs - tests of the KydlDev spec / Architecture V2 rules on the sources.
+
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;

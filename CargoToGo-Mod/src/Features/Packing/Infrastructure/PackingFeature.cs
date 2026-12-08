@@ -1,3 +1,5 @@
+// PackingFeature.cs - the packing feature (Ctrl+Alt + click) and building with a cargo, and its gate.
+
 using CargoToGo.Configuration;
 using CargoToGo.Core;
 using KydlCore.Common;

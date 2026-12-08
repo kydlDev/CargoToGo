@@ -1,3 +1,5 @@
+// AzuCompat.cs - the optional AzuCraftyBoxes bridge, safe whether or not that mod is installed.
+
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -19,11 +21,11 @@ namespace CargoToGo.Features.Packing.Infrastructure;
 /// </summary>
 internal static class AzuCompat
 {
-    public const string Guid = "Azumatt.AzuCraftyBoxes";
+    internal const string Guid = "Azumatt.AzuCraftyBoxes";
     private static bool? _installed;
 
     /// <summary>AzuCraftyBoxes is loaded by BepInEx.</summary>
-    public static bool Installed
+    internal static bool Installed
     {
         get
         {
@@ -37,7 +39,7 @@ internal static class AzuCompat
     }
 
     /// <summary>Installed AND enabled in CargoToGo's config.</summary>
-    public static bool Active => Installed && ModSettings.UseAzuCraftyBoxes.Value;
+    internal static bool Active => Installed && ModSettings.UseAzuCraftyBoxes.Value;
 }
 
 /// <summary>
@@ -57,7 +59,7 @@ internal static class AzuBridge
     ///     setting), chest toggles and pull mode. Chests whose inventory is in <paramref name="alreadyCovered" /> are
     ///     skipped because CargoToGo found them itself.
     /// </summary>
-    public static List<Source> Collect(Player p, HashSet<Inventory> alreadyCovered)
+    internal static List<Source> Collect(Player p, HashSet<Inventory> alreadyCovered)
     {
         var result = new List<Source>();
         try
@@ -296,7 +298,7 @@ internal static class AzuBridge
     {
         private readonly object _box;
 
-        public AzuSource(object container)
+        internal AzuSource(object container)
         {
             _box = container;
             if (RuleLog.IsOn())
@@ -306,9 +308,9 @@ internal static class AzuBridge
             }
         }
 
-        public override SourceKind Kind => SourceKind.Azu;
+        internal override SourceKind Kind => SourceKind.Azu;
 
-        public override int Count(string sharedName, string itemPrefab)
+        internal override int Count(string sharedName, string itemPrefab)
         {
             try
             {
@@ -357,7 +359,7 @@ internal static class AzuBridge
             }
         }
 
-        public override int Take(string sharedName, string itemPrefab, int amount)
+        internal override int Take(string sharedName, string itemPrefab, int amount)
         {
             try
             {

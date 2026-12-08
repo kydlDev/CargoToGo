@@ -1,3 +1,5 @@
+// PackingPatches.cs - Harmony patches for packing a cargo and building with one.
+
 using System;
 using CargoToGo.Configuration;
 using CargoToGo.Core;
@@ -12,7 +14,7 @@ namespace CargoToGo.Integrations.Harmony;
 [HarmonyPatch(typeof(Player), nameof(Player.TryPlacePiece))]
 internal static class Player_TryPlacePiece
 {
-    private static bool Prefix(Player __instance, Piece piece, ref bool __result)
+    internal static bool Prefix(Player __instance, Piece piece, ref bool __result)
     {
         try
         {
@@ -77,7 +79,7 @@ internal static class Player_TryPlacePiece
 [HarmonyPatch(typeof(Player), "UpdatePlacement")]
 internal static class Player_UpdatePlacement
 {
-    private static void Postfix()
+    internal static void Postfix()
     {
         if (RuleLog.IsOn())
         {
@@ -92,7 +94,7 @@ internal static class Player_UpdatePlacement
 [HarmonyPatch(typeof(Player), nameof(Player.ConsumeResources))]
 internal static class Player_ConsumeResources
 {
-    private static bool Prefix(Player __instance, Piece.Requirement[] requirements)
+    internal static bool Prefix(Player __instance, Piece.Requirement[] requirements)
     {
         try
         {
@@ -148,7 +150,7 @@ internal static class Player_ConsumeResources
 [HarmonyPatch(typeof(Piece), nameof(Piece.SetCreator))]
 internal static class Piece_SetCreator
 {
-    private static void Postfix(Piece __instance)
+    internal static void Postfix(Piece __instance)
     {
         try
         {
@@ -192,7 +194,7 @@ internal static class Piece_SetCreator
 [HarmonyPatch(typeof(Player), nameof(Player.HaveRequirements), typeof(Piece), typeof(Player.RequirementMode))]
 internal static class Player_HaveRequirements
 {
-    private static void Postfix(Player __instance, Piece piece, Player.RequirementMode mode, ref bool __result)
+    internal static void Postfix(Player __instance, Piece piece, Player.RequirementMode mode, ref bool __result)
     {
         try
         {
@@ -265,7 +267,7 @@ internal static class Player_HaveRequirements
 [HarmonyPatch(typeof(Hud), "OnLeftClickPiece")]
 internal static class Hud_OnLeftClickPiece
 {
-    private static void Postfix()
+    internal static void Postfix()
     {
         try
         {

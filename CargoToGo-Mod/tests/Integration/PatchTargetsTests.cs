@@ -1,3 +1,5 @@
+// PatchTargetsTests.cs - tests that every Harmony patch target still exists in the game DLLs.
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,3 +1,5 @@
+// SuiteRulesTests.cs - tests that guard the TestLab suite against rot.
+
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;

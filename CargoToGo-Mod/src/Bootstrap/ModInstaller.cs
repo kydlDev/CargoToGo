@@ -1,3 +1,5 @@
+// ModInstaller.cs - the composition root: the KY hub page and the features in the FeatureRegistry.
+
 using BepInEx.Configuration;
 using CargoToGo.Core;
 using CargoToGo.Features.CargoTab.Infrastructure;

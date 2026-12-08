@@ -1,3 +1,5 @@
+// RepackFeature.cs - the repack feature (Alt + destroy turns a piece back into a cargo) and its gate.
+
 using CargoToGo.Configuration;
 using CargoToGo.Core;
 using KydlCore.Common;

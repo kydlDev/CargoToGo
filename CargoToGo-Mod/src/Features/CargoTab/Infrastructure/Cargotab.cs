@@ -1,3 +1,5 @@
+// Cargotab.cs - the Cargos tab content of the build menu: one button per piece the player holds a cargo for.
+
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -126,10 +128,7 @@ internal sealed class CargoPieceList : IPieceList
 
 internal static class CargoTab
 {
-    public const string TabLabel = "Cargos";
-
-    /// <summary>Signature of the cargos seen the last time the list was built.</summary>
-    public static string LastSignature = "";
+    internal const string TabLabel = "Cargos";
 
     private static readonly FieldInfo F_Lists = AccessTools.Field(typeof(BuildUi), "m_pieceLists");
     private static readonly FieldInfo F_TabButtons = AccessTools.Field(typeof(BuildUi), "m_tabButtons");
@@ -145,9 +144,12 @@ internal static class CargoTab
     private static BuildUi _installedOn;
     private static float _nextPoll;
 
+    /// <summary>Signature of the cargos seen the last time the list was built.</summary>
+    internal static string LastSignature { get; set; } = "";
+
     // ------------------------------------------------------------------ what the player holds
     /// <summary>Distinct piece prefab names of every cargo in the inventory (first-seen order).</summary>
-    public static List<string> CargoPieceNames(Inventory inv)
+    internal static List<string> CargoPieceNames(Inventory inv)
     {
         if (RuleLog.IsOn())
         {
@@ -191,7 +193,7 @@ internal static class CargoTab
         }
     }
 
-    public static string Signature(List<string> names)
+    internal static string Signature(List<string> names)
     {
         if (RuleLog.IsOn())
         {
@@ -212,7 +214,7 @@ internal static class CargoTab
     }
 
     // ------------------------------------------------------------------ install
-    public static void Install(BuildUi ui)
+    internal static void Install(BuildUi ui)
     {
         _index = -1;
         _installedOn = null;
@@ -487,7 +489,7 @@ internal static class CargoTab
     ///     Called every frame from BuildUi.Update. Cheap: only polls the inventory ~5x per second while the Cargos tab
     ///     is shown.
     /// </summary>
-    public static void Tick(BuildUi ui)
+    internal static void Tick(BuildUi ui)
     {
         if (_index < 0 || ui == null || _installedOn != ui)
         {

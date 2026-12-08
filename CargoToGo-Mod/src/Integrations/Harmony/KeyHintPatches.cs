@@ -1,3 +1,5 @@
+// KeyHintPatches.cs - Harmony patches that show the Pack cargo / Repack key hints.
+
 using CargoToGo.Core;
 using CargoToGo.Features.KeyHints.Infrastructure;
 using HarmonyLib;
@@ -9,7 +11,7 @@ namespace CargoToGo.Integrations.Harmony;
 [HarmonyPatch(typeof(KeyHints), "UpdateHints")]
 internal static class KeyHints_UpdateHints
 {
-    private static void Postfix(KeyHints __instance)
+    internal static void Postfix(KeyHints __instance)
     {
         if (RuleLog.IsOn())
         {
