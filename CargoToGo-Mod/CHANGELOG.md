@@ -12,11 +12,11 @@
 - Debug log (`[DebugLog] Enable`): the few short methods that did not write a debug line yet now write one, so every step shows up in the log.
 
 ### Testing
-- Unit tests: 81 passed.
+- Unit tests: 102 passed.
 - Integration tests: 75 passed.
 - Property-based tests (FsCheck, included in the unit tests above): 8 property checks with generated inputs.
-- Coverage and mutation testing (Stryker): measured again on the release build (last measure before the new features: 84.2% coverage, 100% of the mutants caught).
-- Performance benchmarks (BenchmarkDotNet): 4.
+- Coverage and mutation testing (Stryker), every rule file of the mod measured on its own: 94.7% of the lines covered (each file at least 84%), 99.3% of the mutants caught (152 of 153).
+- Performance benchmarks (BenchmarkDotNet): 8 (stacking, carts and ships as sources and the admin cargo list added; each stays far below one frame).
 - Static analysis (SonarQube, all 456 C# rules): no Medium or High issues.
 - TestLab tests (in game with DrakesTestLab): the suite now has 11 tests (stacking, carts and ships, admin view added); the 3 green runs on the release build are still to do (the release requirement).
 - Visual tests: 0 (the mod has no icons or 3D views of its own to check).
@@ -46,7 +46,7 @@
 - Integration tests: 48 passed.
 - Property-based tests (FsCheck, included in the unit tests above): 8 property checks with generated inputs.
 - Coverage of the testable code: 100%. Mutation testing (Stryker): 100% of the mutants are caught by the tests.
-- Performance benchmarks (BenchmarkDotNet): 4.
+- Performance benchmarks (BenchmarkDotNet): 8 (stacking, carts and ships as sources and the admin cargo list added; each stays far below one frame).
 - Static analysis (SonarQube): no Medium or High issues.
 - TestLab tests (in game with DrakesTestLab): the suite now has 11 tests (stacking, carts and ships, admin view added); the 3 green runs on the release build are still to do (the release requirement).
 - Visual tests: 0 (the mod has no icons or 3D views of its own to check).
@@ -62,7 +62,7 @@
 - Unit tests: 27 passed. Integration tests: 38 passed.
 - Property-based tests (FsCheck, included in the unit tests above): 8 property checks with generated inputs.
 - Coverage of the testable code: 100%. Mutation testing (Stryker): 100% of the mutants are caught by the tests.
-- Performance benchmarks (BenchmarkDotNet): 4.
+- Performance benchmarks (BenchmarkDotNet): 8 (stacking, carts and ships as sources and the admin cargo list added; each stays far below one frame).
 - Static analysis (SonarQube): no Medium or High issues.
 - In game with DrakesTestLab: the full suite of 6 tests per run, run 3 times in a row on the release build, all green (the release requirement).
 
