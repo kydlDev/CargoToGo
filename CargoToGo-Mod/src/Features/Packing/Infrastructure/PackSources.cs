@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using CargoToGo.Configuration;
 using CargoToGo.Core;
+using CargoToGo.Features.Packing.Domain;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
@@ -133,17 +134,38 @@ internal static class PackSources
         return found;
     }
 
-    /// <summary>A networked chest (not a gravestone) nobody is using and the player may open.</summary>
+    /// <summary>
+    ///     The ZNetView that owns the container's data: its own, or the cart's / ship's one when the container sits on
+    ///     a child of the vehicle (Container.Awake reads m_rootObjectOverride the same way). Null when it has none.
+    /// </summary>
+    internal static ZNetView ViewOf(Container c)
+    {
+        ZNetView root = c.m_rootObjectOverride;
+        ZNetView view = root != null ? root.GetComponent<ZNetView>() : c.GetComponent<ZNetView>();
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("PackSources.ViewOf", RuleLog.StatusSeconds,
+                $"PackSources.ViewOf: returns {view} - chest={c}, vehicle={root != null}");
+        }
+
+        return view;
+    }
+
+    /// <summary>Reads the facts of one container in range and asks SourceRules whether it may hand materials.</summary>
     private static bool Usable(Container c, Player p)
     {
-        ZNetView nv = c.GetComponent<ZNetView>();
+        ZNetView nv = ViewOf(c);
         bool networked = nv != null && nv.IsValid() && c.GetInventory() != null;
-        bool free = c.GetComponent<TombStone>() == null && !c.IsInUse();
-        bool usable = networked && free && HasAccess(c, p);
+        Vagon wagon = c.m_wagon;
+        // the cart the player is pulling stays open to them (vanilla lets the owner in); anybody else's pull blocks it
+        bool vehicleInUse = wagon != null && wagon.InUse() && !wagon.IsAttached(p);
+        var facts = new ContainerFacts(networked, c.GetComponent<TombStone>() != null, c.IsInUse(),
+            c.m_rootObjectOverride != null, vehicleInUse, networked && HasAccess(c, p));
+        bool usable = SourceRules.IsUsable(facts, ModSettings.IncludeVehicles.Value);
         if (RuleLog.IsOn())
         {
             ModLog.Every("PackSources.Usable", RuleLog.StatusSeconds,
-                $"PackSources.Usable: returns {usable} - chest={c}, networked={networked}, free={free}");
+                $"PackSources.Usable: returns {usable} - chest={c}, {facts}");
         }
 
         return usable;

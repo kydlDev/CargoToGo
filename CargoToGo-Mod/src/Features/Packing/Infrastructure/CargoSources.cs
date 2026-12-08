@@ -96,7 +96,7 @@ internal sealed class InventorySource : Source
 
         if (_cont != null)
         {
-            _cont.GetComponent<ZNetView>().ClaimOwnership();
+            PackSources.ViewOf(_cont).ClaimOwnership();
         }
 
         _inv.RemoveItem(sharedName, take);

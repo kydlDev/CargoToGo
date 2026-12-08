@@ -30,6 +30,7 @@ internal static class ModSettings
     internal static ConfigEntry<float> ContainerRange { get; private set; }
     internal static ConfigEntry<bool> UseAzuCraftyBoxes { get; private set; }
     internal static ConfigEntry<bool> ContainersFirst { get; private set; }
+    internal static ConfigEntry<bool> IncludeVehicles { get; private set; }
 
     // one switch per functionality
     internal static ConfigEntry<bool> PackInWorld { get; private set; }
@@ -173,6 +174,8 @@ internal static class ModSettings
             "0. Needs Containers Enable.");
         ContainersFirst = c.Bind("Containers", "ContainersFirst", true,
             "Take materials from chests before the player's inventory.");
+        IncludeVehicles = c.Bind("Containers", "IncludeCartsAndShips", true,
+            "Also pack from the storage of carts and ships in range. A cart somebody else is pulling is skipped.");
 
         PackInWorld = c.Bind("General", "Enable Pack In World", Old(c, "PackInWorld", "Enable"),
             "Ctrl+Alt + left click with a piece selected (in the world) packs a cargo instead of placing the piece.");

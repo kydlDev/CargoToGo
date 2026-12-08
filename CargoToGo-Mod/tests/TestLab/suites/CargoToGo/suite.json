@@ -50,6 +50,12 @@
                             },
                             {
                                 "guid":  "com.kydldev.CargoToGo",
+                                "section":  "Containers",
+                                "key":  "IncludeCartsAndShips",
+                                "value":  true
+                            },
+                            {
+                                "guid":  "com.kydldev.CargoToGo",
                                 "section":  "General",
                                 "key":  "Enable Pack In World",
                                 "value":  true
