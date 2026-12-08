@@ -38,7 +38,7 @@ internal static class Packer
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Packer.Say", 2d, $"Packer.Say(p={p}, text={text})");
+            ModLog.Every("Packer.Say", RuleLog.StatusSeconds, $"Packer.Say(p={p}, text={text})");
         }
 
         p.Message(MessageHud.MessageType.Center, text);
@@ -49,7 +49,7 @@ internal static class Packer
         string name = p != null ? p.GetPlayerName() : "?";
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Packer.PName", 2d, $"Packer.PName: {name}");
+            RuleLog.Every("Packer.PName", RuleLog.StatusSeconds, $"Packer.PName: {name}");
         }
 
         return name;
@@ -60,7 +60,7 @@ internal static class Packer
         string prefab = Utils.GetPrefabName(r.gameObject);
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Packer.PrefabOf", 2d, $"Packer.PrefabOf: {prefab}");
+            RuleLog.Every("Packer.PrefabOf", RuleLog.StatusSeconds, $"Packer.PrefabOf: {prefab}");
         }
 
         return prefab;
@@ -71,7 +71,7 @@ internal static class Packer
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Packer.NearbyContainers", 2d, $"Packer.NearbyContainers(p={p})");
+            ModLog.Every("Packer.NearbyContainers", RuleLog.StatusSeconds, $"Packer.NearbyContainers(p={p})");
         }
 
         if (_cacheFrame == Time.frameCount)
@@ -79,7 +79,7 @@ internal static class Packer
             List<Container> returnedAt41 = _cache;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Packer.NearbyContainers:41", 2d,
+                ModLog.Every("Packer.NearbyContainers:41", RuleLog.StatusSeconds,
                     $"Packer.NearbyContainers: returns {returnedAt41} (line 41)");
             }
 
@@ -93,7 +93,7 @@ internal static class Packer
             List<Container> returnedAt44 = _cache;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Packer.NearbyContainers:44", 2d,
+                ModLog.Every("Packer.NearbyContainers:44", RuleLog.StatusSeconds,
                     $"Packer.NearbyContainers: returns {returnedAt44} (line 44)");
             }
 
@@ -106,7 +106,7 @@ internal static class Packer
             List<Container> returnedAt46 = _cache;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Packer.NearbyContainers:46", 2d,
+                ModLog.Every("Packer.NearbyContainers:46", RuleLog.StatusSeconds,
                     $"Packer.NearbyContainers: returns {returnedAt46} (line 46)");
             }
 
@@ -150,7 +150,7 @@ internal static class Packer
             List<Container> returnedAt59 = _cache;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Packer.NearbyContainers:59", 2d,
+                ModLog.Every("Packer.NearbyContainers:59", RuleLog.StatusSeconds,
                     $"Packer.NearbyContainers: returns {returnedAt59} (line 59)");
             }
 
@@ -167,7 +167,7 @@ internal static class Packer
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Packer.Sources", 2d, $"Packer.Sources(p={p})");
+            ModLog.Every("Packer.Sources", RuleLog.StatusSeconds, $"Packer.Sources(p={p})");
         }
 
         if (_sourcesFrame == Time.frameCount)
@@ -175,7 +175,8 @@ internal static class Packer
             List<Source> returnedAt71 = _sourcesCache;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Packer.Sources:71", 2d, $"Packer.Sources: returns {returnedAt71} (line 71)");
+                ModLog.Every("Packer.Sources:71", RuleLog.StatusSeconds,
+                    $"Packer.Sources: returns {returnedAt71} (line 71)");
             }
 
             return returnedAt71;
@@ -215,7 +216,8 @@ internal static class Packer
             List<Source> returnedAt91 = list;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Packer.Sources:91", 2d, $"Packer.Sources: returns {returnedAt91} (line 91)");
+                ModLog.Every("Packer.Sources:91", RuleLog.StatusSeconds,
+                    $"Packer.Sources: returns {returnedAt91} (line 91)");
             }
 
             return returnedAt91;
@@ -231,7 +233,7 @@ internal static class Packer
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Packer.FreeKeyActive", 2d, $"Packer.FreeKeyActive(piece={piece})");
+            ModLog.Every("Packer.FreeKeyActive", RuleLog.StatusSeconds, $"Packer.FreeKeyActive(piece={piece})");
         }
 
         ZoneSystem zs = ZoneSystem.instance;
@@ -239,7 +241,7 @@ internal static class Packer
             bool returnedAt101 = zs != null && piece != null && zs.GetGlobalKey(piece.FreeBuildKey());
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Packer.FreeKeyActive:101", 2d,
+                ModLog.Every("Packer.FreeKeyActive:101", RuleLog.StatusSeconds,
                     $"Packer.FreeKeyActive: returns {returnedAt101} (line 101)");
             }
 
@@ -254,14 +256,15 @@ internal static class Packer
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Packer.BuildIsFree", 2d, $"Packer.BuildIsFree(p={p}, piece={piece})");
+            ModLog.Every("Packer.BuildIsFree", RuleLog.StatusSeconds, $"Packer.BuildIsFree(p={p}, piece={piece})");
         }
 
         {
             bool returnedAt108 = (p != null && p.NoCostCheat()) || FreeKeyActive(piece);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Packer.BuildIsFree:108", 2d, $"Packer.BuildIsFree: returns {returnedAt108} (line 108)");
+                ModLog.Every("Packer.BuildIsFree:108", RuleLog.StatusSeconds,
+                    $"Packer.BuildIsFree: returns {returnedAt108} (line 108)");
             }
 
             return returnedAt108;
@@ -272,14 +275,14 @@ internal static class Packer
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Packer.CanPack", 2d, $"Packer.CanPack(p={p}, piece={piece})");
+            ModLog.Every("Packer.CanPack", RuleLog.StatusSeconds, $"Packer.CanPack(p={p}, piece={piece})");
         }
 
         if (piece != null && piece.m_resources != null && piece.m_resources.Length > 0 && BuildIsFree(p, piece))
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Packer.CanPack:114", 2d,
+                ModLog.Every("Packer.CanPack:114", RuleLog.StatusSeconds,
                     $"Packer.CanPack: returns true (line 114) - inputs (p={p}, piece={piece})");
             }
 
@@ -291,7 +294,8 @@ internal static class Packer
             bool returnedAt116 = CheckResources(p, piece, Sources(p), out ignored);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Packer.CanPack:116", 2d, $"Packer.CanPack: returns {returnedAt116} (line 116)");
+                ModLog.Every("Packer.CanPack:116", RuleLog.StatusSeconds,
+                    $"Packer.CanPack: returns {returnedAt116} (line 116)");
             }
 
             return returnedAt116;
@@ -302,7 +306,8 @@ internal static class Packer
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Packer.CountsOf", 2d, $"Packer.CountsOf(sources={sources}, name={name}, prefab={prefab})");
+            ModLog.Every("Packer.CountsOf", RuleLog.StatusSeconds,
+                $"Packer.CountsOf(sources={sources}, name={name}, prefab={prefab})");
         }
 
         int[] counts = new int[sources.Count];
@@ -315,7 +320,8 @@ internal static class Packer
             int[] returnedAt124 = counts;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Packer.CountsOf:124", 2d, $"Packer.CountsOf: returns {returnedAt124} (line 124)");
+                ModLog.Every("Packer.CountsOf:124", RuleLog.StatusSeconds,
+                    $"Packer.CountsOf: returns {returnedAt124} (line 124)");
             }
 
             return returnedAt124;
@@ -326,7 +332,7 @@ internal static class Packer
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Packer.CheckResources", 2d,
+            ModLog.Every("Packer.CheckResources", RuleLog.StatusSeconds,
                 $"Packer.CheckResources(p={p}, piece={piece}, sources={sources})");
         }
 
@@ -337,7 +343,7 @@ internal static class Packer
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Packer.CheckResources:131", 2d,
+                    ModLog.Every("Packer.CheckResources:131", RuleLog.StatusSeconds,
                         $"Packer.CheckResources: returns false (line 131) - inputs (p={p}, piece={piece}, " +
                         $"sources={sources})");
                 }
@@ -361,7 +367,7 @@ internal static class Packer
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("Packer.CheckResources:137", 2d,
+                        ModLog.Every("Packer.CheckResources:137", RuleLog.StatusSeconds,
                             $"Packer.CheckResources: returns false (line 137) - inputs (p={p}, piece={piece}, " +
                             $"sources={sources})");
                     }
@@ -374,7 +380,7 @@ internal static class Packer
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Packer.CheckResources:139", 2d,
+                ModLog.Every("Packer.CheckResources:139", RuleLog.StatusSeconds,
                     $"Packer.CheckResources: returns true (line 139) - inputs (p={p}, piece={piece}, " +
                     $"sources={sources})");
             }
@@ -392,7 +398,7 @@ internal static class Packer
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Packer.TryPack:147", 2d,
+                    ModLog.Every("Packer.TryPack:147", RuleLog.StatusSeconds,
                         $"Packer.TryPack: returns false (line 147) - inputs (p={p}, piece={piece})");
                 }
 
@@ -403,7 +409,7 @@ internal static class Packer
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Packer.TryPack:148", 2d,
+                    ModLog.Every("Packer.TryPack:148", RuleLog.StatusSeconds,
                         $"Packer.TryPack: returns false (line 148) - inputs (p={p}, piece={piece})");
                 }
 
@@ -519,7 +525,7 @@ internal static class Packer
                     {
                         if (RuleLog.IsOn())
                         {
-                            ModLog.Every("Packer.TryPack:226", 2d,
+                            ModLog.Every("Packer.TryPack:226", RuleLog.StatusSeconds,
                                 $"Packer.TryPack: returns false (line 226) - inputs (p={p}, piece={piece})");
                         }
 
@@ -660,7 +666,7 @@ internal static class Packer
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Packer.GiveBack", 2d, $"Packer.GiveBack(p={p}, items={items})");
+            ModLog.Every("Packer.GiveBack", RuleLog.StatusSeconds, $"Packer.GiveBack(p={p}, items={items})");
         }
 
         foreach (KeyValuePair<ItemDrop, int> kv in items)
@@ -683,7 +689,8 @@ internal static class Packer
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Packer.GiveBack", 2d, $"Packer.GiveBack(p={p}, res={res}, amount={amount})");
+            ModLog.Every("Packer.GiveBack", RuleLog.StatusSeconds,
+                $"Packer.GiveBack(p={p}, res={res}, amount={amount})");
         }
 
         Inventory inv = p.GetInventory();
@@ -718,7 +725,7 @@ internal static class Packer
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Packer.IsBuiltFromCargo", 2d, $"Packer.IsBuiltFromCargo(piece={piece})");
+            ModLog.Every("Packer.IsBuiltFromCargo", RuleLog.StatusSeconds, $"Packer.IsBuiltFromCargo(piece={piece})");
         }
 
         ZNetView nv = piece != null ? piece.GetComponent<ZNetView>() : null;
@@ -726,7 +733,7 @@ internal static class Packer
             bool returnedAt357 = nv != null && nv.IsValid() && nv.GetZDO().GetBool(BuiltFromCargoKey);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Packer.IsBuiltFromCargo:357", 2d,
+                ModLog.Every("Packer.IsBuiltFromCargo:357", RuleLog.StatusSeconds,
                     $"Packer.IsBuiltFromCargo: returns {returnedAt357} (line 357)");
             }
 

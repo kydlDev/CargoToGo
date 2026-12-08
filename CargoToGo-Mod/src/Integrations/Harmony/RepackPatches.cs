@@ -28,7 +28,7 @@ internal static class Player_RemovePiece
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Player_RemovePiece.Prefix:24", 2d,
+                    ModLog.Every("Player_RemovePiece.Prefix:24", RuleLog.StatusSeconds,
                         $"Player_RemovePiece.Prefix: returns true (line 24) - inputs (__instance={__instance})");
                 }
 
@@ -40,7 +40,7 @@ internal static class Player_RemovePiece
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Player_RemovePiece.Prefix:26", 2d,
+                    ModLog.Every("Player_RemovePiece.Prefix:26", RuleLog.StatusSeconds,
                         $"Player_RemovePiece.Prefix: returns true (line 26) - inputs (__instance={__instance})");
                 }
 
@@ -51,7 +51,7 @@ internal static class Player_RemovePiece
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Player_RemovePiece.Prefix:27", 2d,
+                    ModLog.Every("Player_RemovePiece.Prefix:27", RuleLog.StatusSeconds,
                         $"Player_RemovePiece.Prefix: returns true (line 27) - inputs (__instance={__instance})");
                 }
 
@@ -78,7 +78,7 @@ internal static class Player_RemovePiece
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Player_RemovePiece.Prefix:36", 2d,
+                    ModLog.Every("Player_RemovePiece.Prefix:36", RuleLog.StatusSeconds,
                         $"Player_RemovePiece.Prefix: returns true (line 36) - inputs (__instance={__instance})");
                 }
 
@@ -97,7 +97,7 @@ internal static class Player_RemovePiece
 
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("RemovePiece.Prefix:end", 2d,
+            RuleLog.Every("RemovePiece.Prefix:end", RuleLog.StatusSeconds,
                 $"RemovePiece prefix: removal goes on, pending repack {(Pending != null ? Pending.name : "-")}");
         }
 
@@ -113,7 +113,7 @@ internal static class Player_RemovePiece
 
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("RemovePiece.Postfix", 2d,
+            RuleLog.Every("RemovePiece.Postfix", RuleLog.StatusSeconds,
                 $"RemovePiece postfix: removed {__result}, pending repack {(Pending != null ? Pending.name : "-")}");
         }
     }
@@ -131,7 +131,7 @@ internal static class Piece_DropResources
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Piece_DropResources.Prefix:56", 2d,
+                    ModLog.Every("Piece_DropResources.Prefix:56", RuleLog.StatusSeconds,
                         $"Piece_DropResources.Prefix: returns true (line 56) - inputs (__instance={__instance})");
                 }
 
@@ -159,7 +159,7 @@ internal static class Piece_DropResources
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Piece_DropResources.Prefix:68", 2d,
+                    ModLog.Every("Piece_DropResources.Prefix:68", RuleLog.StatusSeconds,
                         $"Piece_DropResources.Prefix: returns true (line 68) - inputs (__instance={__instance})");
                 }
 

@@ -69,7 +69,8 @@ internal static class AzuBridge
                 List<Source> returnedAt52 = result;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("AzuBridge.Collect:52", 2d, $"AzuBridge.Collect: returns {returnedAt52} (line 52)");
+                    ModLog.Every("AzuBridge.Collect:52", RuleLog.StatusSeconds,
+                        $"AzuBridge.Collect: returns {returnedAt52} (line 52)");
                 }
 
                 return returnedAt52;
@@ -82,7 +83,8 @@ internal static class AzuBridge
                 List<Source> returnedAt56 = result;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("AzuBridge.Collect:56", 2d, $"AzuBridge.Collect: returns {returnedAt56} (line 56)");
+                    ModLog.Every("AzuBridge.Collect:56", RuleLog.StatusSeconds,
+                        $"AzuBridge.Collect: returns {returnedAt56} (line 56)");
                 }
 
                 return returnedAt56;
@@ -117,7 +119,8 @@ internal static class AzuBridge
             List<Source> returnedAt74 = result;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("AzuBridge.Collect:74", 2d, $"AzuBridge.Collect: returns {returnedAt74} (line 74)");
+                ModLog.Every("AzuBridge.Collect:74", RuleLog.StatusSeconds,
+                    $"AzuBridge.Collect: returns {returnedAt74} (line 74)");
             }
 
             return returnedAt74;
@@ -133,7 +136,7 @@ internal static class AzuBridge
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("AzuBridge.Resolve:80", 2d,
+                ModLog.Every("AzuBridge.Resolve:80", RuleLog.StatusSeconds,
                     $"AzuBridge.Resolve: already resolved ({_resolved}), nothing to do");
             }
 
@@ -179,7 +182,7 @@ internal static class AzuBridge
                 bool returnedAt104 = _shouldPrevent();
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("AzuBridge.Prevented:104", 2d,
+                    ModLog.Every("AzuBridge.Prevented:104", RuleLog.StatusSeconds,
                         $"AzuBridge.Prevented: returns {returnedAt104} (line 104)");
                 }
 
@@ -190,7 +193,7 @@ internal static class AzuBridge
                 bool returnedAt105 = !p.IsPullingAllowed();
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("AzuBridge.Prevented:105", 2d,
+                    ModLog.Every("AzuBridge.Prevented:105", RuleLog.StatusSeconds,
                         $"AzuBridge.Prevented: returns {returnedAt105} (line 105)");
                 }
 
@@ -210,7 +213,7 @@ internal static class AzuBridge
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("AzuBridge.LeaveOne", 2d, $"AzuBridge.LeaveOne(count={count})");
+            ModLog.Every("AzuBridge.LeaveOne", RuleLog.StatusSeconds, $"AzuBridge.LeaveOne(count={count})");
         }
 
         Resolve();
@@ -218,7 +221,8 @@ internal static class AzuBridge
             int returnedAt119 = _leaveOne != null ? _leaveOne(count) : count;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("AzuBridge.LeaveOne:119", 2d, $"AzuBridge.LeaveOne: returns {returnedAt119} (line 119)");
+                ModLog.Every("AzuBridge.LeaveOne:119", RuleLog.StatusSeconds,
+                    $"AzuBridge.LeaveOne: returns {returnedAt119} (line 119)");
             }
 
             return returnedAt119;
@@ -235,7 +239,7 @@ internal static class AzuBridge
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("AzuBridge.ClaimOwnership:126", 2d,
+                ModLog.Every("AzuBridge.ClaimOwnership:126", RuleLog.StatusSeconds,
                     $"AzuBridge.ClaimOwnership: returns (line 126) - inputs (c={c})");
             }
 
@@ -249,7 +253,7 @@ internal static class AzuBridge
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("AzuBridge.ClaimOwnership:130", 2d,
+                    ModLog.Every("AzuBridge.ClaimOwnership:130", RuleLog.StatusSeconds,
                         $"AzuBridge.ClaimOwnership: returns (line 130) - inputs (c={c})");
                 }
 
@@ -273,7 +277,7 @@ internal static class AzuBridge
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("AzuBridge.ClaimOwnership:137", 2d,
+                        ModLog.Every("AzuBridge.ClaimOwnership:137", RuleLog.StatusSeconds,
                             $"AzuBridge.ClaimOwnership: returns (line 137) - inputs (c={c})");
                     }
 
@@ -303,7 +307,7 @@ internal static class AzuBridge
             _box = container;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("AzuSource.ctor", 2d,
+                RuleLog.Every("AzuSource.ctor", RuleLog.StatusSeconds,
                     $"AzuSource: wraps the AzuCraftyBoxes container {container?.GetType().Name}");
             }
         }
@@ -320,7 +324,7 @@ internal static class AzuBridge
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("AzuSource.Count:163", 2d,
+                        ModLog.Every("AzuSource.Count:163", RuleLog.StatusSeconds,
                             $"AzuSource.Count: returns 0 (line 163) - inputs (sharedName={sharedName}, " +
                             $"itemPrefab={itemPrefab})");
                     }
@@ -333,7 +337,7 @@ internal static class AzuBridge
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("AzuSource.Count:165", 2d,
+                        ModLog.Every("AzuSource.Count:165", RuleLog.StatusSeconds,
                             $"AzuSource.Count: returns 0 (line 165) - inputs (sharedName={sharedName}, " +
                             $"itemPrefab={itemPrefab})");
                     }
@@ -345,7 +349,8 @@ internal static class AzuBridge
                     int returnedAt166 = Mathf.Max(0, LeaveOne(c.ItemCount(sharedName)));
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("AzuSource.Count:166", 2d, $"AzuSource.Count: returns {returnedAt166} (line 166)");
+                        ModLog.Every("AzuSource.Count:166", RuleLog.StatusSeconds,
+                            $"AzuSource.Count: returns {returnedAt166} (line 166)");
                     }
 
                     return returnedAt166;
@@ -369,7 +374,7 @@ internal static class AzuBridge
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("AzuSource.Take:181", 2d,
+                        ModLog.Every("AzuSource.Take:181", RuleLog.StatusSeconds,
                             $"AzuSource.Take: returns 0 (line 181) - inputs (sharedName={sharedName}, " +
                             $"itemPrefab={itemPrefab}, amount={amount})");
                     }
@@ -384,7 +389,8 @@ internal static class AzuBridge
                     int returnedAt185 = Mathf.Clamp(removed, 0, take);
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("AzuSource.Take:185", 2d, $"AzuSource.Take: returns {returnedAt185} (line 185)");
+                        ModLog.Every("AzuSource.Take:185", RuleLog.StatusSeconds,
+                            $"AzuSource.Take: returns {returnedAt185} (line 185)");
                     }
 
                     return returnedAt185;

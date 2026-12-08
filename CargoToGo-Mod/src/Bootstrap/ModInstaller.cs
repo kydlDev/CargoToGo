@@ -53,7 +53,8 @@ internal sealed class ModInstaller
             bool returnedAt32 = page && added && Refresh();
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ModInstaller.Install:32", 2d, $"ModInstaller.Install: returns {returnedAt32} (line 32)");
+                ModLog.Every("ModInstaller.Install:32", RuleLog.StatusSeconds,
+                    $"ModInstaller.Install: returns {returnedAt32} (line 32)");
             }
 
             return returnedAt32;
@@ -79,8 +80,10 @@ internal sealed class ModInstaller
     {
         if (RuleLog.IsOn())
         {
+#pragma warning disable S4055 // D-030: log text, not player text
             ModLog.Verbose(
                 $"ModInstaller.Uninstall: stopping the features and the hub page of {CargoToGoPlugin.ModGuid}");
+#pragma warning restore S4055
         }
 
         OperationResponse<int> r = Features.StopAll();

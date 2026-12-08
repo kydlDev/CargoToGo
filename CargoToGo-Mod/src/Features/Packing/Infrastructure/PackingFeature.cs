@@ -23,7 +23,7 @@ internal sealed class PackingFeature : IFeature
         bool enabled = ModSettings.On && ModSettings.PackInWorld.Value;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("PackingFeature.IsEnabled", 2d,
+            RuleLog.Every("PackingFeature.IsEnabled", RuleLog.StatusSeconds,
                 $"PackingFeature.IsEnabled: {enabled} (Enable Mod {ModSettings.On})");
         }
 

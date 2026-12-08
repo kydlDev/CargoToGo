@@ -18,10 +18,10 @@ internal sealed class GravestoneFeature : IFeature
 
     public bool IsEnabled()
     {
-        bool enabled = true;
+        const bool enabled = true;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("GravestoneFeature.IsEnabled", 2d,
+            RuleLog.Every("GravestoneFeature.IsEnabled", RuleLog.StatusSeconds,
                 $"GravestoneFeature.IsEnabled: {enabled} (always on: the gravestone rules protect cargos)");
         }
 

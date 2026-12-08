@@ -22,7 +22,7 @@ internal sealed class CargoTabFeature : IFeature
         bool enabled = ModSettings.On && ModSettings.ShowCargoTab.Value;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("CargoTabFeature.IsEnabled", 2d,
+            RuleLog.Every("CargoTabFeature.IsEnabled", RuleLog.StatusSeconds,
                 $"CargoTabFeature.IsEnabled: {enabled} (Enable Mod {ModSettings.On})");
         }
 

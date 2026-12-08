@@ -15,7 +15,8 @@ internal static class KeyHints_UpdateHints
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("KeyHints.Postfix", 2d, $"KeyHints postfix: key hint tick (hints {__instance?.name})");
+            RuleLog.Every("KeyHints.Postfix", RuleLog.StatusSeconds,
+                $"KeyHints postfix: key hint tick (hints {__instance?.name})");
         }
 
         KeyHintUi.Tick(__instance);

@@ -58,7 +58,7 @@ internal static class Inv_Load_Allow
         __state = true;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Gravestone.AllowPrefix", 2d,
+            RuleLog.Every("Gravestone.AllowPrefix", RuleLog.StatusSeconds,
                 $"Gravestone prefix: cargo moves allowed, depth {Rules.AllowDepth}");
         }
     }
@@ -73,7 +73,7 @@ internal static class Inv_Load_Allow
 
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Gravestone.AllowFinalizer", 2d,
+            RuleLog.Every("Gravestone.AllowFinalizer", RuleLog.StatusSeconds,
                 $"Gravestone finalizer: state {__state}, allow depth back to {Rules.AllowDepth}");
         }
     }
@@ -91,7 +91,7 @@ internal static class Player_CreateTombStone
         __state = GravestoneTracker.Begin(__instance);
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Gravestone.DeathPrefix", 2d,
+            RuleLog.Every("Gravestone.DeathPrefix", RuleLog.StatusSeconds,
                 $"Gravestone death prefix: player {__instance?.GetPlayerName()}, tracking {__state}");
         }
     }
@@ -100,7 +100,7 @@ internal static class Player_CreateTombStone
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Gravestone.DeathFinalizer", 2d,
+            RuleLog.Every("Gravestone.DeathFinalizer", RuleLog.StatusSeconds,
                 $"Gravestone death finalizer: player {__instance?.GetPlayerName()}, tracking {__state}");
         }
 
@@ -118,7 +118,7 @@ internal static class TombStone_Setup
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Gravestone.SetupPostfix", 2d,
+            RuleLog.Every("Gravestone.SetupPostfix", RuleLog.StatusSeconds,
                 $"TombStone.Setup postfix: gravestone {__instance?.name} set up");
         }
 

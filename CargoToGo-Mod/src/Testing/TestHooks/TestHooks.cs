@@ -16,6 +16,9 @@ namespace CargoToGo.Testing.TestHooks;
 /// </summary>
 internal static class TestHooks
 {
+    /// <summary>Radius (m) around the player in which clearGraves removes graves.</summary>
+    private const float GraveClearRadius = 50f;
+
     /// <summary>Every test starts here (MIGRATION_PLAN C26): the player moves to the shared open arena spot.</summary>
     [TestHook("CargoToGo.arena")]
     private static string Arena()
@@ -346,7 +349,8 @@ internal static class TestHooks
         int n = 0;
         foreach (TombStone stone in Object.FindObjectsByType<TombStone>(FindObjectsSortMode.InstanceID))
         {
-            if (p != null && (stone.transform.position - p.transform.position).sqrMagnitude > 50f * 50f)
+            if (p != null && (stone.transform.position - p.transform.position).sqrMagnitude >
+                GraveClearRadius * GraveClearRadius)
             {
                 continue;
             }

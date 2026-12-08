@@ -31,7 +31,8 @@ internal static class CargoFactory
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CargoFactory.Holder", 2d, $"CargoFactory.Holder: holder exists {_holder != null}");
+            ModLog.Every("CargoFactory.Holder", RuleLog.StatusSeconds,
+                $"CargoFactory.Holder: holder exists {_holder != null}");
         }
 
         if (_holder == null)
@@ -45,7 +46,8 @@ internal static class CargoFactory
             GameObject returnedAt30 = _holder;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoFactory.Holder:30", 2d, $"CargoFactory.Holder: returns {returnedAt30} (line 30)");
+                ModLog.Every("CargoFactory.Holder:30", RuleLog.StatusSeconds,
+                    $"CargoFactory.Holder: returns {returnedAt30} (line 30)");
             }
 
             return returnedAt30;
@@ -190,7 +192,7 @@ internal static class CargoFactory
             Object.Destroy(clone);
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("CargoFactory.Create:noItemDrop", 2d,
+                RuleLog.Every("CargoFactory.Create:noItemDrop", RuleLog.StatusSeconds,
                     $"CargoFactory.Create: '{cname}' not made, base prefab {basePrefab?.name} has no ItemDrop");
             }
 
@@ -249,7 +251,7 @@ internal static class CargoFactory
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoFactory.Create:137", 2d,
+                ModLog.Every("CargoFactory.Create:137", RuleLog.StatusSeconds,
                     $"CargoFactory.Create: returns true (line 137) - inputs (db={db}, basePrefab={basePrefab}, " +
                     $"cname={cname}, piece={piece})");
             }
@@ -268,7 +270,8 @@ internal static class CargoFactory
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CargoFactory.ContentsTeleportable", 2d, $"CargoFactory.ContentsTeleportable(piece={piece})");
+            ModLog.Every("CargoFactory.ContentsTeleportable", RuleLog.StatusSeconds,
+                $"CargoFactory.ContentsTeleportable(piece={piece})");
         }
 
         blocker = null;
@@ -278,7 +281,7 @@ internal static class CargoFactory
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("CargoFactory.ContentsTeleportable:148", 2d,
+                    ModLog.Every("CargoFactory.ContentsTeleportable:148", RuleLog.StatusSeconds,
                         $"CargoFactory.ContentsTeleportable: returns false (line 148) - inputs (piece={piece})");
                 }
 
@@ -300,7 +303,7 @@ internal static class CargoFactory
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("CargoFactory.ContentsTeleportable:153", 2d,
+                        ModLog.Every("CargoFactory.ContentsTeleportable:153", RuleLog.StatusSeconds,
                             $"CargoFactory.ContentsTeleportable: returns false (line 153) - inputs (piece={piece})");
                     }
 
@@ -312,7 +315,7 @@ internal static class CargoFactory
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoFactory.ContentsTeleportable:155", 2d,
+                ModLog.Every("CargoFactory.ContentsTeleportable:155", RuleLog.StatusSeconds,
                     $"CargoFactory.ContentsTeleportable: returns true (line 155) - inputs (piece={piece})");
             }
 
@@ -344,7 +347,7 @@ internal static class CargoFactory
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CargoFactory.IsCargo", 2d, $"CargoFactory.IsCargo(item={item})");
+            ModLog.Every("CargoFactory.IsCargo", RuleLog.StatusSeconds, $"CargoFactory.IsCargo(item={item})");
         }
 
         {
@@ -352,7 +355,7 @@ internal static class CargoFactory
                 item != null && item.m_dropPrefab != null && CargoNames.IsCargo(item.m_dropPrefab.name);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoFactory.IsCargo:175", 2d,
+                ModLog.Every("CargoFactory.IsCargo:175", RuleLog.StatusSeconds,
                     $"CargoFactory.IsCargo: returns {returnedAt175} (line 175)");
             }
 
@@ -367,7 +370,7 @@ internal static class CargoFactory
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CargoFactory.PieceNameOf", 2d, $"CargoFactory.PieceNameOf(item={item})");
+            ModLog.Every("CargoFactory.PieceNameOf", RuleLog.StatusSeconds, $"CargoFactory.PieceNameOf(item={item})");
         }
 
         {
@@ -376,7 +379,7 @@ internal static class CargoFactory
                 : null;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoFactory.PieceNameOf:182", 2d,
+                ModLog.Every("CargoFactory.PieceNameOf:182", RuleLog.StatusSeconds,
                     $"CargoFactory.PieceNameOf: returns {returnedAt182} (line 182)");
             }
 
@@ -388,14 +391,15 @@ internal static class CargoFactory
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CargoFactory.GetCargoPrefab", 2d, $"CargoFactory.GetCargoPrefab(piece={piece})");
+            ModLog.Every("CargoFactory.GetCargoPrefab", RuleLog.StatusSeconds,
+                $"CargoFactory.GetCargoPrefab(piece={piece})");
         }
 
         if (piece == null || ObjectDB.instance == null)
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoFactory.GetCargoPrefab:188", 2d,
+                ModLog.Every("CargoFactory.GetCargoPrefab:188", RuleLog.StatusSeconds,
                     $"CargoFactory.GetCargoPrefab: returns null (line 188) - inputs (piece={piece})");
             }
 
@@ -407,7 +411,7 @@ internal static class CargoFactory
                 ObjectDB.instance.GetItemPrefab(PrefabPrefix + Utils.GetPrefabName(piece.gameObject));
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoFactory.GetCargoPrefab:189", 2d,
+                ModLog.Every("CargoFactory.GetCargoPrefab:189", RuleLog.StatusSeconds,
                     $"CargoFactory.GetCargoPrefab: returns {returnedAt189} (line 189)");
             }
 
@@ -419,14 +423,15 @@ internal static class CargoFactory
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CargoFactory.FindCargoFor", 2d, $"CargoFactory.FindCargoFor(inv={inv}, piece={piece})");
+            ModLog.Every("CargoFactory.FindCargoFor", RuleLog.StatusSeconds,
+                $"CargoFactory.FindCargoFor(inv={inv}, piece={piece})");
         }
 
         if (inv == null || piece == null)
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoFactory.FindCargoFor:195", 2d,
+                ModLog.Every("CargoFactory.FindCargoFor:195", RuleLog.StatusSeconds,
                     $"CargoFactory.FindCargoFor: returns null (line 195) - inputs (inv={inv}, piece={piece})");
             }
 
@@ -441,7 +446,7 @@ internal static class CargoFactory
                 ItemDrop.ItemData returnedAt198 = it;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("CargoFactory.FindCargoFor:198", 2d,
+                    ModLog.Every("CargoFactory.FindCargoFor:198", RuleLog.StatusSeconds,
                         $"CargoFactory.FindCargoFor: returns {returnedAt198} (line 198)");
                 }
 
@@ -452,7 +457,7 @@ internal static class CargoFactory
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoFactory.FindCargoFor:199", 2d,
+                ModLog.Every("CargoFactory.FindCargoFor:199", RuleLog.StatusSeconds,
                     $"CargoFactory.FindCargoFor: returns null (line 199) - inputs (inv={inv}, piece={piece})");
             }
 
@@ -469,7 +474,8 @@ internal static class CargoFactory
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CargoFactory.PrefabPieceOf", 2d, $"CargoFactory.PrefabPieceOf(cargo={cargo})");
+            ModLog.Every("CargoFactory.PrefabPieceOf", RuleLog.StatusSeconds,
+                $"CargoFactory.PrefabPieceOf(cargo={cargo})");
         }
 
         string name = PieceNameOf(cargo);
@@ -477,7 +483,7 @@ internal static class CargoFactory
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoFactory.PrefabPieceOf:211", 2d,
+                ModLog.Every("CargoFactory.PrefabPieceOf:211", RuleLog.StatusSeconds,
                     $"CargoFactory.PrefabPieceOf: returns null (line 211) - inputs (cargo={cargo})");
             }
 
@@ -490,7 +496,7 @@ internal static class CargoFactory
             Piece returnedAt214 = piece != null ? piece : PieceFromTables(name);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoFactory.PrefabPieceOf:214", 2d,
+                ModLog.Every("CargoFactory.PrefabPieceOf:214", RuleLog.StatusSeconds,
                     $"CargoFactory.PrefabPieceOf: returns {returnedAt214} (line 214)");
             }
 
@@ -502,7 +508,8 @@ internal static class CargoFactory
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CargoFactory.PieceFromTables", 2d, $"CargoFactory.PieceFromTables(pieceName={pieceName})");
+            ModLog.Every("CargoFactory.PieceFromTables", RuleLog.StatusSeconds,
+                $"CargoFactory.PieceFromTables(pieceName={pieceName})");
         }
 
         Piece known;
@@ -511,7 +518,7 @@ internal static class CargoFactory
             Piece returnedAt221 = known;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoFactory.PieceFromTables:221", 2d,
+                ModLog.Every("CargoFactory.PieceFromTables:221", RuleLog.StatusSeconds,
                     $"CargoFactory.PieceFromTables: returns {returnedAt221} (line 221)");
             }
 
@@ -523,7 +530,7 @@ internal static class CargoFactory
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoFactory.PieceFromTables:223", 2d,
+                ModLog.Every("CargoFactory.PieceFromTables:223", RuleLog.StatusSeconds,
                     $"CargoFactory.PieceFromTables: returns null (line 223) - inputs (pieceName={pieceName})");
             }
 
@@ -554,7 +561,7 @@ internal static class CargoFactory
                         Piece returnedAt233 = piece;
                         if (RuleLog.IsOn())
                         {
-                            ModLog.Every("CargoFactory.PieceFromTables:233", 2d,
+                            ModLog.Every("CargoFactory.PieceFromTables:233", RuleLog.StatusSeconds,
                                 $"CargoFactory.PieceFromTables: returns {returnedAt233} (line 233)");
                         }
 
@@ -567,7 +574,7 @@ internal static class CargoFactory
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoFactory.PieceFromTables:236", 2d,
+                ModLog.Every("CargoFactory.PieceFromTables:236", RuleLog.StatusSeconds,
                     $"CargoFactory.PieceFromTables: returns null (line 236) - inputs (pieceName={pieceName})");
             }
 

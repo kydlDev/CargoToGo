@@ -33,7 +33,7 @@ internal static class BuildUi_Update
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("BuildUi_Update.Postfix", 2d,
+            RuleLog.Every("BuildUi_Update.Postfix", RuleLog.StatusSeconds,
                 $"BuildUi.Update postfix: Cargos tab tick (build menu {__instance?.name})");
         }
 

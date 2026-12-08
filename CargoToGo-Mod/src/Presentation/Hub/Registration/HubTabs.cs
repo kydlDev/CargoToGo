@@ -28,7 +28,9 @@ internal static class HubTabs
     {
         if (RuleLog.IsOn())
         {
+#pragma warning disable S4055 // D-030: log text, not player text
             ModLog.Verbose($"HubTabs.UnregisterModPage: removing tab {SettingsId} of {CargoToGoPlugin.ModGuid}");
+#pragma warning restore S4055
         }
 
         KyHub.RemoveTab(CargoToGoPlugin.ModGuid, SettingsId);

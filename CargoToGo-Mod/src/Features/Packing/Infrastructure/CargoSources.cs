@@ -43,7 +43,7 @@ internal sealed class InventorySource : Source
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("InventorySource.InventorySource", 2d,
+            ModLog.Every("InventorySource.InventorySource", RuleLog.StatusSeconds,
                 $"InventorySource.InventorySource(inv={inv}, cont={cont})");
         }
 
@@ -57,7 +57,7 @@ internal sealed class InventorySource : Source
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("InventorySource.Count", 2d,
+            ModLog.Every("InventorySource.Count", RuleLog.StatusSeconds,
                 $"InventorySource.Count(sharedName={sharedName}, itemPrefab={itemPrefab})");
         }
 
@@ -65,7 +65,7 @@ internal sealed class InventorySource : Source
             int returnedAt43 = _inv.CountItems(sharedName);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("InventorySource.Count:43", 2d,
+                ModLog.Every("InventorySource.Count:43", RuleLog.StatusSeconds,
                     $"InventorySource.Count: returns {returnedAt43} (line 43)");
             }
 
@@ -77,7 +77,7 @@ internal sealed class InventorySource : Source
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("InventorySource.Take", 2d,
+            ModLog.Every("InventorySource.Take", RuleLog.StatusSeconds,
                 $"InventorySource.Take(sharedName={sharedName}, itemPrefab={itemPrefab}, amount={amount})");
         }
 
@@ -86,7 +86,7 @@ internal sealed class InventorySource : Source
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("InventorySource.Take:50", 2d,
+                ModLog.Every("InventorySource.Take:50", RuleLog.StatusSeconds,
                     $"InventorySource.Take: returns 0 (line 50) - inputs (sharedName={sharedName}, " +
                     $"itemPrefab={itemPrefab}, amount={amount})");
             }
@@ -104,7 +104,8 @@ internal sealed class InventorySource : Source
             int returnedAt53 = take;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("InventorySource.Take:53", 2d, $"InventorySource.Take: returns {returnedAt53} (line 53)");
+                ModLog.Every("InventorySource.Take:53", RuleLog.StatusSeconds,
+                    $"InventorySource.Take: returns {returnedAt53} (line 53)");
             }
 
             return returnedAt53;

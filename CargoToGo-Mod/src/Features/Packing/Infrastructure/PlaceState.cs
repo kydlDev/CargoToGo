@@ -14,7 +14,7 @@ internal static class PlaceState
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("PlaceState.Clear", 2d,
+            RuleLog.Every("PlaceState.Clear", RuleLog.StatusSeconds,
                 $"PlaceState.Clear: piece {Piece?.name ?? "-"}, cargo {Cargo?.m_shared?.m_name ?? "-"} forgotten");
         }
 

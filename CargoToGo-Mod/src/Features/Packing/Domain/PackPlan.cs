@@ -20,7 +20,8 @@ internal static class PackPlan
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("PackPlan.Allocate", 2d, $"PackPlan.Allocate(available={available}, wanted={wanted})");
+            RuleLog.Every("PackPlan.Allocate", RuleLog.StatusSeconds,
+                $"PackPlan.Allocate(available={available}, wanted={wanted})");
         }
 
         if (available == null)
@@ -28,7 +29,8 @@ internal static class PackPlan
             int[] returnedAt16 = new int[0];
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("PackPlan.Allocate:16", 2d, $"PackPlan.Allocate: returns {returnedAt16} (line 16)");
+                RuleLog.Every("PackPlan.Allocate:16", RuleLog.StatusSeconds,
+                    $"PackPlan.Allocate: returns {returnedAt16} (line 16)");
             }
 
             return returnedAt16;
@@ -49,7 +51,8 @@ internal static class PackPlan
             int[] returnedAt26 = take;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("PackPlan.Allocate:26", 2d, $"PackPlan.Allocate: returns {returnedAt26} (line 26)");
+                RuleLog.Every("PackPlan.Allocate:26", RuleLog.StatusSeconds,
+                    $"PackPlan.Allocate: returns {returnedAt26} (line 26)");
             }
 
             return returnedAt26;
@@ -63,14 +66,15 @@ internal static class PackPlan
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("PackPlan.Covers", 2d, $"PackPlan.Covers(available={available}, wanted={wanted})");
+            RuleLog.Every("PackPlan.Covers", RuleLog.StatusSeconds,
+                $"PackPlan.Covers(available={available}, wanted={wanted})");
         }
 
         if (wanted <= 0)
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("PackPlan.Covers:33", 2d,
+                RuleLog.Every("PackPlan.Covers:33", RuleLog.StatusSeconds,
                     $"PackPlan.Covers: returns true (line 33) - inputs (available={available}, wanted={wanted})");
             }
 
@@ -81,7 +85,7 @@ internal static class PackPlan
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("PackPlan.Covers:34", 2d,
+                RuleLog.Every("PackPlan.Covers:34", RuleLog.StatusSeconds,
                     $"PackPlan.Covers: returns false (line 34) - inputs (available={available}, wanted={wanted})");
             }
 
@@ -101,7 +105,7 @@ internal static class PackPlan
             {
                 if (RuleLog.IsOn())
                 {
-                    RuleLog.Every("PackPlan.Covers:40", 2d,
+                    RuleLog.Every("PackPlan.Covers:40", RuleLog.StatusSeconds,
                         $"PackPlan.Covers: returns true (line 40) - inputs (available={available}, wanted={wanted})");
                 }
 
@@ -112,7 +116,7 @@ internal static class PackPlan
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("PackPlan.Covers:42", 2d,
+                RuleLog.Every("PackPlan.Covers:42", RuleLog.StatusSeconds,
                     $"PackPlan.Covers: returns false (line 42) - inputs (available={available}, wanted={wanted})");
             }
 
@@ -127,7 +131,8 @@ internal static class PackPlan
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("PackPlan.Shortfall", 2d, $"PackPlan.Shortfall(wanted={wanted}, took={took})");
+            RuleLog.Every("PackPlan.Shortfall", RuleLog.StatusSeconds,
+                $"PackPlan.Shortfall(wanted={wanted}, took={took})");
         }
 
         long sum = 0;
@@ -147,7 +152,8 @@ internal static class PackPlan
             int returnedAt52 = (int)Math.Max(0, wanted - sum);
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("PackPlan.Shortfall:52", 2d, $"PackPlan.Shortfall: returns {returnedAt52} (line 52)");
+                RuleLog.Every("PackPlan.Shortfall:52", RuleLog.StatusSeconds,
+                    $"PackPlan.Shortfall: returns {returnedAt52} (line 52)");
             }
 
             return returnedAt52;
@@ -189,7 +195,7 @@ internal static class CargoNames
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("CargoNames.IsCargo", 2d, $"CargoNames.IsCargo(prefabName={prefabName})");
+            RuleLog.Every("CargoNames.IsCargo", RuleLog.StatusSeconds, $"CargoNames.IsCargo(prefabName={prefabName})");
         }
 
         {
@@ -197,7 +203,8 @@ internal static class CargoNames
                                 prefabName.StartsWith(PrefabPrefix, StringComparison.Ordinal);
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("CargoNames.IsCargo:73", 2d, $"CargoNames.IsCargo: returns {returnedAt73} (line 73)");
+                RuleLog.Every("CargoNames.IsCargo:73", RuleLog.StatusSeconds,
+                    $"CargoNames.IsCargo: returns {returnedAt73} (line 73)");
             }
 
             return returnedAt73;
@@ -209,14 +216,16 @@ internal static class CargoNames
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("CargoNames.PieceOf", 2d, $"CargoNames.PieceOf(cargoPrefab={cargoPrefab})");
+            RuleLog.Every("CargoNames.PieceOf", RuleLog.StatusSeconds,
+                $"CargoNames.PieceOf(cargoPrefab={cargoPrefab})");
         }
 
         {
             string returnedAt80 = IsCargo(cargoPrefab) ? cargoPrefab.Substring(PrefabPrefix.Length) : null;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("CargoNames.PieceOf:80", 2d, $"CargoNames.PieceOf: returns {returnedAt80} (line 80)");
+                RuleLog.Every("CargoNames.PieceOf:80", RuleLog.StatusSeconds,
+                    $"CargoNames.PieceOf: returns {returnedAt80} (line 80)");
             }
 
             return returnedAt80;

@@ -22,7 +22,7 @@ internal sealed class KeyHintsFeature : IFeature
         bool enabled = ModSettings.On && ModSettings.ShowKeyHints.Value;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("KeyHintsFeature.IsEnabled", 2d,
+            RuleLog.Every("KeyHintsFeature.IsEnabled", RuleLog.StatusSeconds,
                 $"KeyHintsFeature.IsEnabled: {enabled} (Enable Mod {ModSettings.On})");
         }
 

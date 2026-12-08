@@ -31,7 +31,7 @@ internal static class KeyHintUi
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("KeyHintUi.Tick:25", 2d,
+                ModLog.Every("KeyHintUi.Tick:25", RuleLog.StatusSeconds,
                     $"KeyHintUi.Tick: no hints (line 25) - disabled {_disabled}, kh {kh != null}");
             }
 
@@ -45,7 +45,7 @@ internal static class KeyHintUi
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("KeyHintUi.Tick:29", 2d,
+                    ModLog.Every("KeyHintUi.Tick:29", RuleLog.StatusSeconds,
                         $"KeyHintUi.Tick: no hints (line 29) - disabled {_disabled}, kh {kh != null}");
                 }
 
@@ -60,7 +60,7 @@ internal static class KeyHintUi
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("KeyHintUi.Tick:34", 2d,
+                        ModLog.Every("KeyHintUi.Tick:34", RuleLog.StatusSeconds,
                             $"KeyHintUi.Tick: no hints (line 34) - disabled {_disabled}, kh {kh != null}");
                     }
 
@@ -78,7 +78,7 @@ internal static class KeyHintUi
                     {
                         if (RuleLog.IsOn())
                         {
-                            ModLog.Every("KeyHintUi.Tick:36", 2d,
+                            ModLog.Every("KeyHintUi.Tick:36", RuleLog.StatusSeconds,
                                 $"KeyHintUi.Tick: no hints (line 36) - disabled {_disabled}, kh {kh != null}");
                         }
 
@@ -96,7 +96,7 @@ internal static class KeyHintUi
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("KeyHintUi.Tick:39", 2d,
+                    ModLog.Every("KeyHintUi.Tick:39", RuleLog.StatusSeconds,
                         $"KeyHintUi.Tick: no hints (line 39) - disabled {_disabled}, kh {kh != null}");
                 }
 
@@ -496,7 +496,7 @@ internal static class KeyHintUi
         string keys = "Ctrl + Alt + " + BoundKey("Attack", "Mouse-1");
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("KeyHintUi.PackKeys", 2d, $"KeyHintUi.PackKeys: {keys}");
+            RuleLog.Every("KeyHintUi.PackKeys", RuleLog.StatusSeconds, $"KeyHintUi.PackKeys: {keys}");
         }
 
         return keys;
@@ -507,7 +507,7 @@ internal static class KeyHintUi
         string keys = "Alt + " + BoundKey("Remove", "Mouse-3");
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("KeyHintUi.RepackKeys", 2d, $"KeyHintUi.RepackKeys: {keys}");
+            RuleLog.Every("KeyHintUi.RepackKeys", RuleLog.StatusSeconds, $"KeyHintUi.RepackKeys: {keys}");
         }
 
         return keys;
@@ -517,7 +517,7 @@ internal static class KeyHintUi
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("KeyHintUi.RefreshKeys", 2d,
+            ModLog.Every("KeyHintUi.RefreshKeys", RuleLog.StatusSeconds,
                 $"KeyHintUi.RefreshKeys: pack '{PackKeys()}', repack '{RepackKeys()}'");
         }
 

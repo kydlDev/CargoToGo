@@ -16,6 +16,12 @@ namespace CargoToGo.Configuration;
 /// </summary>
 internal static class ModSettings
 {
+    /// One (section, key) pair of the params lists that Old / OldFloat read.
+    private const int PairStride = 2;
+
+    /// Default radius (m) of the chest search around the player.
+    private const float DefaultContainerRange = 20f;
+
     internal static ConfigEntry<bool> EnableMod { get; private set; }
     internal static ConfigEntry<float> WeightMultiplier { get; private set; }
 
@@ -51,6 +57,25 @@ internal static class ModSettings
 
     internal static bool Verbose => DebugLog != null && DebugLog.Value;
 
+    /// The orphaned lines of the config file (entries that are still in the file but no longer bound), or null when
+    /// this BepInEx build has no such member.
+    private static IDictionary Orphans(ConfigFile c)
+    {
+        // OrphanedEntries is not a public member of every BepInEx 5 build (ConfigTools.DropRemoved reaches it the same
+        // way)
+#pragma warning disable S3011 // D-030: OrphanedEntries has no public accessor
+        PropertyInfo orphans = typeof(ConfigFile).GetProperty("OrphanedEntries",
+            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+#pragma warning restore S3011
+        IDictionary dict = orphans != null ? orphans.GetValue(c, null) as IDictionary : null;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ModSettings.Orphans: member found {orphans != null}, orphaned lines {dict?.Count ?? 0}");
+        }
+
+        return dict;
+    }
+
     /// The value the player had in an entry that moved (still in the file as an orphan before DropRemoved deletes it):
     /// the first of the given (section, key, section, key, ...) pairs that holds a bool; true when there is none.
     private static bool Old(ConfigFile c, params string[] sectionAndKey)
@@ -60,12 +85,8 @@ internal static class ModSettings
             ModLog.Verbose($"ModSettings.Old(c={c})");
         }
 
-        // OrphanedEntries is not a public member of every BepInEx 5 build (ConfigTools.DropRemoved reaches it the same
-        // way)
-        PropertyInfo orphans = typeof(ConfigFile).GetProperty("OrphanedEntries",
-            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-        IDictionary dict = orphans != null ? orphans.GetValue(c, null) as IDictionary : null;
-        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += 2)
+        IDictionary dict = Orphans(c);
+        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += PairStride)
         {
             var def = new ConfigDefinition(sectionAndKey[i], sectionAndKey[i + 1]);
             bool b;
@@ -103,10 +124,8 @@ internal static class ModSettings
             ModLog.Verbose($"ModSettings.OldFloat(c={c}, fallback={fallback})");
         }
 
-        PropertyInfo orphans = typeof(ConfigFile).GetProperty("OrphanedEntries",
-            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-        IDictionary dict = orphans != null ? orphans.GetValue(c, null) as IDictionary : null;
-        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += 2)
+        IDictionary dict = Orphans(c);
+        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += PairStride)
         {
             var def = new ConfigDefinition(sectionAndKey[i], sectionAndKey[i + 1]);
             float f;
@@ -145,7 +164,7 @@ internal static class ModSettings
 
         PullFromContainers = c.Bind("General", "Enable Containers", Old(c, "Containers", "Enable"),
             "Allow packing materials from nearby chests.");
-        ContainerRange = c.Bind("Containers", "Range", 20f,
+        ContainerRange = c.Bind("Containers", "Range", DefaultContainerRange,
             "Radius (m) around the player to search for chests when packing a cargo. 0 turns CargoToGo's own search " +
             "off (combine with UseAzuCraftyBoxes to rely only on AzuCraftyBoxes' range).");
         UseAzuCraftyBoxes = c.Bind("Containers", "UseAzuCraftyBoxes", true,

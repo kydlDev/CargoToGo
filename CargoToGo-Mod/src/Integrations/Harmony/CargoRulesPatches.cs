@@ -21,7 +21,7 @@ internal static class Inv_Add1
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("Inv_Add1.Prefix:allowed", 2d,
+                RuleLog.Every("Inv_Add1.Prefix:allowed", RuleLog.StatusSeconds,
                     $"Inv_Add1.Prefix: item={item?.m_shared?.m_name} allowed (not a cargo leaving its owner)");
             }
 
@@ -31,7 +31,7 @@ internal static class Inv_Add1
         __result = false;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Inv_Add1.Prefix:vetoed", 2d,
+            RuleLog.Every("Inv_Add1.Prefix:vetoed", RuleLog.StatusSeconds,
                 $"Inv_Add1.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's " +
                 $"inventory), original skipped");
         }
@@ -49,7 +49,7 @@ internal static class Inv_Add2
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("Inv_Add2.Prefix:allowed", 2d,
+                RuleLog.Every("Inv_Add2.Prefix:allowed", RuleLog.StatusSeconds,
                     $"Inv_Add2.Prefix: item={item?.m_shared?.m_name} allowed (not a cargo leaving its owner)");
             }
 
@@ -59,7 +59,7 @@ internal static class Inv_Add2
         __result = false;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Inv_Add2.Prefix:vetoed", 2d,
+            RuleLog.Every("Inv_Add2.Prefix:vetoed", RuleLog.StatusSeconds,
                 $"Inv_Add2.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's " +
                 $"inventory), original skipped");
         }
@@ -78,7 +78,7 @@ internal static class Inv_Add3
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("Inv_Add3.Prefix:allowed", 2d,
+                RuleLog.Every("Inv_Add3.Prefix:allowed", RuleLog.StatusSeconds,
                     $"Inv_Add3.Prefix: item={item?.m_shared?.m_name} allowed (not a cargo leaving its owner)");
             }
 
@@ -88,7 +88,7 @@ internal static class Inv_Add3
         __result = false;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Inv_Add3.Prefix:vetoed", 2d,
+            RuleLog.Every("Inv_Add3.Prefix:vetoed", RuleLog.StatusSeconds,
                 $"Inv_Add3.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's " +
                 $"inventory), original skipped");
         }
@@ -106,7 +106,7 @@ internal static class Inv_Move1
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("Inv_Move1.Prefix:allowed", 2d,
+                RuleLog.Every("Inv_Move1.Prefix:allowed", RuleLog.StatusSeconds,
                     $"Inv_Move1.Prefix: item={item?.m_shared?.m_name} allowed (not a cargo leaving its owner)");
             }
 
@@ -116,7 +116,7 @@ internal static class Inv_Move1
         Rules.Warn(Loc.T("cg_cant_leave"));
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Inv_Move1.Prefix:vetoed", 2d,
+            RuleLog.Every("Inv_Move1.Prefix:vetoed", RuleLog.StatusSeconds,
                 $"Inv_Move1.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's " +
                 $"inventory), original skipped");
         }
@@ -135,7 +135,7 @@ internal static class Inv_Move2
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("Inv_Move2.Prefix:allowed", 2d,
+                RuleLog.Every("Inv_Move2.Prefix:allowed", RuleLog.StatusSeconds,
                     $"Inv_Move2.Prefix: item={item?.m_shared?.m_name} allowed (not a cargo leaving its owner)");
             }
 
@@ -146,7 +146,7 @@ internal static class Inv_Move2
         __result = false;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Inv_Move2.Prefix:vetoed", 2d,
+            RuleLog.Every("Inv_Move2.Prefix:vetoed", RuleLog.StatusSeconds,
                 $"Inv_Move2.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's " +
                 $"inventory), original skipped");
         }
@@ -164,7 +164,7 @@ internal static class Grid_Drop
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("Grid_Drop.Prefix:allowed", 2d,
+                RuleLog.Every("Grid_Drop.Prefix:allowed", RuleLog.StatusSeconds,
                     $"Grid_Drop.Prefix: item={item?.m_shared?.m_name} allowed (not a cargo leaving its owner)");
             }
 
@@ -175,7 +175,7 @@ internal static class Grid_Drop
         __result = false;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Grid_Drop.Prefix:vetoed", 2d,
+            RuleLog.Every("Grid_Drop.Prefix:vetoed", RuleLog.StatusSeconds,
                 $"Grid_Drop.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's " +
                 $"inventory), original skipped");
         }
@@ -191,7 +191,7 @@ internal static class Hum_Drop
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("Hum_Drop.Prefix", 2d,
+            ModLog.Every("Hum_Drop.Prefix", RuleLog.StatusSeconds,
                 $"Hum_Drop.Prefix(inventory={inventory}, item={item}, __result={__result})");
         }
 
@@ -199,7 +199,7 @@ internal static class Hum_Drop
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Hum_Drop.Prefix:40", 2d,
+                ModLog.Every("Hum_Drop.Prefix:40", RuleLog.StatusSeconds,
                     $"Hum_Drop.Prefix: returns true (line 40) - inputs (inventory={inventory}, item={item}, " +
                     $"__result={__result})");
             }
@@ -222,7 +222,7 @@ internal static class Hum_Drop
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Hum_Drop.Prefix:45", 2d,
+                ModLog.Every("Hum_Drop.Prefix:45", RuleLog.StatusSeconds,
                     $"Hum_Drop.Prefix: returns false (line 45) - inputs (inventory={inventory}, item={item}, " +
                     $"__result={__result})");
             }
@@ -241,7 +241,7 @@ internal static class Hum_Use
         {
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("Hum_Use.Prefix:allowed", 2d,
+                RuleLog.Every("Hum_Use.Prefix:allowed", RuleLog.StatusSeconds,
                     $"Hum_Use.Prefix: item={item?.m_shared?.m_name} is not a cargo, use allowed");
             }
 
@@ -251,7 +251,7 @@ internal static class Hum_Use
         Rules.Warn(Loc.T("cg_use_only_build"));
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("Hum_Use.Prefix:vetoed", 2d,
+            RuleLog.Every("Hum_Use.Prefix:vetoed", RuleLog.StatusSeconds,
                 $"Hum_Use.Prefix: cargo {item?.m_shared?.m_name} vetoed (a cargo is used from the build menu only)");
         }
 
@@ -272,7 +272,7 @@ internal static class Gui_RightClick
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Gui_RightClick.Prefix:61", 2d,
+                    ModLog.Every("Gui_RightClick.Prefix:61", RuleLog.StatusSeconds,
                         $"Gui_RightClick.Prefix: returns true (line 61) - inputs (grid={grid}, item={item})");
                 }
 
@@ -284,7 +284,7 @@ internal static class Gui_RightClick
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Gui_RightClick.Prefix:63", 2d,
+                    ModLog.Every("Gui_RightClick.Prefix:63", RuleLog.StatusSeconds,
                         $"Gui_RightClick.Prefix: returns false (line 63) - inputs (grid={grid}, item={item})");
                 }
 
@@ -297,7 +297,7 @@ internal static class Gui_RightClick
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("Gui_RightClick.Prefix:64", 2d,
+                        ModLog.Every("Gui_RightClick.Prefix:64", RuleLog.StatusSeconds,
                             $"Gui_RightClick.Prefix: returns false (line 64) - inputs (grid={grid}, item={item})");
                     }
 
@@ -309,7 +309,7 @@ internal static class Gui_RightClick
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Gui_RightClick.Prefix:66", 2d,
+                    ModLog.Every("Gui_RightClick.Prefix:66", RuleLog.StatusSeconds,
                         $"Gui_RightClick.Prefix: returns false (line 66) - inputs (grid={grid}, item={item})");
                 }
 

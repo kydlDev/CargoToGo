@@ -19,7 +19,7 @@ internal sealed class RepackFeature : IFeature
         bool enabled = ModSettings.On && ModSettings.Repack.Value;
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("RepackFeature.IsEnabled", 2d,
+            RuleLog.Every("RepackFeature.IsEnabled", RuleLog.StatusSeconds,
                 $"RepackFeature.IsEnabled: {enabled} (Enable Mod {ModSettings.On})");
         }
 

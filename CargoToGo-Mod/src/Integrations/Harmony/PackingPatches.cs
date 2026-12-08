@@ -23,7 +23,7 @@ internal static class Player_TryPlacePiece
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Player_TryPlacePiece.Prefix:19", 2d,
+                    ModLog.Every("Player_TryPlacePiece.Prefix:19", RuleLog.StatusSeconds,
                         $"Player_TryPlacePiece.Prefix: returns true (line 19) - inputs (__instance={__instance}, " +
                         $"piece={piece}, __result={__result})");
                 }
@@ -38,7 +38,7 @@ internal static class Player_TryPlacePiece
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("Player_TryPlacePiece.Prefix:25", 2d,
+                        ModLog.Every("Player_TryPlacePiece.Prefix:25", RuleLog.StatusSeconds,
                             $"Player_TryPlacePiece.Prefix: returns false (line 25) - inputs " +
                             $"(__instance={__instance}, piece={piece}, __result={__result})");
                     }
@@ -51,7 +51,7 @@ internal static class Player_TryPlacePiece
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Player_TryPlacePiece.Prefix:27", 2d,
+                    ModLog.Every("Player_TryPlacePiece.Prefix:27", RuleLog.StatusSeconds,
                         $"Player_TryPlacePiece.Prefix: returns true (line 27) - inputs (__instance={__instance}, " +
                         $"piece={piece}, __result={__result})");
                 }
@@ -83,7 +83,7 @@ internal static class Player_UpdatePlacement
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("PlaceState.ClearPostfix", 2d,
+            RuleLog.Every("PlaceState.ClearPostfix", RuleLog.StatusSeconds,
                 $"placement postfix: placement state cleared (piece {PlaceState.Piece?.name ?? "-"})");
         }
 
@@ -102,7 +102,7 @@ internal static class Player_ConsumeResources
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Player_ConsumeResources.Prefix:50", 2d,
+                    ModLog.Every("Player_ConsumeResources.Prefix:50", RuleLog.StatusSeconds,
                         $"Player_ConsumeResources.Prefix: returns true (line 50) - inputs (__instance={__instance}, " +
                         $"requirements={requirements})");
                 }
@@ -114,7 +114,7 @@ internal static class Player_ConsumeResources
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Player_ConsumeResources.Prefix:51", 2d,
+                    ModLog.Every("Player_ConsumeResources.Prefix:51", RuleLog.StatusSeconds,
                         $"Player_ConsumeResources.Prefix: returns true (line 51) - inputs (__instance={__instance}, " +
                         $"requirements={requirements})");
                 }
@@ -158,7 +158,7 @@ internal static class Piece_SetCreator
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Piece_SetCreator.Postfix:71", 2d,
+                    ModLog.Every("Piece_SetCreator.Postfix:71", RuleLog.StatusSeconds,
                         $"Piece_SetCreator.Postfix: returns (line 71) - inputs (__instance={__instance})");
                 }
 
@@ -169,7 +169,7 @@ internal static class Piece_SetCreator
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Piece_SetCreator.Postfix:72", 2d,
+                    ModLog.Every("Piece_SetCreator.Postfix:72", RuleLog.StatusSeconds,
                         $"Piece_SetCreator.Postfix: returns (line 72) - inputs (__instance={__instance})");
                 }
 
@@ -203,7 +203,7 @@ internal static class Player_HaveRequirements
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Player_HaveRequirements.Postfix:88", 2d,
+                    ModLog.Every("Player_HaveRequirements.Postfix:88", RuleLog.StatusSeconds,
                         $"Player_HaveRequirements.Postfix: returns (line 88) - inputs (__instance={__instance}, " +
                         $"piece={piece}, mode={mode}, __result={__result})");
                 }
@@ -221,7 +221,7 @@ internal static class Player_HaveRequirements
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Player_HaveRequirements.Postfix:93", 2d,
+                    ModLog.Every("Player_HaveRequirements.Postfix:93", RuleLog.StatusSeconds,
                         $"Player_HaveRequirements.Postfix: returns (line 93) - inputs (__instance={__instance}, " +
                         $"piece={piece}, mode={mode}, __result={__result})");
                 }
@@ -234,7 +234,7 @@ internal static class Player_HaveRequirements
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Player_HaveRequirements.Postfix:96", 2d,
+                    ModLog.Every("Player_HaveRequirements.Postfix:96", RuleLog.StatusSeconds,
                         $"Player_HaveRequirements.Postfix: returns (line 96) - inputs (__instance={__instance}, " +
                         $"piece={piece}, mode={mode}, __result={__result})");
                 }
@@ -246,7 +246,7 @@ internal static class Player_HaveRequirements
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Player_HaveRequirements.Postfix:97", 2d,
+                    ModLog.Every("Player_HaveRequirements.Postfix:97", RuleLog.StatusSeconds,
                         $"Player_HaveRequirements.Postfix: returns (line 97) - inputs (__instance={__instance}, " +
                         $"piece={piece}, mode={mode}, __result={__result})");
                 }
@@ -276,7 +276,7 @@ internal static class Hud_OnLeftClickPiece
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Hud_OnLeftClickPiece.Postfix:113", 2d,
+                    ModLog.Every("Hud_OnLeftClickPiece.Postfix:113", RuleLog.StatusSeconds,
                         "Hud_OnLeftClickPiece.Postfix: no pack (player " + (p != null) + ", EnableMod " +
                         ModSettings.On + ", PackInWorld " + ModSettings.PackInWorld.Value + ", chord " +
                         Packer.PackChord + ")");

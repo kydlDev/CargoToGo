@@ -21,6 +21,9 @@ namespace CargoToGo.Testing;
 /// </summary>
 internal static class InGameTests
 {
+    /// Largest weight difference (kg) between a cargo and its materials that still counts as equal.
+    private const float WeightTolerance = 0.01f;
+
     internal static string Startup_ConfigBound()
     {
         bool bound = ModSettings.ContainerRange != null && ModSettings.PullFromContainers != null &&
@@ -112,70 +115,10 @@ internal static class InGameTests
         var bad = new StringBuilder();
         foreach (GameObject go in db.m_items)
         {
-            if (go == null || !CargoNames.IsCargo(go.name))
+            if (go != null && CargoNames.IsCargo(go.name))
             {
-                continue;
-            }
-
-            checkedCount++;
-            ItemDrop drop = go.GetComponent<ItemDrop>();
-            Piece piece = CargoFactory.PieceFromTables(CargoNames.PieceOf(go.name));
-            GameObject pieceGo = piece != null ? piece.gameObject : null;
-            if (drop == null)
-            {
-                bad.Append(go.name).Append(": no ItemDrop; ");
-                continue;
-            }
-
-            if (pieceGo == null)
-            {
-                bad.Append(go.name).Append(": piece prefab not in ZNetScene; ");
-                continue;
-            }
-
-            if (piece == null)
-            {
-                bad.Append(go.name).Append(": prefab has no Piece; ");
-                continue;
-            }
-
-            if (piece.m_resources == null || piece.m_resources.Length == 0)
-            {
-                bad.Append(go.name).Append(": piece has no materials (")
-                    .Append(piece.m_resources == null ? "null" : "0").Append("); ");
-                continue;
-            }
-
-            ItemDrop.ItemData.SharedData sd = drop.m_itemData.m_shared;
-            float weight = 0f;
-            foreach (Piece.Requirement r in piece.m_resources)
-            {
-                if (r.m_resItem != null && r.m_amount > 0)
-                {
-                    weight += r.m_amount * r.m_resItem.m_itemData.m_shared.m_weight;
-                }
-            }
-
-            weight *= ModSettings.WeightMultiplier.Value;
-            string blocker;
-            if (Math.Abs(sd.m_weight - weight) > 0.01f)
-            {
-                bad.Append(go.name).Append(": weight ").Append(sd.m_weight).Append(" != ").Append(weight).Append("; ");
-            }
-
-            if (sd.m_teleportable != CargoFactory.ContentsTeleportable(piece, out blocker))
-            {
-                bad.Append(go.name).Append(": teleportable flag wrong; ");
-            }
-
-            if (sd.m_maxStackSize != 1 || sd.m_autoStack)
-            {
-                bad.Append(go.name).Append(": stacks; ");
-            }
-
-            if (!sd.m_name.StartsWith(CargoNames.NamePrefix))
-            {
-                bad.Append(go.name).Append(": name without prefix; ");
+                checkedCount++;
+                AppendCargoProblems(go, bad);
             }
         }
 
@@ -185,5 +128,70 @@ internal static class InGameTests
         }
 
         return bad.Length == 0 ? "PASS: " + checkedCount + " cargo(s) match their pieces" : "FAIL: " + bad;
+    }
+
+    /// Appends what is wrong with one cargo item (nothing when it matches its piece).
+    private static void AppendCargoProblems(GameObject go, StringBuilder bad)
+    {
+        ItemDrop drop = go.GetComponent<ItemDrop>();
+        Piece piece = CargoFactory.PieceFromTables(CargoNames.PieceOf(go.name));
+        if (drop == null)
+        {
+            bad.Append(go.name).Append(": no ItemDrop; ");
+        }
+        else if (piece == null)
+        {
+            bad.Append(go.name).Append(": piece prefab not in ZNetScene; ");
+        }
+        else if (piece.m_resources == null || piece.m_resources.Length == 0)
+        {
+            bad.Append(go.name).Append(": piece has no materials (")
+                .Append(piece.m_resources == null ? "null" : "0").Append("); ");
+        }
+        else
+        {
+            AppendContentProblems(go.name, drop.m_itemData.m_shared, piece, bad);
+        }
+    }
+
+    /// Appends the weight, portal, stack and name problems of a cargo whose piece has materials.
+    private static void AppendContentProblems(string name, ItemDrop.ItemData.SharedData sd, Piece piece,
+        StringBuilder bad)
+    {
+        float weight = MaterialWeight(piece) * ModSettings.WeightMultiplier.Value;
+        if (Math.Abs(sd.m_weight - weight) > WeightTolerance)
+        {
+            bad.Append(name).Append(": weight ").Append(sd.m_weight).Append(" != ").Append(weight).Append("; ");
+        }
+
+        if (sd.m_teleportable != CargoFactory.ContentsTeleportable(piece, out string _))
+        {
+            bad.Append(name).Append(": teleportable flag wrong; ");
+        }
+
+        if (sd.m_maxStackSize != 1 || sd.m_autoStack)
+        {
+            bad.Append(name).Append(": stacks; ");
+        }
+
+        if (!sd.m_name.StartsWith(CargoNames.NamePrefix, StringComparison.Ordinal))
+        {
+            bad.Append(name).Append(": name without prefix; ");
+        }
+    }
+
+    /// The summed weight (kg) of the piece's materials, before the weight multiplier.
+    private static float MaterialWeight(Piece piece)
+    {
+        float weight = 0f;
+        foreach (Piece.Requirement r in piece.m_resources)
+        {
+            if (r.m_resItem != null && r.m_amount > 0)
+            {
+                weight += r.m_amount * r.m_resItem.m_itemData.m_shared.m_weight;
+            }
+        }
+
+        return weight;
     }
 }

@@ -47,7 +47,7 @@ internal sealed class CargoPieceList : IPieceList
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("CargoPieceList.GetTagDisplayName", 2d,
+            RuleLog.Every("CargoPieceList.GetTagDisplayName", RuleLog.StatusSeconds,
                 $"CargoPieceList.GetTagDisplayName(index={index}): \"\" (the Cargos tab has no tags)");
         }
 
@@ -58,7 +58,7 @@ internal sealed class CargoPieceList : IPieceList
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("CargoPieceList.GetTagIdByIndex", 2d,
+            RuleLog.Every("CargoPieceList.GetTagIdByIndex", RuleLog.StatusSeconds,
                 $"CargoPieceList.GetTagIdByIndex(index={index}): -1 (the Cargos tab has no tags)");
         }
 
@@ -71,7 +71,7 @@ internal sealed class CargoPieceList : IPieceList
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("CargoPieceList.UpdateAvailableTags", 2d,
+            RuleLog.Every("CargoPieceList.UpdateAvailableTags", RuleLog.StatusSeconds,
                 $"CargoPieceList.UpdateAvailableTags(pieceTable={pieceTable?.name}): nothing to do (no tags)");
         }
     }
@@ -276,7 +276,7 @@ internal static class CargoTab
             Object.Destroy(go);
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("CargoTab.Install:noButton", 2d,
+                RuleLog.Every("CargoTab.Install:noButton", RuleLog.StatusSeconds,
                     $"CargoTab.Install: stopped, the clone '{go.name}' has no Button (menu keeps its vanilla tabs)");
             }
 
@@ -355,7 +355,7 @@ internal static class CargoTab
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("CargoTab.ReLayout:184", 2d,
+                    ModLog.Every("CargoTab.ReLayout:184", RuleLog.StatusSeconds,
                         $"CargoTab.ReLayout: returns (line 184) - inputs (container={container})");
                 }
 
@@ -406,7 +406,7 @@ internal static class CargoTab
                         int returnedAt209 = LocalLeft(container, a).CompareTo(LocalLeft(container, b));
                         if (RuleLog.IsOn())
                         {
-                            ModLog.Every("CargoTab.ReLayout:209", 2d,
+                            ModLog.Every("CargoTab.ReLayout:209", RuleLog.StatusSeconds,
                                 $"CargoTab.ReLayout: returns {returnedAt209} (line 209)");
                         }
 
@@ -420,7 +420,7 @@ internal static class CargoTab
                         bool returnedAt211 = r.gameObject.name == "CargoToGoTab";
                         if (RuleLog.IsOn())
                         {
-                            ModLog.Every("CargoTab.ReLayout:211", 2d,
+                            ModLog.Every("CargoTab.ReLayout:211", RuleLog.StatusSeconds,
                                 $"CargoTab.ReLayout: returns {returnedAt211} (line 211)");
                         }
 
@@ -468,7 +468,8 @@ internal static class CargoTab
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CargoTab.LocalLeft", 2d, $"CargoTab.LocalLeft(container={container}, rt={rt})");
+            ModLog.Every("CargoTab.LocalLeft", RuleLog.StatusSeconds,
+                $"CargoTab.LocalLeft(container={container}, rt={rt})");
         }
 
         var corners = new Vector3[4];
@@ -477,7 +478,8 @@ internal static class CargoTab
             float returnedAt235 = container.InverseTransformPoint(corners[0]).x - container.rect.xMin;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CargoTab.LocalLeft:235", 2d, $"CargoTab.LocalLeft: returns {returnedAt235} (line 235)");
+                ModLog.Every("CargoTab.LocalLeft:235", RuleLog.StatusSeconds,
+                    $"CargoTab.LocalLeft: returns {returnedAt235} (line 235)");
             }
 
             return returnedAt235;
