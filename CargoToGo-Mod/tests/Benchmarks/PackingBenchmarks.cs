@@ -1,24 +1,27 @@
+using System;
 using BenchmarkDotNet.Attributes;
 using CargoToGo.Features.Packing.Domain;
 
 namespace CargoToGo.Benchmarks;
 
-/// <summary>Packing rules: run when the player loads a piece into a cargo stack (comparison axis: how many inventory stacks are searched).</summary>
+/// <summary>
+///     Packing rules: run when the player loads a piece into a cargo stack (comparison axis: how many inventory stacks
+///     are searched).
+/// </summary>
 [MemoryDiagnoser]
 public class PackingBenchmarks
 {
-    int[] _available;
-    int[] _took;
-    int _wanted;
-    string _piece, _cargo;
+    private int[] _available;
+    private string _piece, _cargo;
+    private int[] _took;
+    private int _wanted;
 
-    [Params(4, 32, 128)]
-    public int Stacks { get; set; }
+    [Params(4, 32, 128)] public int Stacks { get; set; }
 
     [GlobalSetup]
     public void Setup()
     {
-        var rnd = new System.Random(2026);
+        var rnd = new Random(2026);
         _available = new int[Stacks];
         for (int i = 0; i < Stacks; i++)
         {
@@ -32,14 +35,26 @@ public class PackingBenchmarks
     }
 
     [Benchmark]
-    public int Allocate() => PackPlan.Allocate(_available, _wanted).Length;
+    public int Allocate()
+    {
+        return PackPlan.Allocate(_available, _wanted).Length;
+    }
 
     [Benchmark]
-    public bool Covers() => PackPlan.Covers(_available, _wanted);
+    public bool Covers()
+    {
+        return PackPlan.Covers(_available, _wanted);
+    }
 
     [Benchmark]
-    public int Shortfall() => PackPlan.Shortfall(_wanted, _took);
+    public int Shortfall()
+    {
+        return PackPlan.Shortfall(_wanted, _took);
+    }
 
     [Benchmark]
-    public string CargoNamesRoundTrip() => CargoNames.PieceOf(CargoNames.CargoFor(_piece)) + (CargoNames.IsCargo(_cargo) ? "" : "!");
+    public string CargoNamesRoundTrip()
+    {
+        return CargoNames.PieceOf(CargoNames.CargoFor(_piece)) + (CargoNames.IsCargo(_cargo) ? "" : "!");
+    }
 }

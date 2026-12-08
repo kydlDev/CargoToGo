@@ -1,4 +1,5 @@
 using System;
+using CargoToGo.Core;
 using CargoToGo.Features.CargoTab.Infrastructure;
 using HarmonyLib;
 using KydlCore.Common;
@@ -12,13 +13,28 @@ internal static class BuildUi_Awake
 {
     private static void Postfix(BuildUi __instance)
     {
-        try { CargoTab.Install(__instance); }
-        catch (Exception e) { ModLog.Error("Adding the Cargos tab failed; the build menu keeps its 4 vanilla tabs | " + e); }
+        try
+        {
+            CargoTab.Install(__instance);
+        }
+        catch (Exception e)
+        {
+            ModLog.Error("Adding the Cargos tab failed; the build menu keeps its 4 vanilla tabs | " + e);
+        }
     }
 }
 
 [HarmonyPatch(typeof(BuildUi), "Update")]
 internal static class BuildUi_Update
 {
-    private static void Postfix(BuildUi __instance) { CargoTab.Tick(__instance); }
+    private static void Postfix(BuildUi __instance)
+    {
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("BuildUi_Update.Postfix", 2d,
+                $"BuildUi.Update postfix: Cargos tab tick (build menu {__instance?.name})");
+        }
+
+        CargoTab.Tick(__instance);
+    }
 }

@@ -5,12 +5,14 @@ using FsCheck;
 
 namespace CargoToGo.Tests.Unit;
 
-/// <summary>The material split of a cargo: nothing is invented, nothing is over-drawn, earlier sources are used first.</summary>
+/// <summary>
+///     The material split of a cargo: nothing is invented, nothing is over-drawn, earlier sources are used first.
+/// </summary>
 [TestFixture]
 public class PackPlanTests
 {
-    static readonly Gen<int[]> Sources = Gen.Choose(0, 6).SelectMany(n => Gen.ArrayOf(n, Gen.Choose(-5, 200)));
-    static readonly Gen<int> Wanted = Gen.Choose(-5, 400);
+    private static readonly Gen<int[]> Sources = Gen.Choose(0, 6).SelectMany(n => Gen.ArrayOf(n, Gen.Choose(-5, 200)));
+    private static readonly Gen<int> Wanted = Gen.Choose(-5, 400);
 
     [Test]
     public void Allocate_UsesEarlierSourcesFirst()
@@ -100,10 +102,14 @@ public class PackPlanTests
     {
         Props.Check(Prop.ForAll(Sources.ToArbitrary(), Wanted.ToArbitrary(), (avail, wanted) =>
         {
-            var take = PackPlan.Allocate(avail, wanted);
-            var total = avail.Where(a => a > 0).Sum();
-            var ok = take.Length == avail.Length;
-            for (var i = 0; ok && i < take.Length; i++) ok = take[i] >= 0 && take[i] <= Math.Max(0, avail[i]);
+            int[] take = PackPlan.Allocate(avail, wanted);
+            int total = avail.Where(a => a > 0).Sum();
+            bool ok = take.Length == avail.Length;
+            for (int i = 0; ok && i < take.Length; i++)
+            {
+                ok = take[i] >= 0 && take[i] <= Math.Max(0, avail[i]);
+            }
+
             return ok && take.Sum() == Math.Max(0, Math.Min(wanted, total));
         }));
     }
@@ -113,10 +119,18 @@ public class PackPlanTests
     {
         Props.Check(Prop.ForAll(Sources.ToArbitrary(), Wanted.ToArbitrary(), (avail, wanted) =>
         {
-            var take = PackPlan.Allocate(avail, wanted);
-            for (var i = 0; i < take.Length; i++)
-                for (var j = i + 1; j < take.Length; j++)
-                    if (take[j] > 0 && take[i] < Math.Max(0, avail[i])) return false;
+            int[] take = PackPlan.Allocate(avail, wanted);
+            for (int i = 0; i < take.Length; i++)
+            {
+                for (int j = i + 1; j < take.Length; j++)
+                {
+                    if (take[j] > 0 && take[i] < Math.Max(0, avail[i]))
+                    {
+                        return false;
+                    }
+                }
+            }
+
             return true;
         }));
     }
@@ -126,8 +140,8 @@ public class PackPlanTests
     {
         Props.Check(Prop.ForAll(Sources.ToArbitrary(), Wanted.ToArbitrary(), (avail, wanted) =>
         {
-            var take = PackPlan.Allocate(avail, wanted);
-            var covered = PackPlan.Covers(avail, wanted);
+            int[] take = PackPlan.Allocate(avail, wanted);
+            bool covered = PackPlan.Covers(avail, wanted);
             return covered == (PackPlan.Shortfall(wanted, take) == 0);
         }));
     }
