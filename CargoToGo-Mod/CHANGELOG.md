@@ -18,7 +18,7 @@
 - Coverage and mutation testing (Stryker), every rule file of the mod measured on its own: 94.7% of the lines covered (each file at least 84%), 99.3% of the mutants caught (152 of 153).
 - Performance benchmarks (BenchmarkDotNet): 8 (stacking, carts and ships as sources and the admin cargo list added; each stays far below one frame).
 - Static analysis (SonarQube, all 456 C# rules): no Medium or High issues.
-- TestLab tests (in game with DrakesTestLab): the suite now has 11 tests (stacking, carts and ships, admin view added); the 3 green runs on the release build are still to do (the release requirement).
+- TestLab tests (in game with DrakesTestLab): the full suite of 11 tests (stacking, carts and ships, admin view added), run 3 times in a row on the release build, all green (runs c2go-g16-1, -2 and -3 on 2026-12-08, the release requirement).
 - Visual tests: 0 (the mod has no icons or 3D views of its own to check).
 ## 2.0.2
 
