@@ -173,7 +173,7 @@ internal static class CargoReportCodec
 
     private static CargoLine ParseLine(string raw)
     {
-        string[] f = (raw ?? "").Split(FieldSep);
+        string[] f = raw.Split(FieldSep);
         CargoLine line = null;
         if (f.Length == FieldCount && f[0].Length > 0 && TryCount(f[CountField], out int count) &&
             TryMaterials(f[MaterialsField], out List<MaterialAmount> materials))
@@ -204,8 +204,12 @@ internal static class CargoReportCodec
         bool ok = true;
         foreach (string part in s.Length == 0 ? Array.Empty<string>() : s.Split(MaterialSep))
         {
+            // One statement per check (no 'out' inside a chained condition): Stryker can mutate each of them.
             string[] kv = part.Split(AmountSep);
-            if (kv.Length != PairParts || kv[0].Length == 0 || !TryCount(kv[1], out int amount))
+            bool shaped = kv.Length == PairParts && kv[0].Length > 0;
+            int amount = 0;
+            bool counted = shaped && TryCount(kv[1], out amount);
+            if (!counted)
             {
                 ok = false;
                 break;

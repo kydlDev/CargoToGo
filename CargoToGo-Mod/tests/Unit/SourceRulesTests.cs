@@ -61,6 +61,15 @@ public class SourceRulesTests
     }
 
     [Test]
+    public void Facts_Summary_NamesEveryFact()
+    {
+        var facts = new ContainerFacts(true, false, true, false, true, false);
+
+        Assert.That(facts.Summary, Is.EqualTo(
+            "networked=True, gravestone=False, inUse=True, vehicle=False, vehicleInUse=True, access=False"));
+    }
+
+    [Test]
     public void Chest_IgnoresTheVehicleSetting()
     {
         ContainerFacts chest = Chest(true, false, false, true);

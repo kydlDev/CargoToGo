@@ -26,6 +26,7 @@ public class AdminViewRulesTests
     [TestCase(10d, -1d, true, TestName = "never asked")]
     [TestCase(10d, 6d, false, TestName = "asked 4 s ago")]
     [TestCase(10d, 5d, true, TestName = "asked 5 s ago")]
+    [TestCase(3d, 0d, false, TestName = "asked at time 0, 3 s ago")]
     public void ShouldRequest_Every5Seconds(double now, double last, bool expected)
     {
         Assert.That(AdminViewRules.ShouldRequest(now, last, AdminViewRules.RequestInterval), Is.EqualTo(expected));
@@ -36,6 +37,9 @@ public class AdminViewRulesTests
     [TestCase(true, 20d, -1d, false, TestName = "admin never asked - pushed list ignored")]
     [TestCase(false, 20d, 19d, false, TestName = "not an admin")]
     [TestCase(true, 5d, 10d, false, TestName = "answer older than the request")]
+    [TestCase(true, 25d, 10d, true, TestName = "admin, answer exactly at the window end")]
+    [TestCase(true, 10d, 10d, true, TestName = "admin, answer in the same instant as the request")]
+    [TestCase(true, 5d, 0d, true, TestName = "admin, asked at time 0")]
     public void AcceptReport_OnlyRightAfterAsking(bool admin, double now, double last, bool expected)
     {
         Assert.That(AdminViewRules.AcceptReport(admin, now, last, AdminViewRules.AnswerWindow),
@@ -44,6 +48,7 @@ public class AdminViewRulesTests
 
     [TestCase(30d, 5d, true)]
     [TestCase(20d, 5d, false)]
+    [TestCase(25d, 5d, false, TestName = "exactly 20 s old is not stale yet")]
     public void IsStale_After20Seconds(double now, double received, bool expected)
     {
         Assert.That(AdminViewRules.IsStale(now, received, AdminViewRules.StaleAfter), Is.EqualTo(expected));
@@ -64,6 +69,49 @@ public class AdminViewRulesTests
     }
 
     [Test]
+    public void ContentsText_WithoutANameLookup_ShowsTheTokens()
+    {
+        var mats = new List<MaterialAmount> { new("$item_wood", 2) };
+        Assert.That(AdminViewRules.ContentsText(mats, 2, null), Is.EqualTo("$item_wood x4"));
+    }
+
+    [Test]
+    public void ContentsText_NullList_IsADash()
+    {
+        Assert.That(AdminViewRules.ContentsText(null, 1, null), Is.EqualTo("-"));
+    }
+
+    [Test]
+    public void Lines_MissingNames_BecomeEmptyText()
+    {
+        var material = new MaterialAmount(null, 1);
+        var line = new CargoLine(null, null, 1, null);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(material.Token, Is.Empty);
+            Assert.That(line.Piece, Is.Empty);
+            Assert.That(line.PieceToken, Is.Empty);
+            Assert.That(line.Materials, Is.Empty);
+            Assert.That(CargoReportCodec.Clean(null), Is.Empty);
+        }
+    }
+
+    [Test]
+    public void Lines_KeepTheGivenNames()
+    {
+        var line = new CargoLine("wood_floor", "$piece_woodfloor", 3, null);
+
+        Assert.That(line.PieceToken, Is.EqualTo("$piece_woodfloor"));
+    }
+
+    [Test]
+    public void Codec_Encode_NoLines_IsEmptyText()
+    {
+        Assert.That(CargoReportCodec.Encode(null), Is.Empty);
+    }
+
+    [Test]
     public void Codec_RoundTripsTheCargoList()
     {
         var lines = new List<CargoLine>
@@ -78,6 +126,7 @@ public class AdminViewRulesTests
         Assert.That(skipped, Is.Zero);
         Assert.That(back, Has.Count.EqualTo(2));
         Assert.That(back[1].Piece, Is.EqualTo("piece_chest"));
+        Assert.That(back[1].PieceToken, Is.EqualTo("$piece_chest"));
         Assert.That(back[1].Count, Is.EqualTo(1));
         Assert.That(back[1].Materials[1].Token, Is.EqualTo("$item_copper"));
         Assert.That(back[0].Materials[0].Amount, Is.EqualTo(2));
@@ -102,6 +151,11 @@ public class AdminViewRulesTests
     [TestCase("wood_floor|$p|2|$item_wood:2", 1, 0, TestName = "one good line")]
     [TestCase("wood_floor|$p|zero|$item_wood:2", 0, 1, TestName = "count not a number")]
     [TestCase("wood_floor|$p|-3|$item_wood:2", 0, 1, TestName = "negative count")]
+    [TestCase("wood_floor|$p|0|$item_wood:2", 0, 1, TestName = "zero count")]
+    [TestCase("wood_floor|$p|2|$item_wood:0", 0, 1, TestName = "zero material amount")]
+    [TestCase("wood_floor|$p|2|:2", 0, 1, TestName = "material without name")]
+    [TestCase("wood_floor|$p|2|$item_wood:2:3", 0, 1, TestName = "material with two amounts")]
+    [TestCase("wood_floor|$p|2|$item_wood:2;$item_stone:1", 1, 0, TestName = "two materials")]
     [TestCase("wood_floor|$p|2|$item_wood", 0, 1, TestName = "material without amount")]
     [TestCase("only|three|fields", 0, 1, TestName = "too few fields")]
     [TestCase("|$p|2|", 0, 1, TestName = "no piece name")]
