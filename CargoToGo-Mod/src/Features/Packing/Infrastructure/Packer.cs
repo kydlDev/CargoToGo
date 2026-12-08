@@ -196,6 +196,13 @@ internal static class Packer
     {
         bool repeat = Time.time - _lastPack < RepeatGuardSeconds;
         bool packed = false;
+        if (repeat)
+        {
+            ModLog.Every("Packer.RepeatGuard", 2f, "Pack ignored for '" + (piece != null ? piece.name : "<none>") +
+                                                   "' by " + PName(p) + ": second pack within " +
+                                                   RepeatGuardSeconds + " s (one click = one cargo).");
+        }
+
         if (p != null && piece != null && !repeat)
         {
             _lastPack = Time.time;

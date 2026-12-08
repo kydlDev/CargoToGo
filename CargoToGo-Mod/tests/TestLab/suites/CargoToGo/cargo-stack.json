@@ -8,6 +8,7 @@
     { "do": "hook", "name": "CargoToGo.giveMaterials", "args": { "piece": "wood_floor" }, "contains": "gave" },
     { "do": "hook", "name": "CargoToGo.itemCount", "args": { "prefab": "Wood" }, "expect": 4, "label": "materials for two floors" },
     { "do": "hook", "name": "CargoToGo.pack", "args": { "piece": "wood_floor" }, "expect": true },
+    { "do": "wait", "seconds": 1, "label": "past the 0.35 s one-click-one-cargo guard" },
     { "do": "hook", "name": "CargoToGo.pack", "args": { "piece": "wood_floor" }, "expect": true },
     { "do": "hook", "name": "CargoToGo.cargoCount", "args": { "piece": "wood_floor" }, "expect": 2, "label": "two cargos" },
     { "do": "hook", "name": "CargoToGo.cargoSlots", "args": { "piece": "wood_floor" }, "expect": 1, "label": "in one slot" },
