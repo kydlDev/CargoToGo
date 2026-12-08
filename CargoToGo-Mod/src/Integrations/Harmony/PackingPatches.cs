@@ -120,7 +120,7 @@ internal static class Player_ConsumeResources
 
             ItemDrop.ItemData cargo = PlaceState.Cargo;
             PlaceState.Cargo = null;
-            bool removed = __instance.GetInventory().RemoveItem(cargo);
+            bool removed = __instance.GetInventory().RemoveOneItem(cargo); // one cargo of its stack
             if (removed)
             {
                 ModLog.Info("Cargo used: '" + Utils.GetPrefabName(PlaceState.Piece.gameObject) +

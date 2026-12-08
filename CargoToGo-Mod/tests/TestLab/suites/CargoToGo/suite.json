@@ -57,6 +57,12 @@
                             {
                                 "guid":  "com.kydldev.CargoToGo",
                                 "section":  "General",
+                                "key":  "Cargo stack size",
+                                "value":  10
+                            },
+                            {
+                                "guid":  "com.kydldev.CargoToGo",
+                                "section":  "General",
                                 "key":  "Enable Pack In World",
                                 "value":  true
                             },
@@ -107,6 +113,7 @@
                   "death-gravestone",
                   "pad-holds",
               "cart-source",
-              "cart-source-off"
+              "cart-source-off",
+              "cargo-stack"
               ]
 }

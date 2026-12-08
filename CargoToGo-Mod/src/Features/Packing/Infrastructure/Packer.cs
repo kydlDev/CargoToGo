@@ -233,12 +233,12 @@ internal static class Packer
 
     private static bool HasSlot(PackJob job)
     {
-        bool ok = job.Inventory.HaveEmptySlot();
+        bool ok = CargoSlots.HasRoomFor(job.Inventory, job.Prefab);
         if (!ok)
         {
             Say(job.Player, Loc.T("cg_no_slot"));
             ModLog.Info("Pack refused for '" + job.PieceName + "' by " + PName(job.Player) +
-                        ": inventory has no free slot.");
+                        ": no free slot and no stack of this cargo with room.");
         }
 
         ModLog.Verbose($"Packer.HasSlot: returns {ok} - piece={job.PieceName}");
@@ -369,7 +369,7 @@ internal static class Packer
     {
         ModLog.Error("Pack of '" + job.PieceName + "': " + left + " of " + itemPrefab +
                      " could not be removed after the availability check passed; pack rolled back.");
-        job.Inventory.RemoveItem(job.Cargo);
+        CargoSlots.RemoveOne(job.Inventory, job.Cargo.m_shared.m_name); // the cargo may have joined a stack
         CargoUnpacker.GiveBack(job.Player, job.Taken);
         Say(job.Player, Loc.T("cg_missing") + " " + Localization.instance.Localize(name));
     }

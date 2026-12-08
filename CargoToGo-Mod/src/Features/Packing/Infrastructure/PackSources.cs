@@ -165,7 +165,7 @@ internal static class PackSources
         if (RuleLog.IsOn())
         {
             ModLog.Every("PackSources.Usable", RuleLog.StatusSeconds,
-                $"PackSources.Usable: returns {usable} - chest={c}, {facts}");
+                $"PackSources.Usable: returns {usable} - chest={c}, {facts.Summary}");
         }
 
         return usable;

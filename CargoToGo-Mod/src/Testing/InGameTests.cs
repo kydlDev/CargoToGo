@@ -169,9 +169,9 @@ internal static class InGameTests
             bad.Append(name).Append(": teleportable flag wrong; ");
         }
 
-        if (sd.m_maxStackSize != 1 || sd.m_autoStack)
+        if (sd.m_maxStackSize != StackRules.StackSize(ModSettings.CargoStackSize.Value) || sd.m_autoStack)
         {
-            bad.Append(name).Append(": stacks; ");
+            bad.Append(name).Append(": stack size ").Append(sd.m_maxStackSize).Append(" is not the setting; ");
         }
 
         if (!sd.m_name.StartsWith(CargoNames.NamePrefix, StringComparison.Ordinal))

@@ -48,7 +48,9 @@ internal static class CargoUnpacker
             return false;
         }
 
-        if (!p.GetInventory().RemoveItem(cargo))
+        string cargoName = cargo.m_shared.m_name;
+        int before = p.GetInventory().CountItems(cargoName);
+        if (!p.GetInventory().RemoveOneItem(cargo)) // one cargo of its stack
         {
             ModLog.Warn("Unpack aborted by " + Packer.PName(p) + ": cargo for '" + pieceName +
                         "' could not be removed from the inventory.");
@@ -65,8 +67,9 @@ internal static class CargoUnpacker
             ReturnMaterials(p, piece, pieceName);
         }
 
-        bool gone = !p.GetInventory().ContainsItem(cargo);
-        ModLog.Verbose($"CargoUnpacker.UnpackChecked: returns {gone} - piece={pieceName}, free={free}");
+        bool gone = p.GetInventory().CountItems(cargoName) == before - 1;
+        ModLog.Verbose($"CargoUnpacker.UnpackChecked: returns {gone} - piece={pieceName}, free={free}, " +
+                       $"cargos before={before}");
         return gone;
     }
 

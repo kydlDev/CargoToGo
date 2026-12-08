@@ -1,0 +1,23 @@
+{
+  "name": "cargo-stack",
+  "description": "2.1.0: cargos of the same piece share one inventory slot (Cargo stack size 10); unpacking takes one cargo off the stack and gives its materials back",
+  "timeout": 90,
+  "steps": [
+    { "do": "hook", "name": "CargoToGo.arena", "contains": "arena at" },
+    { "do": "hook", "name": "CargoToGo.giveMaterials", "args": { "piece": "wood_floor" }, "contains": "gave" },
+    { "do": "hook", "name": "CargoToGo.giveMaterials", "args": { "piece": "wood_floor" }, "contains": "gave" },
+    { "do": "hook", "name": "CargoToGo.itemCount", "args": { "prefab": "Wood" }, "expect": 4, "label": "materials for two floors" },
+    { "do": "hook", "name": "CargoToGo.pack", "args": { "piece": "wood_floor" }, "expect": true },
+    { "do": "hook", "name": "CargoToGo.pack", "args": { "piece": "wood_floor" }, "expect": true },
+    { "do": "hook", "name": "CargoToGo.cargoCount", "args": { "piece": "wood_floor" }, "expect": 2, "label": "two cargos" },
+    { "do": "hook", "name": "CargoToGo.cargoSlots", "args": { "piece": "wood_floor" }, "expect": 1, "label": "in one slot" },
+    { "do": "hook", "name": "CargoToGo.unpack", "args": { "piece": "wood_floor" }, "expect": true },
+    { "do": "hook", "name": "CargoToGo.cargoCount", "args": { "piece": "wood_floor" }, "expect": 1, "label": "unpack takes ONE cargo off the stack" },
+    { "do": "hook", "name": "CargoToGo.itemCount", "args": { "prefab": "Wood" }, "expect": 2, "label": "and returns one floor's wood" },
+    { "do": "console", "command": "killall" }
+  ],
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    { "check": "noErrors", "source": "CargoToGo" }
+  ]
+}

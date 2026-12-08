@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Reflection;
 using BepInEx.Configuration;
 using CargoToGo.Core;
+using CargoToGo.Features.Packing.Domain;
 using KydlCore.Common;
 
 namespace CargoToGo.Configuration;
@@ -22,6 +23,8 @@ internal static class ModSettings
     /// Default radius (m) of the chest search around the player.
     private const float DefaultContainerRange = 20f;
 
+    private const int DefaultCargoStackSize = 10;
+
     internal static ConfigEntry<bool> EnableMod { get; private set; }
     internal static ConfigEntry<float> WeightMultiplier { get; private set; }
 
@@ -31,6 +34,7 @@ internal static class ModSettings
     internal static ConfigEntry<bool> UseAzuCraftyBoxes { get; private set; }
     internal static ConfigEntry<bool> ContainersFirst { get; private set; }
     internal static ConfigEntry<bool> IncludeVehicles { get; private set; }
+    internal static ConfigEntry<int> CargoStackSize { get; private set; }
 
     // one switch per functionality
     internal static ConfigEntry<bool> PackInWorld { get; private set; }
@@ -176,6 +180,9 @@ internal static class ModSettings
             "Take materials from chests before the player's inventory.");
         IncludeVehicles = c.Bind("Containers", "IncludeCartsAndShips", true,
             "Also pack from the storage of carts and ships in range. A cart somebody else is pulling is skipped.");
+        CargoStackSize = c.Bind("General", "Cargo stack size", DefaultCargoStackSize,
+            new ConfigDescription("How many cargos of the same piece share one inventory slot (1 = no stacking). " +
+                                  "Needs a game restart.", new AcceptableValueRange<int>(1, StackRules.MaxStackSize)));
 
         PackInWorld = c.Bind("General", "Enable Pack In World", Old(c, "PackInWorld", "Enable"),
             "Ctrl+Alt + left click with a piece selected (in the world) packs a cargo instead of placing the piece.");

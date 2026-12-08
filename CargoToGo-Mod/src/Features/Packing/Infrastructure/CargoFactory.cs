@@ -290,7 +290,7 @@ internal static class CargoFactory
         sd.m_itemType = ItemDrop.ItemData.ItemType.Material;
         sd.m_icons = new[] { piece.m_icon };
         sd.m_variants = 0;
-        sd.m_maxStackSize = 1;
+        sd.m_maxStackSize = StackRules.StackSize(ModSettings.CargoStackSize.Value);
         sd.m_autoStack = false;
         sd.m_maxQuality = 1;
         sd.m_weight = weight * ModSettings.WeightMultiplier.Value;

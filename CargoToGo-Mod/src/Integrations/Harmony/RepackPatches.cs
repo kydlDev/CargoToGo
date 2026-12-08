@@ -104,7 +104,7 @@ internal static class Player_RemovePiece
     /// </summary>
     private static bool TryArm(Player player, Piece piece)
     {
-        bool slotFree = player.GetInventory().HaveEmptySlot();
+        bool slotFree = CargoSlots.HasRoomFor(player.GetInventory(), CargoLookup.GetCargoPrefab(piece));
         ZNetView nv = piece.GetComponent<ZNetView>();
         bool valid = nv != null && nv.IsValid();
         if (!slotFree)

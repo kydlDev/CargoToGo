@@ -19,7 +19,7 @@ internal readonly struct ContainerFacts
         if (RuleLog.IsOn())
         {
             RuleLog.Every("ContainerFacts.ContainerFacts", RuleLog.StatusSeconds,
-                $"ContainerFacts.ContainerFacts({this})");
+                $"ContainerFacts.ContainerFacts({Summary})");
         }
     }
 
@@ -40,7 +40,8 @@ internal readonly struct ContainerFacts
     /// <summary>Container.CheckAccess for the player (private chests of other players say no).</summary>
     internal bool Access { get; }
 
-    public override string ToString() =>
+    /// <summary>The facts in one line, for the log.</summary>
+    internal string Summary =>
         $"networked={Networked}, gravestone={Gravestone}, inUse={InUse}, vehicle={Vehicle}, " +
         $"vehicleInUse={VehicleInUse}, access={Access}";
 }
@@ -63,7 +64,7 @@ internal static class SourceRules
         if (RuleLog.IsOn())
         {
             RuleLog.Every("SourceRules.IsUsable", RuleLog.StatusSeconds,
-                $"SourceRules.IsUsable: returns {usable} - {facts}, includeVehicles={includeVehicles}");
+                $"SourceRules.IsUsable: returns {usable} - {facts.Summary}, includeVehicles={includeVehicles}");
         }
 
         return usable;

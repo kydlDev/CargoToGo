@@ -105,7 +105,7 @@ internal static class TestHooks
             if (CargoLookup.IsCargo(it) &&
                 (string.IsNullOrEmpty(pieceName) || CargoLookup.PieceNameOf(it) == pieceName))
             {
-                n++;
+                n += it.m_stack;
             }
         }
 
@@ -250,6 +250,28 @@ internal static class TestHooks
         Player p = Player.m_localPlayer;
         Piece pc = PieceByName(piece);
         return p != null && pc != null && Packer.TryPack(p, pc);
+    }
+
+    /// <summary>Inventory slots the cargos of this piece take (2.1.0: cargos of one piece stack in one slot).</summary>
+    [TestHook("CargoToGo.cargoSlots")]
+    private static int CargoSlotsOf(string piece)
+    {
+        Player p = Player.m_localPlayer;
+        if (p == null)
+        {
+            return -1;
+        }
+
+        int n = 0;
+        foreach (ItemDrop.ItemData it in p.GetInventory().GetAllItems())
+        {
+            if (CargoLookup.IsCargo(it) && CargoLookup.PieceNameOf(it) == piece)
+            {
+                n++;
+            }
+        }
+
+        return n;
     }
 
     /// <summary>Cargos of this piece (empty = any piece) in the player's inventory.</summary>
