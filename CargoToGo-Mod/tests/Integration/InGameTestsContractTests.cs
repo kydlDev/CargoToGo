@@ -3,6 +3,7 @@
 using System;
 using System.Linq;
 using System.Reflection;
+using CargoToGo.Tests.Common;
 
 namespace CargoToGo.Tests.Integration;
 

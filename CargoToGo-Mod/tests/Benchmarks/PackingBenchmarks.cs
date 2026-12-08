@@ -2,7 +2,7 @@ using System;
 using BenchmarkDotNet.Attributes;
 using CargoToGo.Features.Packing.Domain;
 
-namespace CargoToGo.Benchmarks;
+namespace CargoToGo.Tests.Benchmarks;
 
 /// <summary>
 ///     Packing rules: run when the player loads a piece into a cargo stack (comparison axis: how many inventory stacks

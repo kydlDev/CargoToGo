@@ -2,6 +2,7 @@
 
 using System.IO;
 using System.Linq;
+using CargoToGo.Tests.Common;
 
 namespace CargoToGo.Tests.Integration;
 

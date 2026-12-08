@@ -3,6 +3,7 @@
 using System;
 using System.Linq;
 using CargoToGo.Features.Packing.Domain;
+using CargoToGo.Tests.Common;
 using FsCheck;
 
 namespace CargoToGo.Tests.Unit;

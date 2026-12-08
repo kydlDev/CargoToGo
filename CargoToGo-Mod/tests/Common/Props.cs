@@ -6,7 +6,7 @@ using FsCheck;
 // qualifier it thinks is redundant
 using CheckConfig = FsCheck.Configuration;
 
-namespace CargoToGo.Tests;
+namespace CargoToGo.Tests.Common;
 
 /// <summary>
 ///     Property-based tests (Claude\testing\TEST_QUALITY.md). A property is a rule that must hold for EVERY input;

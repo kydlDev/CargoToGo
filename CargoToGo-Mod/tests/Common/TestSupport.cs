@@ -4,7 +4,7 @@ using System;
 using System.IO;
 using System.Reflection;
 
-namespace CargoToGo.Tests;
+namespace CargoToGo.Tests.Common;
 
 /// <summary>
 ///     Where things are, found by walking up from the test assembly to the folder that holds Directory.Build.props.
@@ -244,8 +244,9 @@ internal static class ModAssembly
 
 /// Makes the test process find game / BepInEx assemblies in the ref folder, and KydlCore.dll in KydlCore's build
 /// folder, when something asks for them.
-[SetUpFixture]
-public sealed class GameAssemblyResolver
+// each test project derives one [SetUpFixture] from this in its own root namespace (NUnit runs a set-up fixture only
+// for the tests in its namespace and below)
+public abstract class GameAssemblyResolver
 {
     [OneTimeSetUp]
     public void Install()

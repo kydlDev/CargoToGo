@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using CargoToGo.Tests.Common;
 
 namespace CargoToGo.Tests.Integration;
 

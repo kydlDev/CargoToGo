@@ -6,7 +6,7 @@ using BenchmarkDotNet.Attributes;
 using CargoToGo.Features.AdminView.Domain;
 using CargoToGo.Features.Packing.Domain;
 
-namespace CargoToGo.Benchmarks;
+namespace CargoToGo.Tests.Benchmarks;
 
 /// <summary>
 ///     The 2.0.3 rules (rule 30): StackRules walks the matching cargo stacks of the inventory when a cargo is packed,

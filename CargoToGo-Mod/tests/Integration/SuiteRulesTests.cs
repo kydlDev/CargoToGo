@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
+using CargoToGo.Tests.Common;
 
 namespace CargoToGo.Tests.Integration;
 

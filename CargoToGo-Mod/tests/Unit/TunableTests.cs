@@ -2,6 +2,7 @@
 
 using System;
 using System.Reflection;
+using CargoToGo.Tests.Common;
 using FsCheck;
 
 namespace CargoToGo.Tests.Unit;

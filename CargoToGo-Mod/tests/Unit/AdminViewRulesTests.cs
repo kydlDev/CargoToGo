@@ -2,6 +2,7 @@
 
 using System.Collections.Generic;
 using CargoToGo.Features.AdminView.Domain;
+using CargoToGo.Tests.Common;
 using FsCheck;
 
 namespace CargoToGo.Tests.Unit;

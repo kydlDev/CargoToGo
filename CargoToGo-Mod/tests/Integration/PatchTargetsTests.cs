@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using CargoToGo.Tests.Common;
 using Mono.Cecil;
 
 namespace CargoToGo.Tests.Integration;

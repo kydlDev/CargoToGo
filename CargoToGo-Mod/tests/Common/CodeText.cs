@@ -2,7 +2,7 @@
 
 using System.Text;
 
-namespace CargoToGo.Tests;
+namespace CargoToGo.Tests.Common;
 
 /// <summary>
 ///     C# source as code only, for the tests that read source: strings, chars and comments become spaces (same length,
