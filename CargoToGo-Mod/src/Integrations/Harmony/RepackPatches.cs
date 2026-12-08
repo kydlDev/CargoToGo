@@ -22,72 +22,11 @@ internal static class Player_RemovePiece
     internal static bool Prefix(Player __instance)
     {
         Pending = null;
+        bool runVanilla = true;
         try
         {
-            if (!ModSettings.On || !ModSettings.Repack.Value || __instance != Player.m_localPlayer || !Packer.Alt)
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("Player_RemovePiece.Prefix:24", RuleLog.StatusSeconds,
-                        $"Player_RemovePiece.Prefix: returns true (line 24) - inputs (__instance={__instance})");
-                }
-
-                return true;
-            }
-
-            Piece piece = __instance.GetHoveringPiece();
-            if (piece == null)
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("Player_RemovePiece.Prefix:26", RuleLog.StatusSeconds,
-                        $"Player_RemovePiece.Prefix: returns true (line 26) - inputs (__instance={__instance})");
-                }
-
-                return true;
-            }
-
-            if (!Packer.IsBuiltFromCargo(piece) && !ModSettings.AltDestroyAnyPiece.Value)
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("Player_RemovePiece.Prefix:27", RuleLog.StatusSeconds,
-                        $"Player_RemovePiece.Prefix: returns true (line 27) - inputs (__instance={__instance})");
-                }
-
-                return true;
-            }
-
-            if (CargoFactory.GetCargoPrefab(piece) == null)
-            {
-                ModLog.Warn("ALT-destroy of '" + Utils.GetPrefabName(piece.gameObject) +
-                            "': no cargo prefab exists, using normal destroy.");
-                return true;
-            }
-
-            if (!__instance.GetInventory().HaveEmptySlot())
-            {
-                __instance.Message(MessageHud.MessageType.Center, Loc.T("cg_no_slot"));
-                ModLog.Info("ALT-destroy of '" + Utils.GetPrefabName(piece.gameObject) + "' blocked for " +
-                            Packer.PName(__instance) + ": no free inventory slot.");
-                return false;
-            }
-
-            ZNetView nv = piece.GetComponent<ZNetView>();
-            if (nv == null || !nv.IsValid())
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("Player_RemovePiece.Prefix:36", RuleLog.StatusSeconds,
-                        $"Player_RemovePiece.Prefix: returns true (line 36) - inputs (__instance={__instance})");
-                }
-
-                return true;
-            }
-
-            nv.ClaimOwnership(); // so the removal runs on this machine
-            Pending = piece;
-            PendingTime = Time.time;
+            Piece piece = RepackCandidate(__instance);
+            runVanilla = piece == null || TryArm(__instance, piece);
         }
         catch (Exception e)
         {
@@ -98,10 +37,71 @@ internal static class Player_RemovePiece
         if (RuleLog.IsOn())
         {
             RuleLog.Every("RemovePiece.Prefix:end", RuleLog.StatusSeconds,
-                $"RemovePiece prefix: removal goes on, pending repack {(Pending != null ? Pending.name : "-")}");
+                $"RemovePiece prefix: removal goes on {runVanilla}, pending repack " +
+                $"{(Pending != null ? Pending.name : "-")}");
         }
 
-        return true;
+        return runVanilla;
+    }
+
+    /// <summary>
+    ///     The hovered piece when this removal is an ALT repack that can make a cargo (feature on, local player, ALT
+    ///     held, piece built from a cargo or any piece allowed, a cargo prefab exists); null for a normal removal.
+    /// </summary>
+    private static Piece RepackCandidate(Player player)
+    {
+        bool switchedOn = ModSettings.On && ModSettings.Repack.Value;
+        bool wanted = switchedOn && player == Player.m_localPlayer && Packer.Alt;
+        Piece piece = wanted ? player.GetHoveringPiece() : null;
+        bool allowed = piece != null && (Packer.IsBuiltFromCargo(piece) || ModSettings.AltDestroyAnyPiece.Value);
+        bool hasCargo = allowed && CargoFactory.GetCargoPrefab(piece) != null;
+        if (allowed && !hasCargo)
+        {
+            ModLog.Warn("ALT-destroy of '" + Utils.GetPrefabName(piece.gameObject) +
+                        "': no cargo prefab exists, using normal destroy.");
+        }
+
+        Piece candidate = hasCargo ? piece : null;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("Player_RemovePiece.RepackCandidate", RuleLog.StatusSeconds,
+                $"Player_RemovePiece.RepackCandidate: switched on {switchedOn}, wanted {wanted}, hovered " +
+                $"{(piece != null ? piece.name : "<none>")}, allowed {allowed}, cargo prefab {hasCargo}");
+        }
+
+        return candidate;
+    }
+
+    /// <summary>
+    ///     Arms the repack of <paramref name="piece" /> when the player has a free slot for the cargo. Returns whether
+    ///     the vanilla removal may run (false = blocked: no slot for the cargo).
+    /// </summary>
+    private static bool TryArm(Player player, Piece piece)
+    {
+        bool slotFree = player.GetInventory().HaveEmptySlot();
+        ZNetView nv = piece.GetComponent<ZNetView>();
+        bool valid = nv != null && nv.IsValid();
+        if (!slotFree)
+        {
+            player.Message(MessageHud.MessageType.Center, Loc.T("cg_no_slot"));
+            ModLog.Info("ALT-destroy of '" + Utils.GetPrefabName(piece.gameObject) + "' blocked for " +
+                        Packer.PName(player) + ": no free inventory slot.");
+        }
+        else if (valid)
+        {
+            nv.ClaimOwnership(); // so the removal runs on this machine
+            Pending = piece;
+            PendingTime = Time.time;
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("Player_RemovePiece.TryArm", RuleLog.StatusSeconds,
+                $"Player_RemovePiece.TryArm: piece {piece.name}, slot free {slotFree}, network view valid {valid}, " +
+                $"armed {Pending != null}");
+        }
+
+        return slotFree;
     }
 
     internal static void Postfix(bool __result)
@@ -122,71 +122,106 @@ internal static class Player_RemovePiece
 [HarmonyPatch(typeof(Piece), nameof(Piece.DropResources))]
 internal static class Piece_DropResources
 {
+    /// <summary>Seconds between ALT-destroy and the drop call after which the repack is given up.</summary>
+    private const float RepackTimeoutSeconds = 1.5f;
+
     internal static bool Prefix(Piece __instance)
     {
+        bool runVanilla = true;
         try
         {
             Piece pending = Player_RemovePiece.Pending;
-            if (pending == null || !ReferenceEquals(pending, __instance))
+            if (pending != null && ReferenceEquals(pending, __instance))
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("Piece_DropResources.Prefix:56", RuleLog.StatusSeconds,
-                        $"Piece_DropResources.Prefix: returns true (line 56) - inputs (__instance={__instance})");
-                }
-
-                return true;
+                Player_RemovePiece.Pending = null;
+                runVanilla = !Repack(__instance); // repacked = skip the normal material drops
             }
-
-            Player_RemovePiece.Pending = null;
-            string pieceName = Utils.GetPrefabName(__instance.gameObject);
-            if (Packer.FreeKeyActive(__instance))
-            {
-                ModLog.Verbose("Repack of '" + pieceName +
-                               "' skipped: free-build world key is active, vanilla drops nothing.");
-                return true;
-            }
-
-            if (Time.time - Player_RemovePiece.PendingTime > 1.5f)
-            {
-                ModLog.Warn("Repack of '" + pieceName + "' timed out (removal took >1.5s); normal drops used.");
-                return true;
-            }
-
-            Player p = Player.m_localPlayer;
-            GameObject prefab = CargoFactory.GetCargoPrefab(__instance);
-            if (p == null || prefab == null)
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("Piece_DropResources.Prefix:68", RuleLog.StatusSeconds,
-                        $"Piece_DropResources.Prefix: returns true (line 68) - inputs (__instance={__instance})");
-                }
-
-                return true;
-            }
-
-            ItemDrop.ItemData cargo = prefab.GetComponent<ItemDrop>().m_itemData.Clone();
-            cargo.m_dropPrefab = prefab;
-            cargo.m_stack = 1;
-            cargo.m_quality = 1;
-            if (!p.GetInventory().AddItem(cargo))
-            {
-                ModLog.Warn("Repack of '" + pieceName + "' by " + Packer.PName(p) +
-                            ": AddItem failed, normal material drops used.");
-                return true; // no room: fall back to normal drops
-            }
-
-            p.Message(MessageHud.MessageType.Center,
-                Loc.T("cg_repacked") + " " + Localization.instance.Localize(__instance.m_name));
-            ModLog.Info("Cargo repacked from piece '" + pieceName + "' by " + Packer.PName(p) +
-                        " (normal drops skipped).");
-            return false; // skip the normal material drops
         }
         catch (Exception e)
         {
             ModLog.Error("Piece.DropResources hook failed" + " | " + e);
-            return true;
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("Piece_DropResources.Prefix", RuleLog.StatusSeconds,
+                $"Piece_DropResources.Prefix: normal drops {runVanilla} - piece {__instance}");
+        }
+
+        return runVanilla;
+    }
+
+    /// <summary>
+    ///     Puts the cargo of <paramref name="piece" /> into the local player's inventory instead of its materials.
+    ///     Returns whether that happened (false = the normal material drops are used).
+    /// </summary>
+    private static bool Repack(Piece piece)
+    {
+        string pieceName = Utils.GetPrefabName(piece.gameObject);
+        string skip = RepackBlocker(piece, pieceName);
+        Player p = Player.m_localPlayer;
+        GameObject prefab = skip == null ? CargoFactory.GetCargoPrefab(piece) : null;
+        bool added = false;
+        if (p != null && prefab != null)
+        {
+            ItemDrop.ItemData cargo = prefab.GetComponent<ItemDrop>().m_itemData.Clone();
+            cargo.m_dropPrefab = prefab;
+            cargo.m_stack = 1;
+            cargo.m_quality = 1;
+            added = p.GetInventory().AddItem(cargo);
+            ReportRepack(piece, pieceName, p, added);
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("Piece_DropResources.Repack", RuleLog.StatusSeconds,
+                $"Piece_DropResources.Repack: piece {pieceName}, blocker {skip ?? "<none>"}, player {p != null}, " +
+                $"cargo prefab {prefab != null}, added {added}");
+        }
+
+        return added;
+    }
+
+    /// <summary>Why the repack of the piece cannot happen (free-build key, timeout), or null when it can.</summary>
+    private static string RepackBlocker(Piece piece, string pieceName)
+    {
+        string blocker = null;
+        if (Packer.FreeKeyActive(piece))
+        {
+            blocker = "free-build world key";
+            ModLog.Verbose("Repack of '" + pieceName +
+                           "' skipped: free-build world key is active, vanilla drops nothing.");
+        }
+        else if (Time.time - Player_RemovePiece.PendingTime > RepackTimeoutSeconds)
+        {
+            blocker = "timed out";
+            ModLog.Warn("Repack of '" + pieceName + "' timed out (removal took >" + RepackTimeoutSeconds +
+                        "s); normal drops used.");
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("Piece_DropResources.RepackBlocker", RuleLog.StatusSeconds,
+                $"Piece_DropResources.RepackBlocker: piece {pieceName} - {blocker ?? "<none>"}");
+        }
+
+        return blocker;
+    }
+
+    /// <summary>Tells the player and the log whether the cargo went into the inventory.</summary>
+    private static void ReportRepack(Piece piece, string pieceName, Player p, bool added)
+    {
+        if (added)
+        {
+            p.Message(MessageHud.MessageType.Center,
+                Loc.T("cg_repacked") + " " + Localization.instance.Localize(piece.m_name));
+            ModLog.Info("Cargo repacked from piece '" + pieceName + "' by " + Packer.PName(p) +
+                        " (normal drops skipped).");
+        }
+        else
+        {
+            ModLog.Warn("Repack of '" + pieceName + "' by " + Packer.PName(p) +
+                        ": AddItem failed, normal material drops used.");
         }
     }
 }

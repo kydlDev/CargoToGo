@@ -19,6 +19,36 @@ namespace CargoToGo.Features.KeyHints.Infrastructure;
 /// </summary>
 internal static class KeyHintUi
 {
+    /// <summary>Frames between two reads of the bound keys (a rebinding shows within about a second).</summary>
+    private const int RefreshEveryFrames = 60;
+
+    /// <summary>Seconds between two "showing the key hints" status lines.</summary>
+    private const double ShowingStatusSeconds = 5d;
+
+    /// <summary>A text smaller than this share of the other one is implausible (auto-size read wrong).</summary>
+    private const float MinSizeRatio = 0.6f;
+
+    /// <summary>Space (px) between the Pack and the Repack hint.</summary>
+    private const float RowSpacing = 45f;
+
+    /// <summary>Space (px) between a hint's label and its key chip.</summary>
+    private const float HintSpacing = 10f;
+
+    /// <summary>Padding (px) left and right of the key text inside its chip, and added to its height.</summary>
+    private const float ChipPadding = 12f;
+
+    /// <summary>Smallest gap (px) between the vanilla bar and the row above it.</summary>
+    private const float MinRowGap = 10f;
+
+    /// <summary>The gap above the vanilla bar as a share of the bar's height.</summary>
+    private const float RowGapFactor = 0.9f;
+
+    /// <summary>Half, for the centre between two edges.</summary>
+    private const float Half = 0.5f;
+
+    /// <summary>Most lines the debug dump of the hint bar writes.</summary>
+    private const int MaxDumpLines = 150;
+
     private static global::KeyHints _builtFor;
     private static GameObject _row, _packHint;
     private static TMP_Text _packKey, _repackKey;
@@ -27,12 +57,13 @@ internal static class KeyHintUi
 
     internal static void Tick(global::KeyHints kh)
     {
-        if (_disabled || kh == null)
+        GameObject bh = _disabled || kh == null ? null : kh.m_buildHints;
+        if (bh == null)
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("KeyHintUi.Tick:25", RuleLog.StatusSeconds,
-                    $"KeyHintUi.Tick: no hints (line 25) - disabled {_disabled}, kh {kh != null}");
+                ModLog.Every("KeyHintUi.Tick:none", RuleLog.StatusSeconds,
+                    $"KeyHintUi.Tick: no hints - disabled {_disabled}, kh {kh != null}, build hint bar {bh != null}");
             }
 
             return;
@@ -40,83 +71,7 @@ internal static class KeyHintUi
 
         try
         {
-            GameObject bh = kh.m_buildHints;
-            if (bh == null)
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("KeyHintUi.Tick:29", RuleLog.StatusSeconds,
-                        $"KeyHintUi.Tick: no hints (line 29) - disabled {_disabled}, kh {kh != null}");
-                }
-
-                return;
-            }
-
-            bool want = ModSettings.On && ModSettings.ShowKeyHints.Value && bh.activeInHierarchy &&
-                        !ZInput.IsGamepadActive();
-            if (_row == null || _builtFor != kh)
-            {
-                if (!want)
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Every("KeyHintUi.Tick:34", RuleLog.StatusSeconds,
-                            $"KeyHintUi.Tick: no hints (line 34) - disabled {_disabled}, kh {kh != null}");
-                    }
-
-                    return;
-                }
-
-                if (_row != null)
-                {
-                    Object.Destroy(_row);
-                }
-
-                if (!Build(kh))
-                {
-                    _disabled = true;
-                    {
-                        if (RuleLog.IsOn())
-                        {
-                            ModLog.Every("KeyHintUi.Tick:36", RuleLog.StatusSeconds,
-                                $"KeyHintUi.Tick: no hints (line 36) - disabled {_disabled}, kh {kh != null}");
-                        }
-
-                        return;
-                    }
-                }
-            }
-
-            if (_row.activeSelf != want)
-            {
-                _row.SetActive(want);
-            }
-
-            if (!want)
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("KeyHintUi.Tick:39", RuleLog.StatusSeconds,
-                        $"KeyHintUi.Tick: no hints (line 39) - disabled {_disabled}, kh {kh != null}");
-                }
-
-                return;
-            }
-
-            _packHint.SetActive(ModSettings.PackInWorld.Value);
-            Position(bh);
-            if (Time.frameCount - _lastRefresh > 60)
-            {
-                _lastRefresh = Time.frameCount;
-                RefreshKeys();
-            }
-
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("KeyHintUi.Tick", 5d,
-                    $"KeyHintUi.Tick: showing the key hints (pack hint {ModSettings.PackInWorld.Value}, last key " +
-                    $"refresh frame {_lastRefresh})");
-            }
+            TickHints(kh, bh);
         }
         catch (Exception e)
         {
@@ -125,102 +80,209 @@ internal static class KeyHintUi
         }
     }
 
+    /// <summary>One frame of the hint row: build it when needed, show or hide it, place it, refresh its keys.</summary>
+    private static void TickHints(global::KeyHints kh, GameObject bh)
+    {
+        bool want = WantHints(bh);
+        bool ready = EnsureRow(kh, want);
+        if (ready)
+        {
+            ShowRow(bh, want);
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("KeyHintUi.Tick", ShowingStatusSeconds,
+                $"KeyHintUi.Tick: want {want}, row ready {ready}, disabled {_disabled} (pack hint " +
+                $"{ModSettings.PackInWorld.Value}, last key refresh frame {_lastRefresh})");
+        }
+    }
+
+    /// <summary>The hints are wanted: mod and hints on, the vanilla build bar visible, no gamepad in use.</summary>
+    private static bool WantHints(GameObject bh)
+    {
+        bool switchedOn = ModSettings.On && ModSettings.ShowKeyHints.Value;
+        bool want = switchedOn && bh.activeInHierarchy && !ZInput.IsGamepadActive();
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("KeyHintUi.WantHints", RuleLog.StatusSeconds,
+                $"KeyHintUi.WantHints: {want} - switched on {switchedOn}, bar visible {bh.activeInHierarchy}");
+        }
+
+        return want;
+    }
+
+    /// <summary>
+    ///     Builds the row for this hint bar when it is wanted and missing or built for another bar. Returns whether a
+    ///     row for this bar exists afterwards (a failed build disables the hints for the session).
+    /// </summary>
+    private static bool EnsureRow(global::KeyHints kh, bool want)
+    {
+        bool stale = _row == null || _builtFor != kh;
+        if (stale && want)
+        {
+            if (_row != null)
+            {
+                Object.Destroy(_row);
+            }
+
+            _disabled = !Build(kh);
+        }
+
+        bool ready = !_disabled && _row != null && _builtFor == kh;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("KeyHintUi.EnsureRow", RuleLog.StatusSeconds,
+                $"KeyHintUi.EnsureRow: stale {stale}, want {want}, disabled {_disabled}, ready {ready}");
+        }
+
+        return ready;
+    }
+
+    /// <summary>
+    ///     Shows or hides the row; a shown row is placed above the bar and its keys are refreshed now and then.
+    /// </summary>
+    private static void ShowRow(GameObject bh, bool want)
+    {
+        if (_row.activeSelf != want)
+        {
+            _row.SetActive(want);
+        }
+
+        bool refresh = want && Time.frameCount - _lastRefresh > RefreshEveryFrames;
+        if (want)
+        {
+            _packHint.SetActive(ModSettings.PackInWorld.Value);
+            Position(bh);
+        }
+
+        if (refresh)
+        {
+            _lastRefresh = Time.frameCount;
+            RefreshKeys();
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("KeyHintUi.ShowRow", RuleLog.StatusSeconds,
+                $"KeyHintUi.ShowRow: shown {want}, keys refreshed {refresh} (frame {Time.frameCount})");
+        }
+    }
+
     // ------------------------------------------------------------------ build
     private static bool Build(global::KeyHints kh)
     {
         GameObject bh = kh.m_buildHints;
-        TMP_Text label = null, key = null;
-        if (TryFindHintRoot(bh.transform, out Transform tpl))
+        bool hasTemplate = TryFindHintRoot(bh.transform, out Transform tpl);
+        if (!(hasTemplate && PickTexts(tpl, out TMP_Text label, out TMP_Text key)) &&
+            !FallbackTexts(bh, out label, out key))
         {
-            var t = new List<TMP_Text>(tpl.GetComponentsInChildren<TMP_Text>(false));
-            if (t.Count != 2)
-            {
-                t = new List<TMP_Text>(tpl.GetComponentsInChildren<TMP_Text>(true));
-            }
-
-            if (t.Count >= 2)
-            {
-                label = t[0];
-                key = t[1];
-                // use screen position if it tells us which one is left of the other
-                if (t[0].transform.position.x > t[1].transform.position.x + 1f)
-                {
-                    label = t[1];
-                    key = t[0];
-                }
-            }
-        }
-
-        if (label == null)
-        {
-            TMP_Text[] any = bh.GetComponentsInChildren<TMP_Text>(true);
-            if (any.Length == 0)
-            {
-                ModLog.Warn("Key hint bar: no TextMeshPro text found under '" + bh.name + "'; hints not added.");
-                return false;
-            }
-
-            label = key = any[0];
+            ModLog.Warn("Key hint bar: no TextMeshPro text found under '" + bh.name + "'; hints not added.");
+            return false;
         }
 
         // Vanilla texts may auto-size, so TMP's fontSize property can be wrong; read the size actually rendered.
         float labelSize = EffectiveSize(label), keySize = EffectiveSize(key);
-        if (labelSize < keySize * 0.6f)
-        {
-            labelSize = keySize; // implausibly small label -> use the key text size
-        }
-
-        if (keySize < labelSize * 0.6f)
-        {
-            keySize = labelSize;
-        }
-
+        BalanceSizes(ref labelSize, ref keySize);
         ModLog.Verbose("Key hint font sizes: label " + labelSize + " (property " + label.fontSize + ", autosize " +
                        label.enableAutoSizing + "), key " + keySize + " (property " + key.fontSize + ", autosize " +
                        key.enableAutoSizing + ")");
 
-        Image chipImg = null;
-        for (Transform t = key.transform; t != null && t != bh.transform; t = t.parent)
-        {
-            Image im = t.GetComponent<Image>();
-            if (im != null)
-            {
-                chipImg = im;
-                break;
-            }
-        }
-
+        Image chipImg = ChipImageOf(key, bh.transform);
         if (ModLog.DebugOn)
         {
             DumpHierarchy(bh.transform, tpl, label, key, chipImg);
         }
 
+        CreateRow(bh);
+        var style = new HintStyle(label, key, labelSize, keySize, chipImg);
+        _packHint = AddHint("Pack", style, Loc.T("cg_hint_pack"), PackKeys(), out _packKey);
+        _ = AddHint("Repack", style, Loc.T("cg_hint_repack"), RepackKeys(), out _repackKey);
+        _builtFor = kh;
+        ModLog.Info("Key hint bar: added Pack/Repack hints (font " + labelSize + "/" + keySize + ")" + (tpl != null
+            ? " (style copied from '" + tpl.name + "')."
+            : " (no template hint found, used first text style)."));
+        return _row != null && _builtFor == kh;
+    }
+
+    /// <summary>The label and key texts of a vanilla hint: the left one is the label (by screen position).</summary>
+    private static bool PickTexts(Transform tpl, out TMP_Text label, out TMP_Text key)
+    {
+        var t = new List<TMP_Text>(tpl.GetComponentsInChildren<TMP_Text>(false));
+        if (t.Count != 2)
+        {
+            t = new List<TMP_Text>(tpl.GetComponentsInChildren<TMP_Text>(true));
+        }
+
+        bool found = t.Count >= 2;
+        bool swapped = found && t[0].transform.position.x > t[1].transform.position.x + 1f;
+        int labelAt = swapped ? 1 : 0;
+        label = found ? t[labelAt] : null;
+        key = found ? t[1 - labelAt] : null;
+        ModLog.Verbose($"KeyHintUi.PickTexts: template {tpl.name}, texts {t.Count}, found {found}, swapped {swapped}");
+        return found;
+    }
+
+    /// <summary>No usable template hint: the first text under the bar is used for label and key alike.</summary>
+    private static bool FallbackTexts(GameObject bh, out TMP_Text label, out TMP_Text key)
+    {
+        TMP_Text[] any = bh.GetComponentsInChildren<TMP_Text>(true);
+        label = key = any.Length > 0 ? any[0] : null;
+        ModLog.Verbose($"KeyHintUi.FallbackTexts: {any.Length} text(s) under {bh.name}");
+        return label != null;
+    }
+
+    /// <summary>
+    ///     An implausibly small size (under <see cref="MinSizeRatio" /> of the other) takes the other size.
+    /// </summary>
+    private static void BalanceSizes(ref float labelSize, ref float keySize)
+    {
+        if (labelSize < keySize * MinSizeRatio)
+        {
+            labelSize = keySize;
+        }
+
+        if (keySize < labelSize * MinSizeRatio)
+        {
+            keySize = labelSize;
+        }
+
+        ModLog.Verbose($"KeyHintUi.BalanceSizes: label {labelSize}, key {keySize}");
+    }
+
+    /// <summary>The chip background: the first Image from the key text up to (not including) the bar.</summary>
+    private static Image ChipImageOf(TMP_Text key, Transform bar)
+    {
+        Image chip = null;
+        for (Transform t = key.transform; chip == null && t != null && t != bar; t = t.parent)
+        {
+            chip = t.GetComponent<Image>();
+        }
+
+        ModLog.Verbose($"KeyHintUi.ChipImageOf: key {key.name} - chip {(chip != null ? chip.name : "<none>")}");
+        return chip;
+    }
+
+    /// <summary>The empty row (a centred horizontal layout) on the bar's canvas.</summary>
+    private static void CreateRow(GameObject bh)
+    {
         Canvas canvas = bh.GetComponentInParent<Canvas>();
         Transform parent = canvas != null ? canvas.transform : bh.transform.parent;
-
         _row = new GameObject("CargoToGoHints", typeof(RectTransform));
         _row.layer = bh.layer;
         var rt = (RectTransform)_row.transform;
         rt.SetParent(parent, false);
-        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
-        rt.pivot = new Vector2(0.5f, 0f);
+        rt.anchorMin = rt.anchorMax = new Vector2(Half, Half);
+        rt.pivot = new Vector2(Half, 0f);
         HorizontalLayoutGroup hlg = _row.AddComponent<HorizontalLayoutGroup>();
-        hlg.spacing = 45f;
+        hlg.spacing = RowSpacing;
         hlg.childAlignment = TextAnchor.MiddleCenter;
         hlg.childControlWidth = hlg.childControlHeight = true;
         hlg.childForceExpandWidth = hlg.childForceExpandHeight = false;
         ContentSizeFitter fit = _row.AddComponent<ContentSizeFitter>();
         fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
         fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-        var style = new HintStyle(label, key, labelSize, keySize, chipImg);
-        _packHint = AddHint("Pack", style, "Pack cargo", PackKeys(), out _packKey);
-        _ = AddHint("Repack", style, "Repack", RepackKeys(), out _repackKey);
-        _builtFor = kh;
-        ModLog.Info("Key hint bar: added Pack/Repack hints (font " + labelSize + "/" + keySize + ")" + (tpl != null
-            ? " (style copied from '" + tpl.name + "')."
-            : " (no template hint found, used first text style)."));
-        return true;
+        ModLog.Verbose($"KeyHintUi.CreateRow: row under {parent.name} (canvas {canvas != null})");
     }
 
     // A Transform enumerates its children, so a null return reads as a null collection (S1168): the hint root comes
@@ -239,38 +301,37 @@ internal static class KeyHintUi
             q.Add(c);
         }
 
-        for (int i = 0; i < q.Count; i++)
+        found = null;
+        for (int i = 0; found == null && i < q.Count; i++)
         {
             Transform t = q[i];
-            if (!t.gameObject.activeInHierarchy)
+            if (t.gameObject.activeInHierarchy)
             {
-                continue;
-            }
-
-            if (t.GetComponentsInChildren<TMP_Text>(false).Length == 2)
-            {
-                found = t;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"KeyHintUi.TryFindHintRoot: returns true, found {found}");
-                }
-
-                return true;
-            }
-
-            foreach (Transform c in t)
-            {
-                q.Add(c);
+                found = t.GetComponentsInChildren<TMP_Text>(false).Length == 2 ? t : null;
+                AddChildren(t, q);
             }
         }
 
-        found = null;
+        bool hasRoot = found != null;
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"KeyHintUi.TryFindHintRoot: returns false, no hint with two texts under {root}");
+            ModLog.Verbose($"KeyHintUi.TryFindHintRoot: returns {hasRoot}, found {found} (searched under {root})");
         }
 
-        return false;
+        return hasRoot;
+    }
+
+    private static void AddChildren(Transform t, List<Transform> q)
+    {
+        foreach (Transform c in t)
+        {
+            q.Add(c);
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"KeyHintUi.AddChildren: {t.childCount} child(ren) of {t.name} queued ({q.Count} total)");
+        }
     }
 
     private static GameObject AddHint(string name, HintStyle style, string labelText, string keyText,
@@ -281,22 +342,31 @@ internal static class KeyHintUi
             ModLog.Verbose($"KeyHintUi.AddHint(name={name}, style={style}, labelText={labelText}, keyText={keyText})");
         }
 
-        TMP_Text labelStyle = style.LabelStyle;
-        TMP_Text keyStyle = style.KeyStyle;
-        float labelSize = style.LabelSize;
-        float keySize = style.KeySize;
-        Image chipImg = style.ChipImg;
         GameObject hint = NewObj("Hint_" + name, _row.transform);
         HorizontalLayoutGroup h = hint.AddComponent<HorizontalLayoutGroup>();
-        h.spacing = 10f;
+        h.spacing = HintSpacing;
         h.childAlignment = TextAnchor.MiddleCenter;
         h.childControlWidth = h.childControlHeight = true;
         h.childForceExpandWidth = h.childForceExpandHeight = false;
 
-        TMP_Text l = NewText("Label", hint.transform, labelStyle, labelSize);
+        TMP_Text l = NewText("Label", hint.transform, style.LabelStyle, style.LabelSize);
         l.text = labelText;
+        keyOut = AddChip(hint.transform, style, keyText);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"KeyHintUi.AddHint: returns {hint} (key text {keyOut.text})");
+        }
 
-        GameObject chip = NewObj("Chip", hint.transform);
+        return hint;
+    }
+
+    /// <summary>
+    ///     The key chip of a hint: the copied chip background, padding and the key text; returns the text.
+    /// </summary>
+    private static TMP_Text AddChip(Transform hint, HintStyle style, string keyText)
+    {
+        GameObject chip = NewObj("Chip", hint);
+        Image chipImg = style.ChipImg;
         if (chipImg != null)
         {
             Image img = chip.AddComponent<Image>();
@@ -311,71 +381,60 @@ internal static class KeyHintUi
         c.childAlignment = TextAnchor.MiddleCenter;
         c.childControlWidth = c.childControlHeight = true;
         c.childForceExpandWidth = c.childForceExpandHeight = false;
-        Spacer(chip.transform, 12f);
-        TMP_Text k = NewText("Key", chip.transform, keyStyle, keySize);
+        Spacer(chip.transform, ChipPadding);
+        TMP_Text k = NewText("Key", chip.transform, style.KeyStyle, style.KeySize);
         k.text = keyText;
         LayoutElement le = k.gameObject.AddComponent<LayoutElement>();
-        le.minHeight = k.preferredHeight + 12f;
-        Spacer(chip.transform, 12f);
-
-        keyOut = k;
+        le.minHeight = k.preferredHeight + ChipPadding;
+        Spacer(chip.transform, ChipPadding);
+        if (RuleLog.IsOn())
         {
-            GameObject returnedAt180 = hint;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"KeyHintUi.AddHint: returns {returnedAt180} (line 180)");
-            }
-
-            return returnedAt180;
+            ModLog.Verbose($"KeyHintUi.AddChip: returns {k} (text {keyText}, chip image {chipImg != null})");
         }
+
+        return k;
     }
 
     /// <summary>The point size a TMP text is really drawn with (handles auto-sizing).</summary>
     private static float EffectiveSize(TMP_Text t)
     {
+        float size = t.enableAutoSizing ? t.fontSizeMax : t.fontSize;
         try
         {
             t.ForceMeshUpdate();
             TMP_TextInfo ti = t.textInfo;
-            if (ti != null && ti.characterCount > 0 && ti.characterInfo != null && ti.characterInfo.Length > 0 &&
-                ti.characterInfo[0].pointSize > 1f)
+            bool hasChars = ti != null && ti.characterCount > 0;
+            bool hasInfo = hasChars && ti.characterInfo != null && ti.characterInfo.Length > 0;
+            if (hasInfo && ti.characterInfo[0].pointSize > 1f)
             {
-                float returnedAt191 = ti.characterInfo[0].pointSize;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"KeyHintUi.EffectiveSize: returns {returnedAt191} (line 191)");
-                }
-
-                return returnedAt191;
+                size = ti.characterInfo[0].pointSize;
             }
         }
         catch (Exception e)
         {
-            ModLog.Verbose("EffectiveSize failed: " + e.Message);
+            ModLog.Verbose("EffectiveSize failed: " + e.GetType().FullName + ": " + e.Message +
+                           " - using the font size property");
         }
 
-        return t.enableAutoSizing ? t.fontSizeMax : t.fontSize;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"KeyHintUi.EffectiveSize: returns {size} for {t.name} (autosize {t.enableAutoSizing})");
+        }
+
+        return size;
     }
 
     private static GameObject NewObj(string name, Transform parent)
     {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"KeyHintUi.NewObj(name={name}, parent={parent})");
-        }
-
         var go = new GameObject(name, typeof(RectTransform));
         go.layer = _row.layer;
         go.transform.SetParent(parent, false);
+        if (RuleLog.IsOn())
         {
-            GameObject returnedAt203 = go;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"KeyHintUi.NewObj: returns {returnedAt203} (line 203)");
-            }
-
-            return returnedAt203;
+            ModLog.Verbose($"KeyHintUi.NewObj: returns {go} (parent {parent})");
         }
+
+        return go;
     }
 
     private static void Spacer(Transform parent, float width)
@@ -392,11 +451,6 @@ internal static class KeyHintUi
 
     private static TMP_Text NewText(string name, Transform parent, TMP_Text style, float size)
     {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"KeyHintUi.NewText(name={name}, parent={parent}, style={style}, size={size})");
-        }
-
         GameObject go = NewObj(name, parent);
         TextMeshProUGUI t = go.AddComponent<TextMeshProUGUI>();
         t.font = style.font;
@@ -410,85 +464,70 @@ internal static class KeyHintUi
         t.overflowMode = TextOverflowModes.Overflow;
         t.richText = false;
         t.raycastTarget = false;
+        if (RuleLog.IsOn())
         {
-            TextMeshProUGUI returnedAt230 = t;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"KeyHintUi.NewText: returns {returnedAt230} (line 230)");
-            }
-
-            return returnedAt230;
+            ModLog.Verbose($"KeyHintUi.NewText: returns {t} (name {name}, style {style}, size {size})");
         }
+
+        return t;
     }
 
     // ------------------------------------------------------------------ placement / text
     /// <summary>Row sits centred directly above whatever the vanilla build hint bar currently occupies.</summary>
     private static void Position(GameObject buildHints)
     {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"KeyHintUi.Position(buildHints={buildHints})");
-        }
-
         TMP_Text[] texts = buildHints.GetComponentsInChildren<TMP_Text>(false);
-        if (texts.Length == 0)
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"KeyHintUi.Position: returns (line 239) - inputs (buildHints={buildHints})");
-            }
-
-            return;
-        }
-
         float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
         var c = new Vector3[4];
         foreach (TMP_Text t in texts)
         {
             ((RectTransform)t.transform).GetWorldCorners(c);
-            for (int i = 0; i < 4; i++)
+            foreach (Vector3 corner in c)
             {
-                minX = Mathf.Min(minX, c[i].x);
-                maxX = Mathf.Max(maxX, c[i].x);
-                minY = Mathf.Min(minY, c[i].y);
-                maxY = Mathf.Max(maxY, c[i].y);
+                minX = Mathf.Min(minX, corner.x);
+                maxX = Mathf.Max(maxX, corner.x);
+                minY = Mathf.Min(minY, corner.y);
+                maxY = Mathf.Max(maxY, corner.y);
             }
         }
 
-        float gap = Mathf.Max(10f, (maxY - minY) * 0.9f);
-        _row.transform.position = new Vector3((minX + maxX) * 0.5f, maxY + gap, buildHints.transform.position.z);
+        if (texts.Length > 0)
+        {
+            float gap = Mathf.Max(MinRowGap, (maxY - minY) * RowGapFactor);
+            _row.transform.position = new Vector3((minX + maxX) * Half, maxY + gap, buildHints.transform.position.z);
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("KeyHintUi.Position", RuleLog.StatusSeconds,
+                $"KeyHintUi.Position: {texts.Length} bar text(s), row at {_row.transform.position}");
+        }
     }
 
     private static string BoundKey(string action, string fallback)
     {
+        string localized = null;
         try
         {
             ZInput z = ZInput.instance;
-            if (z != null)
-            {
-                string s = z.GetBoundKeyString(action, true);
-                if (!string.IsNullOrEmpty(s))
-                {
-                    s = Localization.instance.Localize(s);
-                    if (!string.IsNullOrEmpty(s) && !s.StartsWith("$") && !s.StartsWith("["))
-                    {
-                        string returnedAt266 = s;
-                        if (RuleLog.IsOn())
-                        {
-                            ModLog.Verbose($"KeyHintUi.BoundKey: returns {returnedAt266} (line 266)");
-                        }
-
-                        return returnedAt266;
-                    }
-                }
-            }
+            string raw = z != null ? z.GetBoundKeyString(action, true) : null;
+            localized = string.IsNullOrEmpty(raw) ? null : Localization.instance.Localize(raw);
         }
         catch (Exception e)
         {
-            ModLog.Verbose("BoundKey(" + action + ") failed: " + e.Message);
+            ModLog.Verbose("BoundKey(" + action + ") failed: " + e.GetType().FullName + ": " + e.Message +
+                           " - using " + fallback);
         }
 
-        return fallback;
+        bool usable = !string.IsNullOrEmpty(localized) && !localized.StartsWith("$", StringComparison.Ordinal) &&
+                      !localized.StartsWith("[", StringComparison.Ordinal);
+        string key = usable ? localized : fallback;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"KeyHintUi.BoundKey: returns {key} for {action} (bound text '{localized}')");
+        }
+
+        return key;
     }
 
     private static string PackKeys()
@@ -515,12 +554,6 @@ internal static class KeyHintUi
 
     private static void RefreshKeys()
     {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Every("KeyHintUi.RefreshKeys", RuleLog.StatusSeconds,
-                $"KeyHintUi.RefreshKeys: pack '{PackKeys()}', repack '{RepackKeys()}'");
-        }
-
         string a = PackKeys();
         if (_packKey.text != a)
         {
@@ -531,6 +564,12 @@ internal static class KeyHintUi
         if (_repackKey.text != b)
         {
             _repackKey.text = b;
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("KeyHintUi.RefreshKeys", RuleLog.StatusSeconds,
+                $"KeyHintUi.RefreshKeys: pack '{a}', repack '{b}'");
         }
     }
 
@@ -545,11 +584,11 @@ internal static class KeyHintUi
 
     private static void Walk(Transform t, int depth, ref int lines)
     {
-        if (lines++ > 150)
+        if (lines++ > MaxDumpLines)
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"KeyHintUi.Walk: returns (line 294) - inputs (t={t}, depth={depth}, lines={lines})");
+                ModLog.Verbose($"KeyHintUi.Walk: dump cut at {MaxDumpLines} lines (t={t}, depth={depth})");
             }
 
             return;

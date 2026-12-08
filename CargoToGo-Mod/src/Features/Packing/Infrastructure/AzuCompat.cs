@@ -49,6 +49,9 @@ internal static class AzuCompat
 /// </summary>
 internal static class AzuBridge
 {
+    /// <summary>Radius (m) around an Azu container's position in which its vanilla chest is looked for.</summary>
+    private const float ChestSearchRadius = 3f;
+
     private static bool _resolved;
     private static bool _lookupFailureLogged;
     private static Func<bool> _shouldPrevent;
@@ -62,52 +65,14 @@ internal static class AzuBridge
     internal static List<Source> Collect(Player p, HashSet<Inventory> alreadyCovered)
     {
         var result = new List<Source>();
+        string outcome;
         try
         {
-            if (p == null || Prevented(p))
-            {
-                List<Source> returnedAt52 = result;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("AzuBridge.Collect:52", RuleLog.StatusSeconds,
-                        $"AzuBridge.Collect: returns {returnedAt52} (line 52)");
-                }
-
-                return returnedAt52;
-            }
-
-            // Azu returns a shared list that it clears and refills later, so wrap the entries immediately.
-            List<IContainer> containers = API.GetNearbyContainers(p, AzuCraftyBoxesPlugin.mRange.Value);
-            if (containers == null)
-            {
-                List<Source> returnedAt56 = result;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("AzuBridge.Collect:56", RuleLog.StatusSeconds,
-                        $"AzuBridge.Collect: returns {returnedAt56} (line 56)");
-                }
-
-                return returnedAt56;
-            }
-
-            foreach (IContainer c in containers)
-            {
-                if (c == null)
-                {
-                    continue;
-                }
-
-                Inventory inv = c.GetInventory();
-                if (inv != null && alreadyCovered.Contains(inv))
-                {
-                    continue;
-                }
-
-                result.Add(new AzuSource(c));
-            }
+            outcome = AddAzuSources(p, alreadyCovered, result);
         }
         catch (Exception e)
         {
+            outcome = "lookup failed: " + e.GetType().FullName;
             if (!_lookupFailureLogged)
             {
                 _lookupFailureLogged = true;
@@ -115,16 +80,46 @@ internal static class AzuBridge
             }
         }
 
+        if (RuleLog.IsOn())
         {
-            List<Source> returnedAt74 = result;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("AzuBridge.Collect:74", RuleLog.StatusSeconds,
-                    $"AzuBridge.Collect: returns {returnedAt74} (line 74)");
-            }
-
-            return returnedAt74;
+            ModLog.Every("AzuBridge.Collect:result", RuleLog.StatusSeconds,
+                $"AzuBridge.Collect: returns {result.Count} source(s) - {outcome}");
         }
+
+        return result;
+    }
+
+    /// <summary>
+    ///     Adds the containers Azu would pull from to <paramref name="result" />; returns what happened (for the log).
+    /// </summary>
+    private static string AddAzuSources(Player p, HashSet<Inventory> alreadyCovered, List<Source> result)
+    {
+        bool blocked = p == null || Prevented(p);
+
+        // Azu returns a shared list that it clears and refills later, so wrap the entries immediately.
+        List<IContainer> containers = blocked ? null : API.GetNearbyContainers(p, AzuCraftyBoxesPlugin.mRange.Value);
+        int skipped = 0;
+        foreach (IContainer c in containers ?? new List<IContainer>())
+        {
+            Inventory inv = c?.GetInventory();
+            if (c == null || (inv != null && alreadyCovered.Contains(inv)))
+            {
+                skipped++;
+            }
+            else
+            {
+                result.Add(new AzuSource(c));
+            }
+        }
+
+        string outcome = $"blocked {blocked} (no player or Azu pulling off), container list {containers != null}, " +
+                         $"added {result.Count}, skipped {skipped} (null or already found by CargoToGo)";
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("AzuBridge.AddAzuSources", RuleLog.StatusSeconds, $"AzuBridge.AddAzuSources: {outcome}");
+        }
+
+        return outcome;
     }
 
     /// <summary>
@@ -249,49 +244,46 @@ internal static class AzuBridge
         try
         {
             Inventory inv = c.GetInventory();
-            if (inv == null)
+            Container cont = inv != null ? ChestOf(inv, c.GetPosition()) : null;
+            ZNetView nv = cont != null ? cont.GetComponent<ZNetView>() : null;
+            bool claimed = nv != null && nv.IsValid();
+            if (claimed)
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("AzuBridge.ClaimOwnership:130", RuleLog.StatusSeconds,
-                        $"AzuBridge.ClaimOwnership: returns (line 130) - inputs (c={c})");
-                }
-
-                return;
+                nv.ClaimOwnership();
             }
 
-            foreach (Collider col in Physics.OverlapSphere(c.GetPosition(), 3f))
-            {
-                Container cont = col.GetComponentInParent<Container>();
-                if (cont == null || cont.GetInventory() != inv)
-                {
-                    continue;
-                }
-
-                ZNetView nv = cont.GetComponent<ZNetView>();
-                if (nv != null && nv.IsValid())
-                {
-                    nv.ClaimOwnership();
-                }
-
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Every("AzuBridge.ClaimOwnership:137", RuleLog.StatusSeconds,
-                            $"AzuBridge.ClaimOwnership: returns (line 137) - inputs (c={c})");
-                    }
-
-                    return;
-                }
-            }
-
-            ModLog.Verbose("Could not locate the chest at " + c.GetPosition() + " to claim ownership.");
+            ModLog.Verbose($"AzuBridge.ClaimOwnership: chest at {c.GetPosition()} - inventory {inv != null}, " +
+                           $"chest found {cont != null}, ownership claimed {claimed}");
         }
         catch (Exception e)
         {
             ModLog.Verbose("Claiming ownership of an AzuCraftyBoxes chest failed: " + e.GetType().Name + ": " +
                            e.Message);
         }
+    }
+
+    /// <summary>
+    ///     The vanilla chest near <paramref name="at" /> whose inventory is <paramref name="inv" />, or null.
+    /// </summary>
+    private static Container ChestOf(Inventory inv, Vector3 at)
+    {
+        Container found = null;
+        foreach (Collider col in Physics.OverlapSphere(at, ChestSearchRadius))
+        {
+            Container cont = col.GetComponentInParent<Container>();
+            if (found == null && cont != null && cont.GetInventory() == inv)
+            {
+                found = cont;
+            }
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("AzuBridge.ChestOf", RuleLog.StatusSeconds,
+                $"AzuBridge.ChestOf: at {at}, radius {ChestSearchRadius} m - found {found != null}");
+        }
+
+        return found;
     }
 
     /// <summary>

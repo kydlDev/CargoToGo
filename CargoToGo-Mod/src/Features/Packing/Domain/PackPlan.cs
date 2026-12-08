@@ -70,28 +70,20 @@ internal static class PackPlan
                 $"PackPlan.Covers(available={available}, wanted={wanted})");
         }
 
-        if (wanted <= 0)
+        bool covered = wanted <= 0 || (available != null && ReachesWanted(available, wanted));
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("PackPlan.Covers:33", RuleLog.StatusSeconds,
-                    $"PackPlan.Covers: returns true (line 33) - inputs (available={available}, wanted={wanted})");
-            }
-
-            return true;
+            RuleLog.Every("PackPlan.Covers:result", RuleLog.StatusSeconds,
+                $"PackPlan.Covers: returns {covered} - inputs (available={available}, wanted={wanted}, " +
+                $"nothing wanted {wanted <= 0}, no sources {available == null})");
         }
 
-        if (available == null)
-        {
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("PackPlan.Covers:34", RuleLog.StatusSeconds,
-                    $"PackPlan.Covers: returns false (line 34) - inputs (available={available}, wanted={wanted})");
-            }
+        return covered;
+    }
 
-            return false;
-        }
-
+    /// <summary>True when the positive amounts of <paramref name="available" /> add up to wanted.</summary>
+    private static bool ReachesWanted(int[] available, int wanted)
+    {
         long sum = 0;
         foreach (int a in available)
         {
@@ -100,28 +92,16 @@ internal static class PackPlan
             {
                 sum += a;
             }
-
-            if (sum >= wanted)
-            {
-                if (RuleLog.IsOn())
-                {
-                    RuleLog.Every("PackPlan.Covers:40", RuleLog.StatusSeconds,
-                        $"PackPlan.Covers: returns true (line 40) - inputs (available={available}, wanted={wanted})");
-                }
-
-                return true;
-            }
         }
 
+        bool reached = sum >= wanted;
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("PackPlan.Covers:42", RuleLog.StatusSeconds,
-                    $"PackPlan.Covers: returns false (line 42) - inputs (available={available}, wanted={wanted})");
-            }
-
-            return false;
+            RuleLog.Every("PackPlan.ReachesWanted", RuleLog.StatusSeconds,
+                $"PackPlan.ReachesWanted: returns {reached} - sum {sum}, wanted {wanted}, sources {available.Length}");
         }
+
+        return reached;
     }
 
     /// <summary>

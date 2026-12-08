@@ -25,6 +25,9 @@ internal static class CgText
         { "cg_cant_drop", "Cargo can't be dropped. Ctrl+Alt+Right-click unpacks it." },
         { "cg_cant_drop_foreign", "Cargo can't be dropped. Take it into your inventory first." },
         { "cg_use_only_build", "Cargo contents are only usable for building." },
-        { "cg_unpack_own", "Cargo can only be unpacked from your own inventory." }
+        { "cg_unpack_own", "Cargo can only be unpacked from your own inventory." },
+        { "cg_hint_pack", "Pack cargo" },
+        { "cg_hint_repack", "Repack" },
+        { "cg_tab_cargos", "Cargos" }
     };
 }

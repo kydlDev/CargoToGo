@@ -16,55 +16,28 @@ internal static class Player_TryPlacePiece
 {
     internal static bool Prefix(Player __instance, Piece piece, ref bool __result)
     {
+        bool runVanilla = true;
         try
         {
             PlaceState.Clear();
-            if (__instance != Player.m_localPlayer || piece == null)
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("Player_TryPlacePiece.Prefix:19", RuleLog.StatusSeconds,
-                        $"Player_TryPlacePiece.Prefix: returns true (line 19) - inputs (__instance={__instance}, " +
-                        $"piece={piece}, __result={__result})");
-                }
-
-                return true;
-            }
-
-            if (ModSettings.On && ModSettings.PackInWorld.Value && Packer.PackChord)
+            bool local = __instance == Player.m_localPlayer && piece != null;
+            bool packing = local && ModSettings.On && ModSettings.PackInWorld.Value && Packer.PackChord;
+            if (packing)
             {
                 Packer.TryPack(__instance, piece);
                 __result = false; // never place while Ctrl+Alt is held
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Every("Player_TryPlacePiece.Prefix:25", RuleLog.StatusSeconds,
-                            $"Player_TryPlacePiece.Prefix: returns false (line 25) - inputs " +
-                            $"(__instance={__instance}, piece={piece}, __result={__result})");
-                    }
-
-                    return false;
-                }
+                runVanilla = false;
+            }
+            else if (local)
+            {
+                RememberCargo(__instance, piece);
             }
 
-            if (!ModSettings.On || __instance.NoCostCheat())
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("Player_TryPlacePiece.Prefix:27", RuleLog.StatusSeconds,
-                        $"Player_TryPlacePiece.Prefix: returns true (line 27) - inputs (__instance={__instance}, " +
-                        $"piece={piece}, __result={__result})");
-                }
-
-                return true;
-            }
-
-            ItemDrop.ItemData cargo = CargoFactory.FindCargoFor(__instance.GetInventory(), piece);
-            if (cargo != null)
-            {
-                PlaceState.Piece = piece;
-                PlaceState.Cargo = cargo;
-                ModLog.Verbose("Placing '" + Utils.GetPrefabName(piece.gameObject) + "' with a cargo.");
+                ModLog.Every("Player_TryPlacePiece.Prefix:result", RuleLog.StatusSeconds,
+                    $"Player_TryPlacePiece.Prefix: local {local}, packing {packing}, placing goes on {runVanilla} - " +
+                    $"piece {piece}");
             }
         }
         catch (Exception e)
@@ -72,7 +45,25 @@ internal static class Player_TryPlacePiece
             ModLog.Error("TryPlacePiece hook failed" + " | " + e);
         }
 
-        return true;
+        return runVanilla;
+    }
+
+    /// <summary>
+    ///     Remembers the cargo the placement will use instead of the materials (ConsumeResources reads it), when the
+    ///     mod is on, placing costs materials and the inventory holds a cargo of the piece.
+    /// </summary>
+    private static void RememberCargo(Player player, Piece piece)
+    {
+        bool costs = ModSettings.On && !player.NoCostCheat();
+        ItemDrop.ItemData cargo = costs ? CargoFactory.FindCargoFor(player.GetInventory(), piece) : null;
+        if (cargo != null)
+        {
+            PlaceState.Piece = piece;
+            PlaceState.Cargo = cargo;
+        }
+
+        ModLog.Verbose("Player_TryPlacePiece.RememberCargo: '" + Utils.GetPrefabName(piece.gameObject) +
+                       "' - placing costs materials " + costs + ", placed with a cargo " + (cargo != null));
     }
 }
 
@@ -198,68 +189,77 @@ internal static class Player_HaveRequirements
     {
         try
         {
-            if (__result || !ModSettings.On || mode == Player.RequirementMode.IsKnown || piece == null ||
-                __instance != Player.m_localPlayer)
+            if (!NotOurs(__instance, piece, mode, __result))
             {
+                bool covered = CargoOrPackCovers(__instance, piece);
+                bool usable = covered && StationAndDlcAllow(__instance, piece);
+                __result = usable;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Player_HaveRequirements.Postfix:88", RuleLog.StatusSeconds,
-                        $"Player_HaveRequirements.Postfix: returns (line 88) - inputs (__instance={__instance}, " +
-                        $"piece={piece}, mode={mode}, __result={__result})");
+                    ModLog.Every("Player_HaveRequirements.Postfix:result", RuleLog.StatusSeconds,
+                        $"Player_HaveRequirements.Postfix: piece {piece.name}, mode {mode} - cargo or pack covers " +
+                        $"{covered}, can build {usable}");
                 }
-
-                return;
             }
-
-            bool ok = CargoFactory.FindCargoFor(__instance.GetInventory(), piece) != null;
-            if (!ok && ModSettings.PackInWorld.Value && Packer.PackChord && piece == __instance.GetSelectedPiece())
-            {
-                ok = Packer.CanPack(__instance, piece);
-            }
-
-            if (!ok)
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("Player_HaveRequirements.Postfix:93", RuleLog.StatusSeconds,
-                        $"Player_HaveRequirements.Postfix: returns (line 93) - inputs (__instance={__instance}, " +
-                        $"piece={piece}, mode={mode}, __result={__result})");
-                }
-
-                return;
-            }
-
-            if (piece.m_craftingStation != null &&
-                !CraftingStation.HaveBuildStationInRange(piece.m_craftingStation.m_name, __instance.transform.position))
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("Player_HaveRequirements.Postfix:96", RuleLog.StatusSeconds,
-                        $"Player_HaveRequirements.Postfix: returns (line 96) - inputs (__instance={__instance}, " +
-                        $"piece={piece}, mode={mode}, __result={__result})");
-                }
-
-                return;
-            }
-
-            if (!string.IsNullOrEmpty(piece.m_dlc) && !DLCMan.instance.IsDLCInstalled(piece.m_dlc))
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("Player_HaveRequirements.Postfix:97", RuleLog.StatusSeconds,
-                        $"Player_HaveRequirements.Postfix: returns (line 97) - inputs (__instance={__instance}, " +
-                        $"piece={piece}, mode={mode}, __result={__result})");
-                }
-
-                return;
-            }
-
-            __result = true;
         }
         catch (Exception e)
         {
             ModLog.Error("HaveRequirements hook failed" + " | " + e);
         }
+    }
+
+    /// <summary>
+    ///     True when the vanilla answer stands: it already says yes, the mod is off, only "is known" is asked, or it is
+    ///     not the local player's piece. Cheap checks only (this runs for every piece of the build menu).
+    /// </summary>
+    private static bool NotOurs(Player player, Piece piece, Player.RequirementMode mode, bool vanilla)
+    {
+        bool vanillaStands = vanilla || !ModSettings.On || mode == Player.RequirementMode.IsKnown;
+        bool notOurs = vanillaStands || piece == null || player != Player.m_localPlayer;
+        if (notOurs && RuleLog.IsOn())
+        {
+            ModLog.Every("Player_HaveRequirements.NotOurs", RuleLog.StatusSeconds,
+                $"Player_HaveRequirements.NotOurs: vanilla answer stands - vanilla {vanilla}, EnableMod " +
+                $"{ModSettings.On}, mode {mode}, piece {piece}, local {player == Player.m_localPlayer}");
+        }
+
+        return notOurs;
+    }
+
+    /// <summary>
+    ///     A cargo of the piece is in the inventory, or Ctrl+Alt packing of the selected piece could take its
+    ///     materials.
+    /// </summary>
+    private static bool CargoOrPackCovers(Player player, Piece piece)
+    {
+        bool hasCargo = CargoFactory.FindCargoFor(player.GetInventory(), piece) != null;
+        bool packing = ModSettings.PackInWorld.Value && Packer.PackChord && piece == player.GetSelectedPiece();
+        bool covers = hasCargo || (packing && Packer.CanPack(player, piece));
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("Player_HaveRequirements.CargoOrPackCovers", RuleLog.StatusSeconds,
+                $"Player_HaveRequirements.CargoOrPackCovers: piece {piece.name} - cargo {hasCargo}, packing " +
+                $"{packing}, covers {covers}");
+        }
+
+        return covers;
+    }
+
+    /// <summary>The piece's crafting station is in range (when it needs one) and its DLC is installed.</summary>
+    private static bool StationAndDlcAllow(Player player, Piece piece)
+    {
+        bool station = piece.m_craftingStation == null ||
+                       CraftingStation.HaveBuildStationInRange(piece.m_craftingStation.m_name,
+                           player.transform.position);
+        bool dlc = string.IsNullOrEmpty(piece.m_dlc) || DLCMan.instance.IsDLCInstalled(piece.m_dlc);
+        bool allow = station && dlc;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("Player_HaveRequirements.StationAndDlcAllow", RuleLog.StatusSeconds,
+                $"Player_HaveRequirements.StationAndDlcAllow: piece {piece.name} - station {station}, dlc {dlc}");
+        }
+
+        return allow;
     }
 }
 
