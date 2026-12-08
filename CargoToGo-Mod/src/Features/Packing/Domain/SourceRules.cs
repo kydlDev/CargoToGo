@@ -5,7 +5,7 @@ using CargoToGo.Core;
 namespace CargoToGo.Features.Packing.Domain;
 
 /// <summary>What the game says about one container in range, read by PackSources before it asks SourceRules.</summary>
-internal readonly struct ContainerFacts
+internal sealed class ContainerFacts
 {
     internal ContainerFacts(bool networked, bool gravestone, bool inUse, bool vehicle, bool vehicleInUse,
         bool access)

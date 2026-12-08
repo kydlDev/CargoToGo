@@ -6,7 +6,7 @@ using FsCheck;
 namespace CargoToGo.Tests.Unit;
 
 /// <summary>
-///     Stacking (2.1.0): the stack size stays between 1 and 100, a cargo fits into an empty slot or a matching stack
+///     Stacking (2.0.3): the stack size stays between 1 and 100, a cargo fits into an empty slot or a matching stack
 ///     with room, and a stack never reports negative room.
 /// </summary>
 [TestFixture]

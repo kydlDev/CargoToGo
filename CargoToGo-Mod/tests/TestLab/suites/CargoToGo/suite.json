@@ -114,6 +114,7 @@
                   "pad-holds",
               "cart-source",
               "cart-source-off",
-              "cargo-stack"
+              "cargo-stack",
+              "admin-view"
               ]
 }

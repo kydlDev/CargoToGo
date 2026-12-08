@@ -21,6 +21,8 @@ internal static class Packer
     /// <summary>Held-button repeat guard: a second pack within this time is ignored.</summary>
     private const float RepeatGuardSeconds = 0.35f;
 
+    private const float RepeatLogSeconds = 2f;
+
     private static float _lastPack;
 
     internal static bool Alt => ZInput.GetKey(KeyCode.LeftAlt, false) || ZInput.GetKey(KeyCode.RightAlt, false) ||
@@ -192,17 +194,26 @@ internal static class Packer
         return packed;
     }
 
-    private static bool PackGuarded(Player p, Piece piece)
+    /// <summary>A second pack within the guard time is one click seen twice: ignored, and logged so it shows.</summary>
+    private static bool IsRepeat(Player p, Piece piece)
     {
         bool repeat = Time.time - _lastPack < RepeatGuardSeconds;
-        bool packed = false;
         if (repeat)
         {
-            ModLog.Every("Packer.RepeatGuard", 2f, "Pack ignored for '" + (piece != null ? piece.name : "<none>") +
-                                                   "' by " + PName(p) + ": second pack within " +
-                                                   RepeatGuardSeconds + " s (one click = one cargo).");
+            ModLog.Every("Packer.RepeatGuard", RepeatLogSeconds, "Pack ignored for '" +
+                                                                 (piece != null ? piece.name : "<none>") + "' by " +
+                                                                 PName(p) + ": second pack within " +
+                                                                 RepeatGuardSeconds + " s (one click = one cargo).");
         }
 
+        ModLog.Verbose($"Packer.IsRepeat: returns {repeat} - since last pack={Time.time - _lastPack}");
+        return repeat;
+    }
+
+    private static bool PackGuarded(Player p, Piece piece)
+    {
+        bool repeat = IsRepeat(p, piece);
+        bool packed = false;
         if (p != null && piece != null && !repeat)
         {
             _lastPack = Time.time;

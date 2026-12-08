@@ -5,7 +5,7 @@ using CargoToGo.Features.Packing.Domain;
 namespace CargoToGo.Tests.Unit;
 
 /// <summary>
-///     Chests, carts and ships as material sources (2.1.0): a cart or ship counts only with IncludeCartsAndShips, and
+///     Chests, carts and ships as material sources (2.0.3): a cart or ship counts only with IncludeCartsAndShips, and
 ///     never while somebody else pulls the cart.
 /// </summary>
 [TestFixture]

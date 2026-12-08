@@ -1,0 +1,27 @@
+{
+  "name": "admin-view",
+  "description": "2.0.3: admin-only F6 'Player cargos' tab. The host (admin) asks everybody, its own client answers with its cargos, the request reaches the virtual player; a request from a non-admin is refused, a report pushed without a request is ignored",
+  "timeout": 90,
+  "steps": [
+    { "do": "hook", "name": "CargoToGo.arena", "contains": "arena at" },
+    { "do": "hook", "name": "CargoToGo.giveMaterials", "args": { "piece": "wood_floor" }, "contains": "gave" },
+    { "do": "hook", "name": "CargoToGo.pack", "args": { "piece": "wood_floor" }, "expect": true },
+    { "do": "hook", "name": "CargoToGo.adminTab", "expect": true, "label": "the host sees the tab" },
+    { "do": "peerJoin" },
+    { "do": "hook", "name": "CargoToGo.adminRequest", "expect": true },
+    { "do": "wait", "seconds": 1 },
+    { "do": "check", "check": "peerReceived", "method": "CargoToGo_CargoReportRequest", "label": "the request reached the other client" },
+    { "do": "hook", "name": "CargoToGo.adminReports", "contains": "wood_floor x1", "label": "own answer listed" },
+    { "do": "hook", "name": "CargoToGo.adminPage", "notContains": "Player cargos", "label": "a player section, not the waiting note" },
+    { "do": "peerRpc", "method": "CargoToGo_CargoReportRequest", "to": "everybody", "label": "Bjornita (no admin) asks" },
+    { "do": "wait", "seconds": 1 },
+    { "do": "check", "check": "peerReceived", "method": "CargoToGo_CargoReport", "max": 0, "label": "nobody answered her" },
+    { "do": "hook", "name": "CargoToGo.adminCounters", "contains": "refused 1" },
+    { "do": "peerLeave" },
+    { "do": "console", "command": "killall" }
+  ],
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    { "check": "noErrors", "source": "CargoToGo" }
+  ]
+}

@@ -2,6 +2,7 @@
 
 using BepInEx.Configuration;
 using CargoToGo.Core;
+using CargoToGo.Features.AdminView.Infrastructure;
 using CargoToGo.Features.CargoTab.Infrastructure;
 using CargoToGo.Features.Gravestone.Infrastructure;
 using CargoToGo.Features.KeyHints.Infrastructure;
@@ -38,7 +39,7 @@ internal sealed class ModInstaller
         foreach (IFeature feature in new IFeature[]
                  {
                      new PackingFeature(), new RepackFeature(), new KeyHintsFeature(), new CargoTabFeature(),
-                     new GravestoneFeature()
+                     new GravestoneFeature(), new AdminViewFeature()
                  })
         {
             OperationResponse<int> add = Features.Add(feature);

@@ -1,6 +1,6 @@
 {
   "name": "cart-source",
-  "description": "2.1.0: a cart in range is a material source - its storage hands the materials to the cargo (Container on a child, data on the cart's ZNetView)",
+  "description": "2.0.3: a cart in range is a material source - its storage hands the materials to the cargo (Container on a child, data on the cart's ZNetView)",
   "timeout": 90,
   "steps": [
     { "do": "hook", "name": "CargoToGo.arena", "contains": "arena at" },

@@ -1,6 +1,6 @@
 {
   "name": "cargo-stack",
-  "description": "2.1.0: cargos of the same piece share one inventory slot (Cargo stack size 10); unpacking takes one cargo off the stack and gives its materials back",
+  "description": "2.0.3: cargos of the same piece share one inventory slot (Cargo stack size 10); unpacking takes one cargo off the stack and gives its materials back",
   "timeout": 90,
   "steps": [
     { "do": "hook", "name": "CargoToGo.arena", "contains": "arena at" },

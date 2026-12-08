@@ -18,11 +18,13 @@ Materials come from nearby chests first (20 m by default), then from your invent
 ## Cargo rules
 
 - A cargo **stays in your inventory**: it can't be dropped, moved to a chest or used for anything except building its piece (your gravestone is the one exception).
-- Cargos don't stack and weigh as much as the materials inside.
+- Cargos of the same piece stack (up to 10 in one slot by default) and each weighs as much as the materials inside.
 - A cargo passes through a portal only if every material inside it could.
 - Crafting station requirements still apply when you place the piece.
 
-Also included: a **Cargos** tab in the build menu, key hints in build mode, and optional support for **AzuCraftyBoxes**. The FAQ on the mod page answers the how-to and troubleshooting questions (death and gravestones, portals, weight, multiplayer, what to send with a bug report).
+Materials can also come from the storage of carts and ships next to you (unless someone else has them open or is pulling the cart).
+
+Also included: a **Cargos** tab in the build menu, an admin-only **Player cargos** tab in the KY hub (F6) that lists every online player's cargos and what they hold, key hints in build mode, and optional support for **AzuCraftyBoxes**. The FAQ on the mod page answers the how-to and troubleshooting questions (death and gravestones, portals, weight, multiplayer, what to send with a bug report).
 
 ## Configuration
 
@@ -38,9 +40,11 @@ The config file is generated on first launch at `BepInEx/config/com.kydldev.Carg
 | `General` / `Enable Key Hints` | `true` | Show the Pack cargo / Repack hints in the build-mode key hint bar. |
 | `General` / `PackPad` | `LT + LB + X` | Gamepad: hold LT and LB and press X to pack / unpack a cargo, in place of Ctrl + Alt + click. `None` = off. |
 | `General` / `Enable Cargo Tab` | `true` | Add the Cargos tab to the build menu. Needs a game restart. |
+| `General` / `Cargo stack size` | `10` | How many cargos of the same piece share one inventory slot (1 = no stacking, up to 100). Needs a game restart. |
 | `General` / `Weight multiplier` | `1` | Cargo weight = weight of its contents x this value. Needs a game restart. |
 | `Containers` / `Range` | `20` | Radius in metres to search for chests when packing. `0` turns CargoToGo's own search off. |
 | `Containers` / `UseAzuCraftyBoxes` | `true` | Also pack from containers reached by AzuCraftyBoxes, if installed. Needs `Enable Containers`. |
+| `Containers` / `IncludeCartsAndShips` | `true` | Also take materials from carts and ships in range. |
 | `Containers` / `ContainersFirst` | `true` | Take materials from chests before your inventory. |
 | `Repack` / `AnyPiece` | `false` | Alt + Destroy returns a cargo even for pieces that were not built from one. |
 | `Repack` / `AltPad` | `LT + LB + Y` | Gamepad: hold LT, LB and Y in place of Alt for repacking. `None` = off. |
@@ -49,6 +53,8 @@ The config file is generated on first launch at `BepInEx/config/com.kydldev.Carg
 ## Multiplayer
 
 Client-side: nobody on a server needs CargoToGo. If the server and a player both have it, the versions must match exactly.
+
+The **Player cargos** tab (F6) shows only for the host and players on the server's admin list. It lists the players whose game has CargoToGo; a player without the mod does not appear.
 
 ## Help
 

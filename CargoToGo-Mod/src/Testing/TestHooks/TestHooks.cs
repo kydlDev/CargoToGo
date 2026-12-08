@@ -252,7 +252,7 @@ internal static class TestHooks
         return p != null && pc != null && Packer.TryPack(p, pc);
     }
 
-    /// <summary>Inventory slots the cargos of this piece take (2.1.0: cargos of one piece stack in one slot).</summary>
+    /// <summary>Inventory slots the cargos of this piece take (2.0.3: cargos of one piece stack in one slot).</summary>
     [TestHook("CargoToGo.cargoSlots")]
     private static int CargoSlotsOf(string piece)
     {

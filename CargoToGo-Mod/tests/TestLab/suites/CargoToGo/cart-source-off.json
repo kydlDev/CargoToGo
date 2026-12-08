@@ -1,6 +1,6 @@
 {
   "name": "cart-source-off",
-  "description": "2.1.0: with [Containers] IncludeCartsAndShips off, a cart's storage is not a material source (packing fails, the cart keeps everything)",
+  "description": "2.0.3: with [Containers] IncludeCartsAndShips off, a cart's storage is not a material source (packing fails, the cart keeps everything)",
   "timeout": 90,
   "steps": [
     { "do": "hook", "name": "CargoToGo.arena", "contains": "arena at" },

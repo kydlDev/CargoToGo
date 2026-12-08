@@ -6,7 +6,7 @@ using CargoToGo.Core;
 namespace CargoToGo.Features.Packing.Domain;
 
 /// <summary>
-///     Cargos of the same piece share a slot (2.1.0, user 2026-12-08). Kept free of Unity / Valheim types so the unit
+///     Cargos of the same piece share a slot (2.0.3, user 2026-12-08). Kept free of Unity / Valheim types so the unit
 ///     tests cover it; the game code reads the inventory and asks here.
 /// </summary>
 internal static class StackRules

@@ -12,7 +12,20 @@ internal static class CgText
 {
     internal static readonly Dictionary<string, string> En = new()
     {
-        { "cg_cant_pack", "This piece can't be packed into a cargo." },
+        { "cg_admin_title", "Player cargos" },
+        { "cg_admin_only", "Only the host and server admins see this page." },
+        { "cg_admin_waiting", "Waiting for answers... Players without CargoToGo never answer." },
+        { "cg_admin_about", "About" },
+        {
+            "cg_admin_about_text",
+            "Lists refresh every {0} s while this page is open. Each player's game answers with the cargos it " +
+            "carries; a player without CargoToGo is not listed."
+        },
+        { "cg_admin_stale", "(no answer for {0} s)" },
+        { "cg_admin_none", "No cargos." },
+        { "cg_admin_piece", "Piece" },
+        { "cg_admin_cargos", "Cargos" },
+        { "cg_admin_contents", "Contents" }, { "cg_cant_pack", "This piece can't be packed into a cargo." },
         { "cg_no_slot", "No free inventory slot for a cargo." },
         { "cg_missing", "Missing materials:" },
         { "cg_packed", "Packed:" },

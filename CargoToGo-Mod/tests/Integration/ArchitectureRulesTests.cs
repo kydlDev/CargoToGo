@@ -143,7 +143,7 @@ public class ArchitectureRulesTests
         string[] allowed =
         {
             "mscorlib", "netstandard", "System", "UnityEngine", "Unity.", "assembly_", "BepInEx", "0Harmony", "Mono.",
-            "KydlCore", "SoftReferenceableAssets",
+            "KydlCore", "SoftReferenceableAssets", "Splatform", // Splatform = the game's own platform layer (admin ids)
             "AzuCraftyBoxes"
         }; // CargoToGo's optional integration with that mod (soft dependency, existing design; not a modding library)
         string workspace = Path.GetFullPath(Path.Combine(TestPaths.ProjectRoot, ".."));

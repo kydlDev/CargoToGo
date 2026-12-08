@@ -5,6 +5,7 @@ using System.Reflection;
 using BepInEx;
 using CargoToGo.Configuration;
 using CargoToGo.Core;
+using CargoToGo.Features.AdminView.Infrastructure;
 using CargoToGo.Features.Packing.Infrastructure;
 using CargoToGo.Shared;
 using HarmonyLib;
@@ -24,6 +25,7 @@ public class CargoToGoPlugin : BaseUnityPlugin
     internal const string ModVersion = "2.0.3";
 
     private ModInstaller _installer;
+    private bool _tickFailed;
 
     private void Awake()
     {
@@ -75,8 +77,26 @@ public class CargoToGoPlugin : BaseUnityPlugin
                        (installed ? "started" : "had failures") + ")");
     }
 
+    private void Update()
+    {
+        try
+        {
+            PlayerCargosPage.Tick(); // admin-only F6 tab: added / removed as the admin state changes
+        }
+        catch (Exception e)
+        {
+            if (!_tickFailed)
+            {
+                _tickFailed = true; // once: Update runs every frame
+                ModLog.Error("Admin view tick threw - type=" + e.GetType().FullName + ", message=" + e.Message + " | " +
+                             e);
+            }
+        }
+    }
+
     private void OnDestroy()
     {
+        PlayerCargosPage.Remove();
         if (_installer != null)
         {
             _installer.Uninstall();

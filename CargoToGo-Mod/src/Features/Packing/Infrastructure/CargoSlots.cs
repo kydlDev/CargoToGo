@@ -7,7 +7,7 @@ using UnityEngine;
 namespace CargoToGo.Features.Packing.Infrastructure;
 
 /// <summary>
-///     Cargos of the same piece stack (2.1.0): a new cargo fits into an empty slot or onto a stack of the same cargo,
+///     Cargos of the same piece stack (2.0.3): a new cargo fits into an empty slot or onto a stack of the same cargo,
 ///     and using / unpacking / rolling back takes ONE cargo off its stack. Reads the inventory and asks StackRules.
 /// </summary>
 internal static class CargoSlots
