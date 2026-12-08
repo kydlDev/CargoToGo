@@ -1,7 +1,10 @@
-// Props.cs - a small property-based test helper (random inputs, a rule that must hold for all).
+// Props.cs - the FsCheck runner of the property-based tests (runs, shrinking, seed).
 
 using System;
 using FsCheck;
+// an alias, not a plain "Configuration": the mod has a namespace called Configuration, and the Rider cleanup removes a
+// qualifier it thinks is redundant
+using CheckConfig = FsCheck.Configuration;
 
 namespace CargoToGo.Tests;
 
@@ -19,9 +22,7 @@ internal static class Props
 
     public static void Check(Property property, int runs = DefaultRuns)
     {
-        Configuration
-            config = Configuration
-                .QuickThrowOnFailure; // qualified: a mod namespace called Configuration would shadow it
+        CheckConfig config = CheckConfig.QuickThrowOnFailure;
         config.MaxNbOfTest = runs;
         config.QuietOnSuccess = true;
         property.Check(config);
