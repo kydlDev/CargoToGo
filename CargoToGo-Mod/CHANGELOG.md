@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.0.3
+
+### Changed
+- Code clean-up for maintainability (no change in how the mod plays): the packing, cargo registration and key hint code is split into smaller parts, every file follows the same formatting and the code passes all static-analysis rules with no Medium or High issue.
+- Debug log (`[DebugLog] Enable`): the few short methods that did not write a debug line yet now write one, so every step shows up in the log.
+
+### Testing
+- Unit tests: 29 passed.
+- Integration tests: 75 passed.
+- Property-based tests (FsCheck, included in the unit tests above): 7 property checks with generated inputs.
+- Coverage of the testable code: 84.2% (the new lines are debug-log lines). Mutation testing (Stryker): 100% of the mutants are caught by the tests.
+- Performance benchmarks (BenchmarkDotNet): 4.
+- Static analysis (SonarQube, all 456 C# rules): no Medium or High issues.
+- TestLab tests (in game with DrakesTestLab): the full suite of 7 tests per run, run 3 times in a row on the release build, all green (the release requirement).
+- Visual tests: 0 (the mod has no icons or 3D views of its own to check).
 ## 2.0.2
 
 ### New

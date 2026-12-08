@@ -1,6 +1,6 @@
 {
   "name": "CargoToGo",
-  "version_number": "2.0.2",
+  "version_number": "2.0.3",
   "website_url": "",
   "description": "Pack the materials of any build piece into a single cargo item, carry it in your inventory and build with it later. Pulls from nearby chests, supports AzuCraftyBoxes and adds a Cargos tab to the build menu.",
   "dependencies": [

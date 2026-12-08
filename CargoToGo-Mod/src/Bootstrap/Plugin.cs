@@ -21,7 +21,7 @@ public class CargoToGoPlugin : BaseUnityPlugin
 {
     internal const string ModGuid = "com.kydldev.CargoToGo"; // also the config file name: com.kydldev.CargoToGo.cfg
     internal const string ModName = "CargoToGo";
-    internal const string ModVersion = "2.0.2";
+    internal const string ModVersion = "2.0.3";
 
     private ModInstaller _installer;
 
