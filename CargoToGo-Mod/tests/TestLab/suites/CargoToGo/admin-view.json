@@ -4,6 +4,7 @@
   "timeout": 90,
   "steps": [
     { "do": "hook", "name": "CargoToGo.arena", "contains": "arena at" },
+    { "do": "hook", "name": "CargoToGo.adminCountersMark", "contains": "answered", "label": "count from this test on (earlier tests / repeats in the session do not count)" },
     { "do": "hook", "name": "CargoToGo.giveMaterials", "args": { "piece": "wood_floor" }, "contains": "gave" },
     { "do": "hook", "name": "CargoToGo.pack", "args": { "piece": "wood_floor" }, "expect": true },
     { "do": "wait", "until": { "check": "hook", "name": "CargoToGo.adminTab", "expect": true }, "timeout": 5, "label": "the host sees the tab (the page tick adds it within 2 s of Enable Mod going on)" },
@@ -16,7 +17,7 @@
     { "do": "peerRpc", "method": "CargoToGo_CargoReportRequest", "to": "everybody", "label": "Bjornita (no admin) asks" },
     { "do": "wait", "seconds": 1 },
     { "do": "check", "check": "peerReceived", "method": "CargoToGo_CargoReport", "max": 0, "label": "nobody answered her" },
-    { "do": "hook", "name": "CargoToGo.adminCounters", "contains": "refused 1" },
+    { "do": "hook", "name": "CargoToGo.adminCounters", "contains": "refused 1 accepted", "label": "exactly one refused request in this test" },
     { "do": "peerLeave" },
     { "do": "console", "command": "killall" }
   ],

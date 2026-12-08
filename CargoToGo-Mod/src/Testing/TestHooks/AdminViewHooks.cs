@@ -16,6 +16,8 @@ namespace CargoToGo.Testing.TestHooks;
 /// </summary>
 internal static class AdminViewHooks
 {
+    private static int[] _mark = { 0, 0, 0, 0 };
+
     /// <summary>Is the "Player cargos" tab in the KY hub? Expected outcome: true for the host / admins.</summary>
     [TestHook("CargoToGo.adminTab")]
     private static bool AdminTab()
@@ -61,13 +63,37 @@ internal static class AdminViewHooks
         return text;
     }
 
-    /// <summary>"answered A refused R accepted C ignored I" since the game started (compare before / after).</summary>
+    /// <summary>
+    ///     Remembers the counters now, so <c>CargoToGo.adminCounters</c> counts from here (a test or a repeat of it no
+    ///     longer sees what earlier tests in the same game session did). Returns the counters it remembered.
+    /// </summary>
+    [TestHook("CargoToGo.adminCountersMark")]
+    private static string AdminCountersMark()
+    {
+        _mark = new[]
+            { CargoReportNet.Answered, CargoReportNet.Refused, CargoReportNet.Accepted, CargoReportNet.Ignored };
+        string text = CountersText(_mark[0], _mark[1], _mark[2], _mark[3]);
+        ModLog.Verbose($"AdminViewHooks.AdminCountersMark: remembered {text}");
+        return text;
+    }
+
+    /// <summary>
+    ///     "answered A refused R accepted C ignored I" since the last <c>CargoToGo.adminCountersMark</c> (since the
+    ///     game started when no mark was taken).
+    /// </summary>
     [TestHook("CargoToGo.adminCounters")]
     private static string AdminCounters()
     {
-        string text = "answered " + CargoReportNet.Answered + " refused " + CargoReportNet.Refused + " accepted " +
-                      CargoReportNet.Accepted + " ignored " + CargoReportNet.Ignored;
-        ModLog.Verbose($"AdminViewHooks.AdminCounters: returns {text}");
+        string text = CountersText(CargoReportNet.Answered - _mark[0], CargoReportNet.Refused - _mark[1],
+            CargoReportNet.Accepted - _mark[2], CargoReportNet.Ignored - _mark[3]);
+        ModLog.Verbose($"AdminViewHooks.AdminCounters: returns {text} (mark {string.Join(",", _mark)})");
+        return text;
+    }
+
+    private static string CountersText(int answered, int refused, int accepted, int ignored)
+    {
+        string text = $"answered {answered} refused {refused} accepted {accepted} ignored {ignored}";
+        ModLog.Verbose($"AdminViewHooks.CountersText: returns {text}");
         return text;
     }
 
