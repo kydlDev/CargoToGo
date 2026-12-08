@@ -195,7 +195,7 @@ internal static class Hum_Drop
                 $"Hum_Drop.Prefix(inventory={inventory}, item={item}, __result={__result})");
         }
 
-        if (!CargoFactory.IsCargo(item))
+        if (!CargoLookup.IsCargo(item))
         {
             if (RuleLog.IsOn())
             {
@@ -215,7 +215,7 @@ internal static class Hum_Drop
         string veto = foreign ? "foreign drop" : "drop";
         FlightRecorder.Track(me, "cargo carrier",
             () => me != null
-                ? "cargos " + me.GetInventory().GetAllItems().Count(CargoFactory.IsCargo) + ", last veto " + veto
+                ? "cargos " + me.GetInventory().GetAllItems().Count(CargoLookup.IsCargo) + ", last veto " + veto
                 : "player gone");
         Rules.Warn(Loc.T(foreign ? "cg_cant_drop_foreign" : "cg_cant_drop"));
         __result = false;
@@ -237,7 +237,7 @@ internal static class Hum_Use
 {
     internal static bool Prefix(ItemDrop.ItemData item)
     {
-        if (!CargoFactory.IsCargo(item))
+        if (!CargoLookup.IsCargo(item))
         {
             if (RuleLog.IsOn())
             {
@@ -268,7 +268,7 @@ internal static class Gui_RightClick
     {
         try
         {
-            if (!CargoFactory.IsCargo(item) || !Packer.Ctrl || !Packer.Alt)
+            if (!CargoLookup.IsCargo(item) || !Packer.Ctrl || !Packer.Alt)
             {
                 if (RuleLog.IsOn())
                 {
@@ -305,7 +305,7 @@ internal static class Gui_RightClick
                 }
             }
 
-            Packer.Unpack(me, item);
+            CargoUnpacker.Unpack(me, item);
             {
                 if (RuleLog.IsOn())
                 {
@@ -339,7 +339,7 @@ internal static class Inv_IsTeleportable
         {
             foreach (ItemDrop.ItemData it in __instance.GetAllItems())
             {
-                if (CargoFactory.IsCargo(it))
+                if (CargoLookup.IsCargo(it))
                 {
                     CargoFactory.RefreshTeleportable(it);
                 }

@@ -50,11 +50,10 @@ internal static class Player_RemovePiece
     /// </summary>
     private static Piece RepackCandidate(Player player)
     {
-        bool switchedOn = ModSettings.On && ModSettings.Repack.Value;
-        bool wanted = switchedOn && player == Player.m_localPlayer && Packer.Alt;
+        bool wanted = RepackWanted(player);
         Piece piece = wanted ? player.GetHoveringPiece() : null;
-        bool allowed = piece != null && (Packer.IsBuiltFromCargo(piece) || ModSettings.AltDestroyAnyPiece.Value);
-        bool hasCargo = allowed && CargoFactory.GetCargoPrefab(piece) != null;
+        bool allowed = RepackAllowed(piece);
+        bool hasCargo = allowed && CargoLookup.GetCargoPrefab(piece) != null;
         if (allowed && !hasCargo)
         {
             ModLog.Warn("ALT-destroy of '" + Utils.GetPrefabName(piece.gameObject) +
@@ -65,11 +64,38 @@ internal static class Player_RemovePiece
         if (RuleLog.IsOn())
         {
             ModLog.Every("Player_RemovePiece.RepackCandidate", RuleLog.StatusSeconds,
-                $"Player_RemovePiece.RepackCandidate: switched on {switchedOn}, wanted {wanted}, hovered " +
+                $"Player_RemovePiece.RepackCandidate: wanted {wanted}, hovered " +
                 $"{(piece != null ? piece.name : "<none>")}, allowed {allowed}, cargo prefab {hasCargo}");
         }
 
         return candidate;
+    }
+
+    /// <summary>The feature is on and the local player removes the piece with ALT held.</summary>
+    private static bool RepackWanted(Player player)
+    {
+        bool switchedOn = ModSettings.On && ModSettings.Repack.Value;
+        bool wanted = switchedOn && player == Player.m_localPlayer && Packer.Alt;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("Player_RemovePiece.RepackWanted", RuleLog.StatusSeconds,
+                $"Player_RemovePiece.RepackWanted: returns {wanted} - switched on {switchedOn}, player {player}");
+        }
+
+        return wanted;
+    }
+
+    /// <summary>The piece may be repacked: built from a cargo, or the setting allows any piece.</summary>
+    private static bool RepackAllowed(Piece piece)
+    {
+        bool allowed = piece != null && (Packer.IsBuiltFromCargo(piece) || ModSettings.AltDestroyAnyPiece.Value);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("Player_RemovePiece.RepackAllowed", RuleLog.StatusSeconds,
+                $"Player_RemovePiece.RepackAllowed: returns {allowed} - piece {piece}");
+        }
+
+        return allowed;
     }
 
     /// <summary>
@@ -92,6 +118,11 @@ internal static class Player_RemovePiece
             nv.ClaimOwnership(); // so the removal runs on this machine
             Pending = piece;
             PendingTime = Time.time;
+        }
+        else
+        {
+            // The piece has no valid network view: nothing to claim, the vanilla removal decides alone.
+            Pending = null;
         }
 
         if (RuleLog.IsOn())
@@ -160,7 +191,7 @@ internal static class Piece_DropResources
         string pieceName = Utils.GetPrefabName(piece.gameObject);
         string skip = RepackBlocker(piece, pieceName);
         Player p = Player.m_localPlayer;
-        GameObject prefab = skip == null ? CargoFactory.GetCargoPrefab(piece) : null;
+        GameObject prefab = skip == null ? CargoLookup.GetCargoPrefab(piece) : null;
         bool added = false;
         if (p != null && prefab != null)
         {
@@ -197,6 +228,11 @@ internal static class Piece_DropResources
             blocker = "timed out";
             ModLog.Warn("Repack of '" + pieceName + "' timed out (removal took >" + RepackTimeoutSeconds +
                         "s); normal drops used.");
+        }
+        else
+        {
+            // No free-build key and still within the timeout: the repack goes ahead.
+            blocker = null;
         }
 
         if (RuleLog.IsOn())

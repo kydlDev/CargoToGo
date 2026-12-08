@@ -134,7 +134,7 @@ internal static class InGameTests
     private static void AppendCargoProblems(GameObject go, StringBuilder bad)
     {
         ItemDrop drop = go.GetComponent<ItemDrop>();
-        Piece piece = CargoFactory.PieceFromTables(CargoNames.PieceOf(go.name));
+        Piece piece = CargoLookup.PieceFromTables(CargoNames.PieceOf(go.name));
         if (drop == null)
         {
             bad.Append(go.name).Append(": no ItemDrop; ");

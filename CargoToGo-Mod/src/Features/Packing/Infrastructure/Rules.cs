@@ -33,7 +33,7 @@ internal static class Rules
             return false;
         }
 
-        if (!CargoFactory.IsCargo(item))
+        if (!CargoLookup.IsCargo(item))
         {
             if (RuleLog.IsOn())
             {

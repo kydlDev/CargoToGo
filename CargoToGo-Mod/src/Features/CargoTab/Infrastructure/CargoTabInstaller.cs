@@ -202,6 +202,11 @@ internal static class CargoTabInstaller
                 blocker = Buttons.Count + " tab buttons but " + Lists.Count + " piece lists (indices kept aligned)";
                 ModLog.Warn("Cargos tab: " + blocker + "; the tab was not added.");
             }
+            else
+            {
+                // Complete, not installed yet and the indices line up: nothing blocks the tab.
+                blocker = null;
+            }
 
             ModLog.Verbose("MenuParts.Blocker: " + (blocker ?? "none"));
             return blocker;

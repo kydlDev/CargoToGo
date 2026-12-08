@@ -16,59 +16,75 @@ namespace CargoToGo.Features.Packing.Infrastructure;
 
 /// <summary>
 ///     Creates one cargo item prefab per buildable piece (CC_Cargo_[piece prefab]). The contents of a cargo are
-///     implicit: exactly the piece's m_resources.
+///     implicit: exactly the piece's m_resources. Lookups of the registered cargos are in CargoLookup.
 /// </summary>
 internal static class CargoFactory
 {
     internal const string PrefabPrefix = CargoNames.PrefabPrefix;
     internal const string NamePrefix = CargoNames.NamePrefix;
+    private const string CrateName = "CargoCrate";
+    private const string StoneName = "Stone";
     private static GameObject _holder;
     private static int RestrictedCount; // cargos created in the current Ensure() pass that can't go through portals
 
-    private static readonly Dictionary<string, Piece> TablePieces = new();
-
     private static GameObject Holder()
     {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Every("CargoFactory.Holder", RuleLog.StatusSeconds,
-                $"CargoFactory.Holder: holder exists {_holder != null}");
-        }
-
-        if (_holder == null)
+        bool made = _holder == null;
+        if (made)
         {
             _holder = new GameObject("CargoToGoPrefabs");
             _holder.SetActive(false);
             Object.DontDestroyOnLoad(_holder);
         }
 
+        if (RuleLog.IsOn())
         {
-            GameObject returnedAt30 = _holder;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CargoFactory.Holder:30", RuleLog.StatusSeconds,
-                    $"CargoFactory.Holder: returns {returnedAt30} (line 30)");
-            }
-
-            return returnedAt30;
+            ModLog.Every("CargoFactory.Holder", RuleLog.StatusSeconds,
+                $"CargoFactory.Holder: returns {_holder} - newly made={made}");
         }
+
+        return _holder;
     }
 
+    /// <summary>
+    ///     Registers a cargo item for every piece of every build tool that has none yet; refreshes the portal flag of
+    ///     the cargos an earlier pass registered.
+    /// </summary>
     internal static void Ensure(ObjectDB db)
     {
         if (db == null || db.m_items == null || db.m_items.Count == 0)
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CargoFactory.Ensure: returns (line 35) - inputs (db={db})");
-            }
-
+            ModLog.Verbose($"CargoFactory.Ensure: nothing to do, the ObjectDB has no items yet - db={db}");
             return;
         }
 
-        var existing = new HashSet<string>();
-        var existingCargo = new Dictionary<string, GameObject>();
-        GameObject basePrefab = null, fallback = null;
+        CargoScan scan = Scan(db);
+        if (scan.BasePrefab == null)
+        {
+            ModLog.Error($"CargoFactory.Ensure: neither '{CrateName}' nor '{StoneName}' found in the ObjectDB - " +
+                         $"cargos seen={scan.ExistingCargo.Count}; no cargo items were registered.");
+            return;
+        }
+
+        RestrictedCount = 0;
+        int added = 0;
+        foreach (GameObject go in db.m_items.ToArray())
+        {
+            PieceTable table = CargoLookup.TableOf(go);
+            if (table != null)
+            {
+                added += RegisterTable(db, table, scan);
+            }
+        }
+
+        FinishRegistration(db, added, scan.BasePrefab.name);
+    }
+
+    /// <summary>The names already in the ObjectDB, the cargos of earlier passes and the prefab cargos clone.</summary>
+    private static CargoScan Scan(ObjectDB db)
+    {
+        var scan = new CargoScan();
+        GameObject crate = null, stone = null;
         foreach (GameObject go in db.m_items)
         {
             if (go == null)
@@ -76,109 +92,149 @@ internal static class CargoFactory
                 continue;
             }
 
-            existing.Add(go.name);
-            if (go.name == "CargoCrate")
+            scan.Existing.Add(go.name);
+            switch (go.name)
             {
-                basePrefab = go;
-            }
-            else if (go.name == "Stone")
-            {
-                fallback = go;
-            }
-            else if (CargoNames.IsCargo(go.name))
-            {
-                existingCargo[go.name] = go;
+                case CrateName:
+                    crate = go;
+                    break;
+                case StoneName:
+                    stone = go;
+                    break;
+                default:
+                    if (CargoNames.IsCargo(go.name))
+                    {
+                        scan.ExistingCargo[go.name] = go;
+                    }
+
+                    break;
             }
         }
 
-        if (basePrefab == null)
+        // The cart crate is a world object, not an inventory item: in vanilla the base is the Stone item.
+        scan.BasePrefab = crate != null ? crate : stone;
+        ModLog.Verbose($"CargoFactory.Scan: base={scan.BasePrefab}, items={scan.Existing.Count}, " +
+                       $"earlier cargos={scan.ExistingCargo.Count}, crate item found={crate != null}");
+        return scan;
+    }
+
+    private static int RegisterTable(ObjectDB db, PieceTable table, CargoScan scan)
+    {
+        int added = 0;
+        foreach (GameObject pg in table.m_pieces)
         {
-            basePrefab = fallback;
+            if (RegisterPiece(db, pg, scan))
+            {
+                added++;
+            }
         }
 
-        if (basePrefab == null)
+        ModLog.Verbose($"CargoFactory.RegisterTable: returns {added} new cargos - table={table}, " +
+                       $"pieces={table.m_pieces.Count}");
+        return added;
+    }
+
+    /// <summary>True when a NEW cargo was registered for the piece prefab <paramref name="pg" />.</summary>
+    private static bool RegisterPiece(ObjectDB db, GameObject pg, CargoScan scan)
+    {
+        Piece piece = pg != null ? pg.GetComponent<Piece>() : null;
+        bool packable = Packable(piece);
+        string cname = packable ? PrefabPrefix + Utils.GetPrefabName(pg) : null;
+        bool isNew = packable && scan.Existing.Add(cname);
+        if (packable && !isNew)
         {
-            ModLog.Error("Neither 'CargoCrate' nor 'Stone' found in ObjectDB (" + existingCargo.Count +
-                         " cargo prefabs seen); no cargo items were registered.");
+            RefreshKnown(scan, cname, piece);
+        }
+
+        bool made = isNew && TryCreate(db, scan.BasePrefab, cname, piece);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("CargoFactory.RegisterPiece", RuleLog.StatusSeconds,
+                $"CargoFactory.RegisterPiece: returns {made} - piece={pg}, packable={packable}, new={isNew}");
+        }
+
+        return made;
+    }
+
+    /// <summary>A piece with an icon and at least one material gets a cargo.</summary>
+    private static bool Packable(Piece piece)
+    {
+        bool packable = piece != null && piece.m_icon != null && piece.m_resources != null &&
+                        piece.m_resources.Length > 0;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("CargoFactory.Packable", RuleLog.StatusSeconds,
+                $"CargoFactory.Packable: returns {packable} - piece={piece}");
+        }
+
+        return packable;
+    }
+
+    /// <summary>
+    ///     A cargo an earlier pass registered: make sure its portal flag matches the materials as they are now.
+    /// </summary>
+    private static void RefreshKnown(CargoScan scan, string cname, Piece piece)
+    {
+        GameObject known;
+        ItemDrop kd = scan.ExistingCargo.TryGetValue(cname, out known) && known != null
+            ? known.GetComponent<ItemDrop>()
+            : null;
+        if (kd != null)
+        {
+            kd.m_itemData.m_shared.m_teleportable = ContentsTeleportable(piece, out _);
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("CargoFactory.RefreshKnown", RuleLog.StatusSeconds,
+                $"CargoFactory.RefreshKnown: cname={cname}, known item={kd != null}, " +
+                $"teleportable={kd != null && kd.m_itemData.m_shared.m_teleportable}");
+        }
+    }
+
+    private static bool TryCreate(ObjectDB db, GameObject basePrefab, string cname, Piece piece)
+    {
+        bool made;
+        try
+        {
+            made = Create(db, basePrefab, cname, piece);
+        }
+        catch (Exception e)
+        {
+            ModLog.Error($"CargoFactory.TryCreate: failed to create cargo - cname={cname}, " +
+                         $"type={e.GetType().FullName}, message={e.Message}; this piece gets no cargo | {e}");
+            made = false;
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("CargoFactory.TryCreate", RuleLog.StatusSeconds,
+                $"CargoFactory.TryCreate: returns {made} - cname={cname}");
+        }
+
+        return made;
+    }
+
+    private static void FinishRegistration(ObjectDB db, int added, string baseName)
+    {
+        if (added == 0)
+        {
+            ModLog.Verbose($"CargoFactory.Ensure: no new cargo items - base={baseName}");
             return;
         }
 
-        if (basePrefab.name != "CargoCrate")
+        MethodInfo upd = AccessTools.Method(typeof(ObjectDB), "UpdateRegisters");
+        if (upd == null)
         {
-            ModLog.Verbose("CargoFactory.Ensure: cargo base is '" + basePrefab.name +
-                           "' (no inventory item named 'CargoCrate' in the ObjectDB; the cart crate is a world " +
-                           "object, not an item)");
+            ModLog.Error($"ObjectDB.UpdateRegisters not found; {added} new cargo items may not be resolvable.");
+        }
+        else
+        {
+            upd.Invoke(db, null);
         }
 
-        int added = 0;
-        RestrictedCount = 0;
-        foreach (GameObject go in db.m_items.ToArray())
-        {
-            ItemDrop drop = go != null ? go.GetComponent<ItemDrop>() : null;
-            PieceTable table = drop != null ? drop.m_itemData.m_shared.m_buildPieces : null;
-            if (table == null || table.m_pieces == null)
-            {
-                continue;
-            }
-
-            foreach (GameObject pg in table.m_pieces)
-            {
-                Piece piece = pg != null ? pg.GetComponent<Piece>() : null;
-                if (piece == null || piece.m_icon == null || piece.m_resources == null || piece.m_resources.Length == 0)
-                {
-                    continue;
-                }
-
-                string pname = Utils.GetPrefabName(pg);
-                string cname = PrefabPrefix + pname;
-                if (!existing.Add(cname))
-                {
-                    // Already registered by an earlier pass: just make sure its portal flag matches the materials as
-                    // they are now.
-                    GameObject known;
-                    if (existingCargo.TryGetValue(cname, out known))
-                    {
-                        ItemDrop kd = known.GetComponent<ItemDrop>();
-                        string kb;
-                        if (kd != null)
-                        {
-                            kd.m_itemData.m_shared.m_teleportable = ContentsTeleportable(piece, out kb);
-                        }
-                    }
-
-                    continue;
-                }
-
-                try
-                {
-                    if (Create(db, basePrefab, cname, piece))
-                    {
-                        added++;
-                    }
-                }
-                catch (Exception e)
-                {
-                    ModLog.Error("Failed to create cargo '" + cname + "'" + " | " + e);
-                }
-            }
-        }
-
-        if (added > 0)
-        {
-            MethodInfo upd = AccessTools.Method(typeof(ObjectDB), "UpdateRegisters");
-            if (upd == null)
-            {
-                ModLog.Error("ObjectDB.UpdateRegisters not found; " + added +
-                             " new cargo items may not be resolvable.");
-            }
-            else
-            {
-                upd.Invoke(db, null);
-            }
-
-            ModLog.Info("Registered " + added + " new cargo items in ObjectDB (cloned from '" + basePrefab.name +
-                        "'); " + RestrictedCount + " of them contain materials that can't pass through portals.");
-        }
+        ModLog.Info($"Registered {added} new cargo items in ObjectDB (cloned from '{baseName}'); " +
+                    $"{RestrictedCount} of them contain materials that can't pass through portals.");
     }
 
     private static bool Create(ObjectDB db, GameObject basePrefab, string cname, Piece piece)
@@ -248,16 +304,15 @@ internal static class CargoFactory
         sd.m_canBeReparied = false;
         drop.m_itemData.m_dropPrefab = clone;
         db.m_items.Add(clone);
+        bool registered = db.m_items.Contains(clone);
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CargoFactory.Create:137", RuleLog.StatusSeconds,
-                    $"CargoFactory.Create: returns true (line 137) - inputs (db={db}, basePrefab={basePrefab}, " +
-                    $"cname={cname}, piece={piece})");
-            }
-
-            return true;
+            ModLog.Every("CargoFactory.Create", RuleLog.StatusSeconds,
+                $"CargoFactory.Create: returns {registered} - cname={cname}, piece={piece}, weight={sd.m_weight}, " +
+                $"teleportable={teleportable}");
         }
+
+        return registered;
     }
 
     // ---------- portal rules ----------
@@ -268,59 +323,42 @@ internal static class CargoFactory
     /// </summary>
     internal static bool ContentsTeleportable(Piece piece, out string blocker)
     {
+        blocker = piece == null || piece.m_resources == null
+            ? "(unknown contents)"
+            : FirstNonTeleportable(piece.m_resources);
+        bool teleportable = blocker == null;
         if (RuleLog.IsOn())
         {
             ModLog.Every("CargoFactory.ContentsTeleportable", RuleLog.StatusSeconds,
-                $"CargoFactory.ContentsTeleportable(piece={piece})");
+                $"CargoFactory.ContentsTeleportable: returns {teleportable} - piece={piece}, " +
+                $"blocker={blocker ?? "<none>"}");
         }
 
-        blocker = null;
-        if (piece == null || piece.m_resources == null)
+        return teleportable;
+    }
+
+    /// <summary>The name of the first material that can't pass through portals; null when all of them can.</summary>
+    private static string FirstNonTeleportable(Piece.Requirement[] resources)
+    {
+        string blocker = null;
+        foreach (Piece.Requirement r in resources)
         {
-            blocker = "(unknown contents)";
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("CargoFactory.ContentsTeleportable:148", RuleLog.StatusSeconds,
-                        $"CargoFactory.ContentsTeleportable: returns false (line 148) - inputs (piece={piece})");
-                }
-
-                return false;
-            }
-        }
-
-        foreach (Piece.Requirement r in piece.m_resources)
-        {
-            if (r.m_resItem == null || r.m_amount <= 0)
-            {
-                continue;
-            }
-
-            ItemDrop.ItemData.SharedData sd = r.m_resItem.m_itemData.m_shared;
-            if (!sd.m_teleportable)
+            ItemDrop.ItemData.SharedData sd =
+                r.m_resItem != null && r.m_amount > 0 ? r.m_resItem.m_itemData.m_shared : null;
+            if (sd != null && !sd.m_teleportable)
             {
                 blocker = sd.m_name;
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Every("CargoFactory.ContentsTeleportable:153", RuleLog.StatusSeconds,
-                            $"CargoFactory.ContentsTeleportable: returns false (line 153) - inputs (piece={piece})");
-                    }
-
-                    return false;
-                }
+                break;
             }
         }
 
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CargoFactory.ContentsTeleportable:155", RuleLog.StatusSeconds,
-                    $"CargoFactory.ContentsTeleportable: returns true (line 155) - inputs (piece={piece})");
-            }
-
-            return true;
+            ModLog.Every("CargoFactory.FirstNonTeleportable", RuleLog.StatusSeconds,
+                $"CargoFactory.FirstNonTeleportable: returns {blocker ?? "<none>"} - materials={resources.Length}");
         }
+
+        return blocker;
     }
 
     /// <summary>
@@ -331,7 +369,7 @@ internal static class CargoFactory
     internal static void RefreshTeleportable(ItemDrop.ItemData cargo)
     {
         string blocker;
-        Piece piece = PrefabPieceOf(cargo);
+        Piece piece = CargoLookup.PrefabPieceOf(cargo);
         bool ok = ContentsTeleportable(piece, out blocker);
         if (cargo.m_shared.m_teleportable != ok)
         {
@@ -342,243 +380,11 @@ internal static class CargoFactory
         cargo.m_shared.m_teleportable = ok;
     }
 
-    // ---------- helpers ----------
-    internal static bool IsCargo(ItemDrop.ItemData item)
+    /// <summary>What Scan found in the ObjectDB before a registration pass.</summary>
+    private sealed class CargoScan
     {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Every("CargoFactory.IsCargo", RuleLog.StatusSeconds, $"CargoFactory.IsCargo(item={item})");
-        }
-
-        {
-            bool returnedAt175 =
-                item != null && item.m_dropPrefab != null && CargoNames.IsCargo(item.m_dropPrefab.name);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CargoFactory.IsCargo:175", RuleLog.StatusSeconds,
-                    $"CargoFactory.IsCargo: returns {returnedAt175} (line 175)");
-            }
-
-            return returnedAt175;
-        }
-    }
-
-    /// <summary>
-    ///     Piece prefab name of a cargo item; null when the item is not a cargo (callers check IsCargo first).
-    /// </summary>
-    internal static string PieceNameOf(ItemDrop.ItemData item)
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Every("CargoFactory.PieceNameOf", RuleLog.StatusSeconds, $"CargoFactory.PieceNameOf(item={item})");
-        }
-
-        {
-            string returnedAt182 = item != null && item.m_dropPrefab != null
-                ? CargoNames.PieceOf(item.m_dropPrefab.name)
-                : null;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CargoFactory.PieceNameOf:182", RuleLog.StatusSeconds,
-                    $"CargoFactory.PieceNameOf: returns {returnedAt182} (line 182)");
-            }
-
-            return returnedAt182;
-        }
-    }
-
-    internal static GameObject GetCargoPrefab(Piece piece)
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Every("CargoFactory.GetCargoPrefab", RuleLog.StatusSeconds,
-                $"CargoFactory.GetCargoPrefab(piece={piece})");
-        }
-
-        if (piece == null || ObjectDB.instance == null)
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CargoFactory.GetCargoPrefab:188", RuleLog.StatusSeconds,
-                    $"CargoFactory.GetCargoPrefab: returns null (line 188) - inputs (piece={piece})");
-            }
-
-            return null;
-        }
-
-        {
-            GameObject returnedAt189 =
-                ObjectDB.instance.GetItemPrefab(PrefabPrefix + Utils.GetPrefabName(piece.gameObject));
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CargoFactory.GetCargoPrefab:189", RuleLog.StatusSeconds,
-                    $"CargoFactory.GetCargoPrefab: returns {returnedAt189} (line 189)");
-            }
-
-            return returnedAt189;
-        }
-    }
-
-    internal static ItemDrop.ItemData FindCargoFor(Inventory inv, Piece piece)
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Every("CargoFactory.FindCargoFor", RuleLog.StatusSeconds,
-                $"CargoFactory.FindCargoFor(inv={inv}, piece={piece})");
-        }
-
-        if (inv == null || piece == null)
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CargoFactory.FindCargoFor:195", RuleLog.StatusSeconds,
-                    $"CargoFactory.FindCargoFor: returns null (line 195) - inputs (inv={inv}, piece={piece})");
-            }
-
-            return null;
-        }
-
-        string want = PrefabPrefix + Utils.GetPrefabName(piece.gameObject);
-        foreach (ItemDrop.ItemData it in inv.GetAllItems())
-        {
-            if (it.m_dropPrefab != null && it.m_dropPrefab.name == want)
-            {
-                ItemDrop.ItemData returnedAt198 = it;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("CargoFactory.FindCargoFor:198", RuleLog.StatusSeconds,
-                        $"CargoFactory.FindCargoFor: returns {returnedAt198} (line 198)");
-                }
-
-                return returnedAt198;
-            }
-        }
-
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CargoFactory.FindCargoFor:199", RuleLog.StatusSeconds,
-                    $"CargoFactory.FindCargoFor: returns null (line 199) - inputs (inv={inv}, piece={piece})");
-            }
-
-            return null;
-        }
-    }
-
-    /// <summary>
-    ///     The piece a cargo stands for. Looked up in ZNetScene first; pieces that are not networked prefabs (the
-    ///     terrain tools raise_v2 / paved_road_v2, ...) are not there, so the hammer's piece tables are searched too.
-    ///     Without that fallback those cargos could never be unpacked.
-    /// </summary>
-    internal static Piece PrefabPieceOf(ItemDrop.ItemData cargo)
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Every("CargoFactory.PrefabPieceOf", RuleLog.StatusSeconds,
-                $"CargoFactory.PrefabPieceOf(cargo={cargo})");
-        }
-
-        string name = PieceNameOf(cargo);
-        if (name == null)
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CargoFactory.PrefabPieceOf:211", RuleLog.StatusSeconds,
-                    $"CargoFactory.PrefabPieceOf: returns null (line 211) - inputs (cargo={cargo})");
-            }
-
-            return null;
-        }
-
-        GameObject go = ZNetScene.instance != null ? ZNetScene.instance.GetPrefab(name) : null;
-        Piece piece = go != null ? go.GetComponent<Piece>() : null;
-        {
-            Piece returnedAt214 = piece != null ? piece : PieceFromTables(name);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CargoFactory.PrefabPieceOf:214", RuleLog.StatusSeconds,
-                    $"CargoFactory.PrefabPieceOf: returns {returnedAt214} (line 214)");
-            }
-
-            return returnedAt214;
-        }
-    }
-
-    internal static Piece PieceFromTables(string pieceName)
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Every("CargoFactory.PieceFromTables", RuleLog.StatusSeconds,
-                $"CargoFactory.PieceFromTables(pieceName={pieceName})");
-        }
-
-        Piece known;
-        if (TablePieces.TryGetValue(pieceName, out known) && known != null)
-        {
-            Piece returnedAt221 = known;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CargoFactory.PieceFromTables:221", RuleLog.StatusSeconds,
-                    $"CargoFactory.PieceFromTables: returns {returnedAt221} (line 221)");
-            }
-
-            return returnedAt221;
-        }
-
-        ObjectDB db = ObjectDB.instance;
-        if (db == null || db.m_items == null)
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CargoFactory.PieceFromTables:223", RuleLog.StatusSeconds,
-                    $"CargoFactory.PieceFromTables: returns null (line 223) - inputs (pieceName={pieceName})");
-            }
-
-            return null;
-        }
-
-        foreach (GameObject item in db.m_items)
-        {
-            ItemDrop drop = item != null ? item.GetComponent<ItemDrop>() : null;
-            PieceTable table = drop != null ? drop.m_itemData.m_shared.m_buildPieces : null;
-            if (table == null || table.m_pieces == null)
-            {
-                continue;
-            }
-
-            foreach (GameObject pg in table.m_pieces)
-            {
-                if (pg == null || Utils.GetPrefabName(pg) != pieceName)
-                {
-                    continue;
-                }
-
-                Piece piece = pg.GetComponent<Piece>();
-                if (piece != null)
-                {
-                    TablePieces[pieceName] = piece;
-                    {
-                        Piece returnedAt233 = piece;
-                        if (RuleLog.IsOn())
-                        {
-                            ModLog.Every("CargoFactory.PieceFromTables:233", RuleLog.StatusSeconds,
-                                $"CargoFactory.PieceFromTables: returns {returnedAt233} (line 233)");
-                        }
-
-                        return returnedAt233;
-                    }
-                }
-            }
-        }
-
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CargoFactory.PieceFromTables:236", RuleLog.StatusSeconds,
-                    $"CargoFactory.PieceFromTables: returns null (line 236) - inputs (pieceName={pieceName})");
-            }
-
-            return null;
-        }
+        internal HashSet<string> Existing { get; } = new();
+        internal Dictionary<string, GameObject> ExistingCargo { get; } = new();
+        internal GameObject BasePrefab { get; set; }
     }
 }

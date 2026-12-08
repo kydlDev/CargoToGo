@@ -32,6 +32,11 @@ internal static class Player_TryPlacePiece
             {
                 RememberCargo(__instance, piece);
             }
+            else
+            {
+                // Another player's placement, or no piece: CargoToGo leaves it to vanilla.
+                runVanilla = true;
+            }
 
             if (RuleLog.IsOn())
             {
@@ -55,7 +60,7 @@ internal static class Player_TryPlacePiece
     private static void RememberCargo(Player player, Piece piece)
     {
         bool costs = ModSettings.On && !player.NoCostCheat();
-        ItemDrop.ItemData cargo = costs ? CargoFactory.FindCargoFor(player.GetInventory(), piece) : null;
+        ItemDrop.ItemData cargo = costs ? CargoLookup.FindCargoFor(player.GetInventory(), piece) : null;
         if (cargo != null)
         {
             PlaceState.Piece = piece;
@@ -232,7 +237,7 @@ internal static class Player_HaveRequirements
     /// </summary>
     private static bool CargoOrPackCovers(Player player, Piece piece)
     {
-        bool hasCargo = CargoFactory.FindCargoFor(player.GetInventory(), piece) != null;
+        bool hasCargo = CargoLookup.FindCargoFor(player.GetInventory(), piece) != null;
         bool packing = ModSettings.PackInWorld.Value && Packer.PackChord && piece == player.GetSelectedPiece();
         bool covers = hasCargo || (packing && Packer.CanPack(player, piece));
         if (RuleLog.IsOn())

@@ -71,7 +71,7 @@ internal static class TestHooks
     {
         GameObject go = ZNetScene.instance != null ? ZNetScene.instance.GetPrefab(name) : null;
         Piece piece = go != null ? go.GetComponent<Piece>() : null;
-        return piece != null ? piece : CargoFactory.PieceFromTables(name);
+        return piece != null ? piece : CargoLookup.PieceFromTables(name);
     }
 
     private static ItemDrop.ItemData FirstCargo(Inventory inv, string pieceName)
@@ -83,7 +83,7 @@ internal static class TestHooks
 
         foreach (ItemDrop.ItemData it in inv.GetAllItems())
         {
-            if (CargoFactory.IsCargo(it) && CargoFactory.PieceNameOf(it) == pieceName)
+            if (CargoLookup.IsCargo(it) && CargoLookup.PieceNameOf(it) == pieceName)
             {
                 return it;
             }
@@ -102,8 +102,8 @@ internal static class TestHooks
 
         foreach (ItemDrop.ItemData it in inv.GetAllItems())
         {
-            if (CargoFactory.IsCargo(it) &&
-                (string.IsNullOrEmpty(pieceName) || CargoFactory.PieceNameOf(it) == pieceName))
+            if (CargoLookup.IsCargo(it) &&
+                (string.IsNullOrEmpty(pieceName) || CargoLookup.PieceNameOf(it) == pieceName))
             {
                 n++;
             }
@@ -213,7 +213,7 @@ internal static class TestHooks
     {
         Player p = Player.m_localPlayer;
         ItemDrop.ItemData c = p != null ? FirstCargo(p.GetInventory(), piece) : null;
-        return c != null && Packer.Unpack(p, c);
+        return c != null && CargoUnpacker.Unpack(p, c);
     }
 
     /// <summary>

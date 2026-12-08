@@ -154,7 +154,7 @@ internal static class CargoTab
         List<ItemDrop.ItemData> items = inv != null ? inv.GetAllItems() : new List<ItemDrop.ItemData>();
         foreach (ItemDrop.ItemData it in items)
         {
-            string n = CargoFactory.IsCargo(it) ? CargoFactory.PieceNameOf(it) : null;
+            string n = CargoLookup.IsCargo(it) ? CargoLookup.PieceNameOf(it) : null;
             if (n != null && !list.Contains(n))
             {
                 list.Add(n);

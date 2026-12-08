@@ -65,7 +65,7 @@ internal static class GravestoneTracker
 
         foreach (ItemDrop.ItemData it in inv.GetAllItems())
         {
-            if (CargoFactory.IsCargo(it))
+            if (CargoLookup.IsCargo(it))
             {
                 n++;
             }
