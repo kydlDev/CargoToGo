@@ -15,9 +15,9 @@ using KydlCore.Common;
 namespace CargoToGo.Bootstrap;
 
 [BepInPlugin(ModGuid, ModName, ModVersion)]
-[BepInDependency(Plugin.ModGuid, "1.2.0")]
+[BepInDependency(Plugin.ModGuid, "1.2.3")]
 [BepInDependency(AzuCompat.Guid, BepInDependency.DependencyFlags.SoftDependency)]
-// Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly - MIGRATION_PLAN part 0).
+// Network check: ModSync.cs (KydlCore 1.2.3 KyNetwork, ClientOnly - MIGRATION_PLAN part 0).
 public class CargoToGoPlugin : BaseUnityPlugin
 {
     internal const string ModGuid = "com.kydldev.CargoToGo"; // also the config file name: com.kydldev.CargoToGo.cfg
