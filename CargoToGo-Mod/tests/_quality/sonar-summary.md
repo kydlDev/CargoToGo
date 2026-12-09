@@ -1,6 +1,6 @@
 # SonarQube CargoToGo - OK (Medium/High impact issues: 0; Sonar server gate: ERROR)
 
-Run 2026-12-09 12:07:14, http://localhost:9000/dashboard?id=CargoToGo
+Run 2026-12-09 15:08:10, http://localhost:9000/dashboard?id=CargoToGo
 
 | Measure | Value |
 |---|---|
