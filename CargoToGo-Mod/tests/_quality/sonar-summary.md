@@ -1,6 +1,6 @@
 # SonarQube CargoToGo - OK (Medium/High impact issues: 0; Sonar server gate: ERROR)
 
-Run 2026-12-08 15:40:55, http://localhost:9000/dashboard?id=CargoToGo
+Run 2026-12-09 12:07:14, http://localhost:9000/dashboard?id=CargoToGo
 
 | Measure | Value |
 |---|---|
@@ -92,9 +92,9 @@ Run 2026-12-08 15:40:55, http://localhost:9000/dashboard?id=CargoToGo
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/CargoTabPatches.cs :30 - Rename class 'BuildUi_Update' to match pascal case naming rules, consider using 'BuildUiUpdate'. (csharpsquid:S101)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/CargoRulesPatches.cs :340 - Loops should be simplified using the "Where" LINQ method (csharpsquid:S3267)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/CargoRulesPatches.cs :44 - Rename class 'Inv_Add2' to match pascal case naming rules, consider using 'InvAdd2'. (csharpsquid:S101)
-- [INFO CODE_SMELL] CargoToGo-Mod/tests/Unit/AdminViewRulesTests.cs :126 - Call independent Assert statements from inside an Assert.Multiple (external_roslyn:NUnit2045)
-- [INFO CODE_SMELL] CargoToGo-Mod/tests/Unit/AdminViewRulesTests.cs :128 - Call independent Assert statements from inside an Assert.Multiple (external_roslyn:NUnit2045)
-- [INFO CODE_SMELL] CargoToGo-Mod/tests/Unit/AdminViewRulesTests.cs :166 - Call independent Assert statements from inside an Assert.Multiple (external_roslyn:NUnit2045)
-- [INFO CODE_SMELL] CargoToGo-Mod/tests/Unit/AdminViewRulesTests.cs :131 - Call independent Assert statements from inside an Assert.Multiple (external_roslyn:NUnit2045)
-- [INFO CODE_SMELL] CargoToGo-Mod/tests/Unit/AdminViewRulesTests.cs :180 - Call independent Assert statements from inside an Assert.Multiple (external_roslyn:NUnit2045)
-- [INFO CODE_SMELL] CargoToGo-Mod/tests/Unit/AdminViewRulesTests.cs :145 - Call independent Assert statements from inside an Assert.Multiple (external_roslyn:NUnit2045)
+- [INFO CODE_SMELL] CargoToGo-Mod/tests/Unit/AdminViewRulesTests.cs :127 - Call independent Assert statements from inside an Assert.Multiple (external_roslyn:NUnit2045)
+- [INFO CODE_SMELL] CargoToGo-Mod/tests/Unit/AdminViewRulesTests.cs :129 - Call independent Assert statements from inside an Assert.Multiple (external_roslyn:NUnit2045)
+- [INFO CODE_SMELL] CargoToGo-Mod/tests/Unit/AdminViewRulesTests.cs :167 - Call independent Assert statements from inside an Assert.Multiple (external_roslyn:NUnit2045)
+- [INFO CODE_SMELL] CargoToGo-Mod/tests/Unit/AdminViewRulesTests.cs :132 - Call independent Assert statements from inside an Assert.Multiple (external_roslyn:NUnit2045)
+- [INFO CODE_SMELL] CargoToGo-Mod/tests/Unit/AdminViewRulesTests.cs :181 - Call independent Assert statements from inside an Assert.Multiple (external_roslyn:NUnit2045)
+- [INFO CODE_SMELL] CargoToGo-Mod/tests/Unit/AdminViewRulesTests.cs :146 - Call independent Assert statements from inside an Assert.Multiple (external_roslyn:NUnit2045)
