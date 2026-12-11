@@ -98,13 +98,13 @@ internal static class ModSettings
             if (dict.Contains(def) && bool.TryParse((dict[def] as string ?? "").Trim(), out b))
             {
                 {
-                    bool returnedAt50 = b;
+                    bool old = b;
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Verbose($"ModSettings.Old: returns {returnedAt50} (line 50)");
+                        ModLog.Verbose($"ModSettings.Old: returns {old} (line 50)");
                     }
 
-                    return returnedAt50;
+                    return old;
                 }
             }
         }
@@ -138,25 +138,25 @@ internal static class ModSettings
                     CultureInfo.InvariantCulture, out f))
             {
                 {
-                    float returnedAt70 = f;
+                    float oldFloat = f;
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Verbose($"ModSettings.OldFloat: returns {returnedAt70} (line 70)");
+                        ModLog.Verbose($"ModSettings.OldFloat: returns {oldFloat} (line 70)");
                     }
 
-                    return returnedAt70;
+                    return oldFloat;
                 }
             }
         }
 
         {
-            float returnedAt74 = fallback;
+            float oldFloatResult = fallback;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"ModSettings.OldFloat: returns {returnedAt74} (line 74)");
+                ModLog.Verbose($"ModSettings.OldFloat: returns {oldFloatResult} (line 74)");
             }
 
-            return returnedAt74;
+            return oldFloatResult;
         }
     }
 

@@ -45,13 +45,13 @@ internal static class Rules
 
         Player me = Player.m_localPlayer;
         {
-            bool returnedAt20 = me != null && target != me.GetInventory();
+            bool blocked = me != null && target != me.GetInventory();
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"Rules.Blocked: returns {returnedAt20} (line 20)");
+                ModLog.Verbose($"Rules.Blocked: returns {blocked} (line 20)");
             }
 
-            return returnedAt20;
+            return blocked;
         }
     }
 

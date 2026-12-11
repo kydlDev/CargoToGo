@@ -51,14 +51,14 @@ internal sealed class ModInstaller
         }
 
         {
-            bool returnedAt32 = page && added && Refresh();
+            bool install = page && added && Refresh();
             if (RuleLog.IsOn())
             {
                 ModLog.Every("ModInstaller.Install:32", RuleLog.StatusSeconds,
-                    $"ModInstaller.Install: returns {returnedAt32} (line 32)");
+                    $"ModInstaller.Install: returns {install} (line 32)");
             }
 
-            return returnedAt32;
+            return install;
         }
     }
 
@@ -95,13 +95,13 @@ internal sealed class ModInstaller
         }
 
         {
-            bool returnedAt48 = r.IsSuccess && gone;
+            bool uninstall = r.IsSuccess && gone;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"ModInstaller.Uninstall: returns {returnedAt48} (line 48)");
+                ModLog.Verbose($"ModInstaller.Uninstall: returns {uninstall} (line 48)");
             }
 
-            return returnedAt48;
+            return uninstall;
         }
     }
 }

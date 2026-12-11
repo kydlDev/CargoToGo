@@ -174,25 +174,25 @@ internal static class AzuBridge
         {
             if (_shouldPrevent != null)
             {
-                bool returnedAt104 = _shouldPrevent();
+                bool preventedResult = _shouldPrevent();
                 if (RuleLog.IsOn())
                 {
                     ModLog.Every("AzuBridge.Prevented:104", RuleLog.StatusSeconds,
-                        $"AzuBridge.Prevented: returns {returnedAt104} (line 104)");
+                        $"AzuBridge.Prevented: returns {preventedResult} (line 104)");
                 }
 
-                return returnedAt104;
+                return preventedResult;
             }
 
             {
-                bool returnedAt105 = !p.IsPullingAllowed();
+                bool preventedValue = !p.IsPullingAllowed();
                 if (RuleLog.IsOn())
                 {
                     ModLog.Every("AzuBridge.Prevented:105", RuleLog.StatusSeconds,
-                        $"AzuBridge.Prevented: returns {returnedAt105} (line 105)");
+                        $"AzuBridge.Prevented: returns {preventedValue} (line 105)");
                 }
 
-                return returnedAt105;
+                return preventedValue;
             }
         }
         catch (Exception e)
@@ -213,14 +213,14 @@ internal static class AzuBridge
 
         Resolve();
         {
-            int returnedAt119 = _leaveOne != null ? _leaveOne(count) : count;
+            int leaveOne = _leaveOne != null ? _leaveOne(count) : count;
             if (RuleLog.IsOn())
             {
                 ModLog.Every("AzuBridge.LeaveOne:119", RuleLog.StatusSeconds,
-                    $"AzuBridge.LeaveOne: returns {returnedAt119} (line 119)");
+                    $"AzuBridge.LeaveOne: returns {leaveOne} (line 119)");
             }
 
-            return returnedAt119;
+            return leaveOne;
         }
     }
 
@@ -338,14 +338,14 @@ internal static class AzuBridge
                 }
 
                 {
-                    int returnedAt166 = Mathf.Max(0, LeaveOne(c.ItemCount(sharedName)));
+                    int max = Mathf.Max(0, LeaveOne(c.ItemCount(sharedName)));
                     if (RuleLog.IsOn())
                     {
                         ModLog.Every("AzuSource.Count:166", RuleLog.StatusSeconds,
-                            $"AzuSource.Count: returns {returnedAt166} (line 166)");
+                            $"AzuSource.Count: returns {max} (line 166)");
                     }
 
-                    return returnedAt166;
+                    return max;
                 }
             }
             catch (Exception e)
@@ -378,14 +378,14 @@ internal static class AzuBridge
                 // Same call Azu uses when crafting: (item, already removed, wanted) -> total removed so far.
                 int removed = c.ProcessContainerInventory(sharedName, 0, take);
                 {
-                    int returnedAt185 = Mathf.Clamp(removed, 0, take);
+                    int clamp = Mathf.Clamp(removed, 0, take);
                     if (RuleLog.IsOn())
                     {
                         ModLog.Every("AzuSource.Take:185", RuleLog.StatusSeconds,
-                            $"AzuSource.Take: returns {returnedAt185} (line 185)");
+                            $"AzuSource.Take: returns {clamp} (line 185)");
                     }
 
-                    return returnedAt185;
+                    return clamp;
                 }
             }
             catch (Exception e)

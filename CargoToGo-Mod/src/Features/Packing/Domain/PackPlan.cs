@@ -26,14 +26,14 @@ internal static class PackPlan
 
         if (available == null)
         {
-            int[] returnedAt16 = new int[0];
+            int[] allocate = new int[0];
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("PackPlan.Allocate:16", RuleLog.StatusSeconds,
-                    $"PackPlan.Allocate: returns {returnedAt16} (line 16)");
+                    $"PackPlan.Allocate: returns {allocate} (line 16)");
             }
 
-            return returnedAt16;
+            return allocate;
         }
 
         int[] take = new int[available.Length];
@@ -48,14 +48,14 @@ internal static class PackPlan
         }
 
         {
-            int[] returnedAt26 = take;
+            int[] allocateResult = take;
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("PackPlan.Allocate:26", RuleLog.StatusSeconds,
-                    $"PackPlan.Allocate: returns {returnedAt26} (line 26)");
+                    $"PackPlan.Allocate: returns {allocateResult} (line 26)");
             }
 
-            return returnedAt26;
+            return allocateResult;
         }
     }
 
@@ -129,14 +129,14 @@ internal static class PackPlan
         }
 
         {
-            int returnedAt52 = (int)Math.Max(0, wanted - sum);
+            int shortfall = (int)Math.Max(0, wanted - sum);
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("PackPlan.Shortfall:52", RuleLog.StatusSeconds,
-                    $"PackPlan.Shortfall: returns {returnedAt52} (line 52)");
+                    $"PackPlan.Shortfall: returns {shortfall} (line 52)");
             }
 
-            return returnedAt52;
+            return shortfall;
         }
     }
 }
@@ -158,13 +158,13 @@ internal static class CargoNames
         }
 
         {
-            string returnedAt66 = PrefabPrefix + piecePrefab;
+            string cargoFor = PrefabPrefix + piecePrefab;
             if (RuleLog.IsOn())
             {
-                RuleLog.Verbose($"CargoNames.CargoFor: returns {returnedAt66} (line 66)");
+                RuleLog.Verbose($"CargoNames.CargoFor: returns {cargoFor} (line 66)");
             }
 
-            return returnedAt66;
+            return cargoFor;
         }
     }
 
@@ -179,15 +179,15 @@ internal static class CargoNames
         }
 
         {
-            bool returnedAt73 = prefabName != null && prefabName.Length > PrefabPrefix.Length &&
+            bool isCargo = prefabName != null && prefabName.Length > PrefabPrefix.Length &&
                                 prefabName.StartsWith(PrefabPrefix, StringComparison.Ordinal);
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("CargoNames.IsCargo:73", RuleLog.StatusSeconds,
-                    $"CargoNames.IsCargo: returns {returnedAt73} (line 73)");
+                    $"CargoNames.IsCargo: returns {isCargo} (line 73)");
             }
 
-            return returnedAt73;
+            return isCargo;
         }
     }
 
@@ -201,14 +201,14 @@ internal static class CargoNames
         }
 
         {
-            string returnedAt80 = IsCargo(cargoPrefab) ? cargoPrefab.Substring(PrefabPrefix.Length) : null;
+            string pieceOf = IsCargo(cargoPrefab) ? cargoPrefab.Substring(PrefabPrefix.Length) : null;
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("CargoNames.PieceOf:80", RuleLog.StatusSeconds,
-                    $"CargoNames.PieceOf: returns {returnedAt80} (line 80)");
+                    $"CargoNames.PieceOf: returns {pieceOf} (line 80)");
             }
 
-            return returnedAt80;
+            return pieceOf;
         }
     }
 }

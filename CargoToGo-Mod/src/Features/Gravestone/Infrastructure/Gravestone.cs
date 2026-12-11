@@ -72,13 +72,13 @@ internal static class GravestoneTracker
         }
 
         {
-            int returnedAt48 = n;
+            int countCargos = n;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"GravestoneTracker.CountCargos: returns {returnedAt48} (line 48)");
+                ModLog.Verbose($"GravestoneTracker.CountCargos: returns {countCargos} (line 48)");
             }
 
-            return returnedAt48;
+            return countCargos;
         }
     }
 

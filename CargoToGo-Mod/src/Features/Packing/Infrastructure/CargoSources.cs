@@ -62,14 +62,14 @@ internal sealed class InventorySource : Source
         }
 
         {
-            int returnedAt43 = _inv.CountItems(sharedName);
+            int countItems = _inv.CountItems(sharedName);
             if (RuleLog.IsOn())
             {
                 ModLog.Every("InventorySource.Count:43", RuleLog.StatusSeconds,
-                    $"InventorySource.Count: returns {returnedAt43} (line 43)");
+                    $"InventorySource.Count: returns {countItems} (line 43)");
             }
 
-            return returnedAt43;
+            return countItems;
         }
     }
 
@@ -101,14 +101,14 @@ internal sealed class InventorySource : Source
 
         _inv.RemoveItem(sharedName, take);
         {
-            int returnedAt53 = take;
+            int takeResult = take;
             if (RuleLog.IsOn())
             {
                 ModLog.Every("InventorySource.Take:53", RuleLog.StatusSeconds,
-                    $"InventorySource.Take: returns {returnedAt53} (line 53)");
+                    $"InventorySource.Take: returns {takeResult} (line 53)");
             }
 
-            return returnedAt53;
+            return takeResult;
         }
     }
 }

@@ -35,13 +35,13 @@ internal static class HubTabs
 
         KyHub.RemoveTab(CargoToGoPlugin.ModGuid, SettingsId);
         {
-            bool returnedAt25 = !KyHub.HasTab(CargoToGoPlugin.ModGuid, SettingsId);
+            bool unregisterModPage = !KyHub.HasTab(CargoToGoPlugin.ModGuid, SettingsId);
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"HubTabs.UnregisterModPage: returns {returnedAt25} (line 25)");
+                ModLog.Verbose($"HubTabs.UnregisterModPage: returns {unregisterModPage} (line 25)");
             }
 
-            return returnedAt25;
+            return unregisterModPage;
         }
     }
 }
