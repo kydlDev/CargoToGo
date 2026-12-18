@@ -102,7 +102,7 @@ internal static class CargoReportNet
     /// <summary>True on the host and on a client whose player is on the server's admin list.</summary>
     internal static bool AdminSelf()
     {
-        bool admin = ZNet.instance != null && ZNet.instance.LocalPlayerIsAdminOrHost();
+        bool admin = KyAdmin.IsLocalAdmin; // never the game's own client check: it misses bare-number admins
         ModLog.Every("CargoReportNet.AdminSelf", LogEvery, $"CargoReportNet.AdminSelf: returns {admin}");
         return admin;
     }
@@ -214,29 +214,9 @@ internal static class CargoReportNet
 
     private static bool SenderIsAdmin(long sender)
     {
-        bool admin = sender == ZNet.GetUID() ? AdminSelf() : ListedAdmin(sender);
+        bool admin = KyAdmin.IsAdmin(sender); // KydlCore reads the admin list the way the server does
         ModLog.Every("CargoReportNet.SenderIsAdmin", LogEvery,
             $"CargoReportNet.SenderIsAdmin: returns {admin} - sender={sender}");
-        return admin;
-    }
-
-    private static bool ListedAdmin(long sender)
-    {
-        bool admin = false;
-        if (ZNet.instance != null)
-        {
-            foreach (ZNet.PlayerInfo info in ZNet.instance.GetPlayerList())
-            {
-                if (info.m_characterID.UserID == sender)
-                {
-                    admin = ZNet.instance.PlayerIsAdmin(info.m_userInfo.m_id);
-                    break;
-                }
-            }
-        }
-
-        ModLog.Every("CargoReportNet.ListedAdmin", LogEvery,
-            $"CargoReportNet.ListedAdmin: returns {admin} - sender={sender}");
         return admin;
     }
 
