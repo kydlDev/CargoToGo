@@ -7,6 +7,13 @@
 - The settings page (F6) shows every section name, setting name, description and the tab title in your language too.
 - Internal clean-up: no code-analysis suppressions are left.
 
+### Testing
+- Unit tests: 102
+- Integration tests: 85
+- Mutation score: 99.3%
+- TestLab: the whole suite passed in each of 3 runs on the release DLL
+- Visual tests: 1 (F6 pictures, reviewed)
+
 ## 2.0.3
 
 ### New
