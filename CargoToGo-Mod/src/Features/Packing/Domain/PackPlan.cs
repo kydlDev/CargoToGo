@@ -180,7 +180,7 @@ internal static class CargoNames
 
         {
             bool isCargo = prefabName != null && prefabName.Length > PrefabPrefix.Length &&
-                                prefabName.StartsWith(PrefabPrefix, StringComparison.Ordinal);
+                           prefabName.StartsWith(PrefabPrefix, StringComparison.Ordinal);
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("CargoNames.IsCargo:73", RuleLog.StatusSeconds,

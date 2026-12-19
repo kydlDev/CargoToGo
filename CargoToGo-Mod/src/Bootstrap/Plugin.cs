@@ -9,7 +9,6 @@ using CargoToGo.Features.AdminView.Infrastructure;
 using CargoToGo.Features.Packing.Infrastructure;
 using CargoToGo.Shared;
 using HarmonyLib;
-using KydlCore.Bootstrap;
 using KydlCore.Common;
 
 namespace CargoToGo.Bootstrap;

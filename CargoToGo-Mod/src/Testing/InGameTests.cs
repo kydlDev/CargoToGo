@@ -8,7 +8,6 @@ using CargoToGo.Configuration;
 using CargoToGo.Features.Packing.Domain;
 using CargoToGo.Features.Packing.Infrastructure;
 using CargoToGo.Shared;
-using KydlCore.Bootstrap;
 using KydlCore.Common;
 using UnityEngine;
 
