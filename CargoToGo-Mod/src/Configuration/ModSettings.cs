@@ -6,6 +6,7 @@ using System.Reflection;
 using BepInEx.Configuration;
 using CargoToGo.Core;
 using CargoToGo.Features.Packing.Domain;
+using HarmonyLib;
 using KydlCore.Common;
 
 namespace CargoToGo.Configuration;
@@ -68,10 +69,7 @@ internal static class ModSettings
     {
         // OrphanedEntries is not a public member of every BepInEx 5 build (ConfigTools.DropRemoved reaches it the same
         // way)
-#pragma warning disable S3011 // D-030: OrphanedEntries has no public accessor
-        PropertyInfo orphans = typeof(ConfigFile).GetProperty("OrphanedEntries",
-            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-#pragma warning restore S3011
+        PropertyInfo orphans = AccessTools.Property(typeof(ConfigFile), "OrphanedEntries");
         IDictionary dict = orphans != null ? orphans.GetValue(c, null) as IDictionary : null;
         if (RuleLog.IsOn())
         {

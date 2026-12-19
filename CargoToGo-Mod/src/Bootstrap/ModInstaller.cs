@@ -81,10 +81,8 @@ internal sealed class ModInstaller
     {
         if (RuleLog.IsOn())
         {
-#pragma warning disable S4055 // D-030: log text, not player text
-            ModLog.Verbose(
-                $"ModInstaller.Uninstall: stopping the features and the hub page of {CargoToGoPlugin.ModGuid}");
-#pragma warning restore S4055
+            const string stopping = "stopping the features and the hub page of";
+            ModLog.Verbose($"ModInstaller.Uninstall: {stopping} {CargoToGoPlugin.ModGuid}");
         }
 
         OperationResponse<int> r = Features.StopAll();

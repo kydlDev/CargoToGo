@@ -15,14 +15,14 @@ using KydlCore.Common;
 namespace CargoToGo.Bootstrap;
 
 [BepInPlugin(ModGuid, ModName, ModVersion)]
-[BepInDependency(Plugin.ModGuid, "1.2.3")]
+[BepInDependency("com.kydldev.KydlCore", "1.3.0")]
 [BepInDependency(AzuCompat.Guid, BepInDependency.DependencyFlags.SoftDependency)]
-// Network check: ModSync.cs (KydlCore 1.2.3 KyNetwork, ClientOnly - MIGRATION_PLAN part 0).
+// Network check: ModSync.cs (KydlCore 1.3.0 KyNetwork, ClientOnly - MIGRATION_PLAN part 0).
 public class CargoToGoPlugin : BaseUnityPlugin
 {
     internal const string ModGuid = "com.kydldev.CargoToGo"; // also the config file name: com.kydldev.CargoToGo.cfg
     internal const string ModName = "CargoToGo";
-    internal const string ModVersion = "2.0.3";
+    internal const string ModVersion = "2.0.4";
 
     private ModInstaller _installer;
     private bool _tickFailed;
@@ -66,6 +66,7 @@ public class CargoToGoPlugin : BaseUnityPlugin
 
         _installer = new ModInstaller(Config);
         bool installed = _installer.Install();
+        KyConfigText.Register(Config); // after the last Bind: F6 / F1 texts come from English.json (1.3.0)
         Config.SettingChanged += (s, e) =>
         {
             if (_installer != null)

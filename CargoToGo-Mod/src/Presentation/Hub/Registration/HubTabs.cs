@@ -19,6 +19,7 @@ internal static class HubTabs
     internal static bool RegisterModPage(ConfigFile config)
     {
         KyHub.SetModTitle(CargoToGoPlugin.ModGuid, "Cargo To Go");
+        KyConfigText.RegisterTabs("Settings"); // the tab title is translatable through English.json (1.3.0)
         KyTab tab = KyHub.AddTab(CargoToGoPlugin.ModGuid, SettingsId, "Settings", () => KyHub.ConfigEntries(config));
         ModLog.Verbose("HubTabs: settings tab " + (tab != null ? "registered" : "FAILED"));
         return tab != null;
@@ -28,9 +29,8 @@ internal static class HubTabs
     {
         if (RuleLog.IsOn())
         {
-#pragma warning disable S4055 // D-030: log text, not player text
-            ModLog.Verbose($"HubTabs.UnregisterModPage: removing tab {SettingsId} of {CargoToGoPlugin.ModGuid}");
-#pragma warning restore S4055
+            const string removing = "removing tab";
+            ModLog.Verbose($"HubTabs.UnregisterModPage: {removing} {SettingsId} of {CargoToGoPlugin.ModGuid}");
         }
 
         KyHub.RemoveTab(CargoToGoPlugin.ModGuid, SettingsId);

@@ -134,7 +134,7 @@ internal static class PlayerCargosPage
             }
 
             s.Table(new List<string> { Loc.T("cg_admin_piece"), Loc.T("cg_admin_cargos"), Loc.T("cg_admin_contents") },
-                rows);
+                rows.ConvertAll(r => new List<KyCell>(r).ToArray()));
         }
 
         ModLog.Verbose($"PlayerCargosPage.AddPlayer: {report.Name} - lines={report.Lines.Count}, stale={stale}");

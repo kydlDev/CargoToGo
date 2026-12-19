@@ -70,7 +70,7 @@ public class SuiteRulesTests
         Assert.That(core, Is.Not.Null, "requireMods: com.kydldev.KydlCore (hard dependency)");
         string plugin = TestPaths.PluginSource();
         Match dep = Regex.Match(plugin,
-            @"\[BepInDependency\(\s*KydlCore\.Bootstrap\.Plugin\.ModGuid\s*,\s*""(?<v>[^""]+)""");
+            @"\[BepInDependency\(\s*""com\.kydldev\.KydlCore""\s*,\s*""(?<v>[^""]+)""");
         Assert.That(core["minVersion"], Is.EqualTo(dep.Groups["v"].Value),
             "KydlCore minVersion = the plugin's [BepInDependency] version");
     }
