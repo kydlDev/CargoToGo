@@ -1,6 +1,6 @@
 # SonarQube CargoToGo - OK (Medium/High impact issues: 0; Sonar server gate: ERROR)
 
-Run 2026-12-19 23:33:06, http://localhost:9000/dashboard?id=CargoToGo
+Run 2026-12-20 00:41:23, http://localhost:9000/dashboard?id=CargoToGo
 
 | Measure | Value |
 |---|---|
@@ -10,7 +10,7 @@ Run 2026-12-19 23:33:06, http://localhost:9000/dashboard?id=CargoToGo
 | coverage | 94.8 |
 | duplicated_lines_density | 2.5 |
 | line_coverage | 94.7 |
-| ncloc | 6004 |
+| ncloc | 6002 |
 | reliability_rating | 1.0 |
 | security_hotspots | 0 |
 | security_rating | 1.0 |
@@ -22,7 +22,7 @@ Run 2026-12-19 23:33:06, http://localhost:9000/dashboard?id=CargoToGo
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Features/Packing/Domain/PackPlan.cs :122 - Loops should be simplified using the "Where" LINQ method (csharpsquid:S3267)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Features/Packing/Infrastructure/Rules.cs :47 - Extract this nested code block into a separate method. (csharpsquid:S1199)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/CargoRulesPatches.cs :236 - Rename class 'Hum_Use' to match pascal case naming rules, consider using 'HumUse'. (csharpsquid:S101)
-- [MINOR CODE_SMELL] CargoToGo-Mod/src/Testing/InGameTests.cs :91 - Loops should be simplified using the "Where" LINQ method (csharpsquid:S3267)
+- [MINOR CODE_SMELL] CargoToGo-Mod/src/Testing/InGameTests.cs :90 - Loops should be simplified using the "Where" LINQ method (csharpsquid:S3267)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Features/Packing/Domain/PackPlan.cs :160 - Extract this nested code block into a separate method. (csharpsquid:S1199)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/CargoTabPatches.cs :14 - Rename class 'BuildUi_Awake' to match pascal case naming rules, consider using 'BuildUiAwake'. (csharpsquid:S101)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/CargoRulesPatches.cs :265 - Rename class 'Gui_RightClick' to match pascal case naming rules, consider using 'GuiRightClick'. (csharpsquid:S101)
@@ -35,7 +35,7 @@ Run 2026-12-19 23:33:06, http://localhost:9000/dashboard?id=CargoToGo
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Features/Packing/Domain/PackPlan.cs :181 - Extract this nested code block into a separate method. (csharpsquid:S1199)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/CargoRulesPatches.cs :130 - Rename class 'Inv_Move2' to match pascal case naming rules, consider using 'InvMove2'. (csharpsquid:S101)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/GravestonePatches.cs :22 - Rename class 'Inv_Load_Allow' to match pascal case naming rules, consider using 'InvLoadAllow'. (csharpsquid:S101)
-- [MINOR CODE_SMELL] CargoToGo-Mod/src/Testing/InGameTests.cs :68 - Loop should be simplified by calling Select(kv => kv.Key) (csharpsquid:S3267)
+- [MINOR CODE_SMELL] CargoToGo-Mod/src/Testing/InGameTests.cs :67 - Loop should be simplified by calling Select(kv => kv.Key) (csharpsquid:S3267)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Features/Packing/Infrastructure/AzuCompat.cs :215 - Extract this nested code block into a separate method. (csharpsquid:S1199)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/CargoRulesPatches.cs :309 - Extract this nested code block into a separate method. (csharpsquid:S1199)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/CargoRegistrationPatches.cs :15 - Rename class 'ObjectDB_Awake' to match pascal case naming rules, consider using 'ObjectDbAwake'. (csharpsquid:S101)
@@ -61,11 +61,11 @@ Run 2026-12-19 23:33:06, http://localhost:9000/dashboard?id=CargoToGo
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Features/Packing/Domain/PackPlan.cs :88 - Loops should be simplified using the "Where" LINQ method (csharpsquid:S3267)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/GravestonePatches.cs :87 - Rename class 'Player_CreateTombStone' to match pascal case naming rules, consider using 'PlayerCreateTombStone'. (csharpsquid:S101)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Features/Gravestone/Infrastructure/Gravestone.cs :66 - Loops should be simplified using the "Where" LINQ method (csharpsquid:S3267)
-- [MINOR CODE_SMELL] CargoToGo-Mod/src/Bootstrap/Plugin.cs :35 - Remove the unused local variable 'adminShared'. (csharpsquid:S1481)
+- [MINOR CODE_SMELL] CargoToGo-Mod/src/Bootstrap/Plugin.cs :34 - Remove the unused local variable 'adminShared'. (csharpsquid:S1481)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/CargoRulesPatches.cs :297 - Extract this nested code block into a separate method. (csharpsquid:S1199)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Testing/TestHooks/TestHooks.cs :266 - Loops should be simplified using the "Where" LINQ method (csharpsquid:S3267)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/PackingPatches.cs :191 - Rename class 'Player_HaveRequirements' to match pascal case naming rules, consider using 'PlayerHaveRequirements'. (csharpsquid:S101)
-- [MINOR CODE_SMELL] CargoToGo-Mod/src/Testing/InGameTests.cs :58 - Define a constant instead of using this literal 'PASS: ' 4 times. (csharpsquid:S1192)
+- [MINOR CODE_SMELL] CargoToGo-Mod/src/Testing/InGameTests.cs :57 - Define a constant instead of using this literal 'PASS: ' 4 times. (csharpsquid:S1192)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/PackingPatches.cs :91 - Rename class 'Player_ConsumeResources' to match pascal case naming rules, consider using 'PlayerConsumeResources'. (csharpsquid:S101)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Features/Packing/Infrastructure/CargoSources.cs :64 - Extract this nested code block into a separate method. (csharpsquid:S1199)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/RepackPatches.cs :17 - Rename class 'Player_RemovePiece' to match pascal case naming rules, consider using 'PlayerRemovePiece'. (csharpsquid:S101)
@@ -76,7 +76,7 @@ Run 2026-12-19 23:33:06, http://localhost:9000/dashboard?id=CargoToGo
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Features/Packing/Infrastructure/AzuCompat.cs :380 - Extract this nested code block into a separate method. (csharpsquid:S1199)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Integrations/Harmony/CargoRulesPatches.cs :334 - Rename class 'Inv_IsTeleportable' to match pascal case naming rules, consider using 'InvIsTeleportable'. (csharpsquid:S101)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Configuration/ModSettings.cs :138 - Extract this nested code block into a separate method. (csharpsquid:S1199)
-- [MINOR CODE_SMELL] CargoToGo-Mod/src/Testing/InGameTests.cs :118 - Loops should be simplified using the "Where" LINQ method (csharpsquid:S3267)
+- [MINOR CODE_SMELL] CargoToGo-Mod/src/Testing/InGameTests.cs :117 - Loops should be simplified using the "Where" LINQ method (csharpsquid:S3267)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Features/Gravestone/Infrastructure/Gravestone.cs :74 - Extract this nested code block into a separate method. (csharpsquid:S1199)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Features/Packing/Domain/PackPlan.cs :131 - Extract this nested code block into a separate method. (csharpsquid:S1199)
 - [MINOR CODE_SMELL] CargoToGo-Mod/src/Features/Packing/Domain/PackPlan.cs :50 - Extract this nested code block into a separate method. (csharpsquid:S1199)
