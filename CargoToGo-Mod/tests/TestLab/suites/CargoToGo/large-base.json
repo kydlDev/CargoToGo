@@ -1,0 +1,74 @@
+{
+  "name": "large-base",
+  "description": "A base of 1800 walls and 200 chests around the player: how long does one search for materials take (it runs every frame while the pack buttons are held)?",
+  "timeout": 240,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "CargoToGo.arena",
+      "contains": "arena at"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    },
+    {
+      "do": "hook",
+      "name": "CargoToGo.largeBuild",
+      "args": {
+        "prefab": "piece_chest_wood",
+        "count": 200
+      },
+      "expect": "built 200"
+    },
+    {
+      "do": "hook",
+      "name": "CargoToGo.largeBuild",
+      "args": {
+        "prefab": "woodwall",
+        "count": 1800
+      },
+      "expect": "built 1800"
+    },
+    {
+      "do": "wait",
+      "seconds": 5
+    },
+    {
+      "do": "check",
+      "check": "hook",
+      "name": "CargoToGo.largeSearchMs",
+      "args": {
+        "times": 20
+      },
+      "min": 0,
+      "max": 16,
+      "label": "one search takes less than a frame"
+    },
+    {
+      "do": "hook",
+      "name": "CargoToGo.largeClear",
+      "contains": "cleared",
+      "label": "the base is gone again"
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "CargoToGo"
+    }
+  ]
+}
