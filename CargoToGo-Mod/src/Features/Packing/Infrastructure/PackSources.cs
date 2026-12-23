@@ -1,6 +1,7 @@
 // PackSources.cs - the chests and inventories a cargo may take its materials from.
 
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using CargoToGo.Configuration;
 using CargoToGo.Core;
@@ -19,6 +20,12 @@ namespace CargoToGo.Features.Packing.Infrastructure;
 internal static class PackSources
 {
     private static readonly MethodInfo CheckAccess = AccessTools.Method(typeof(Container), "CheckAccess");
+    private const float SearchSeconds = 0.5f;
+
+    private static readonly List<Container> InReach = new();
+    private static readonly HashSet<Container> Seen = new();
+    private static float _nextSearch;
+    private static float _searchedRange;
     private static int _cacheFrame = -1;
     private static List<Container> _cache = new();
     private static int _sourcesFrame = -1;
@@ -114,15 +121,8 @@ internal static class PackSources
         bool search = ModSettings.PullFromContainers.Value && range > 0f;
         if (search)
         {
-            var seen = new HashSet<Container>();
-            foreach (Collider col in Physics.OverlapSphere(p.transform.position, range))
-            {
-                Container c = col.GetComponentInParent<Container>();
-                if (c != null && seen.Add(c) && Usable(c, p))
-                {
-                    found.Add(c);
-                }
-            }
+            SearchAround(p.transform.position, range);
+            found.AddRange(InReach.Where(c => c != null && Usable(c, p)));
         }
 
         if (RuleLog.IsOn())
@@ -132,6 +132,37 @@ internal static class PackSources
         }
 
         return found;
+    }
+
+    /// <summary>
+    ///     The chests around the player, searched twice a second: a big base has thousands of colliders in range, and
+    ///     the list is needed in every frame while the pack buttons are held. Whether a chest may be used is still
+    ///     asked every time.
+    /// </summary>
+    private static void SearchAround(Vector3 middle, float range)
+    {
+        bool due = Time.time >= _nextSearch || !Mathf.Approximately(range, _searchedRange);
+        if (due)
+        {
+            _nextSearch = Time.time + SearchSeconds;
+            _searchedRange = range;
+            InReach.Clear();
+            Seen.Clear();
+            foreach (Collider col in Physics.OverlapSphere(middle, range))
+            {
+                Container c = col.GetComponentInParent<Container>();
+                if (c != null && Seen.Add(c))
+                {
+                    InReach.Add(c);
+                }
+            }
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("PackSources.SearchAround", RuleLog.StatusSeconds,
+                $"PackSources.SearchAround: {InReach.Count} chests within {range}m, searched now={due}");
+        }
     }
 
     /// <summary>
