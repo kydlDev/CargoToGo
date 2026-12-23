@@ -7,6 +7,7 @@ using CargoToGo.Features.AdminView.Domain;
 using CargoToGo.Features.Packing.Infrastructure;
 using KydlCore.Common;
 using UnityEngine;
+using CargoToGo.Core;
 
 namespace CargoToGo.Features.AdminView.Infrastructure;
 
@@ -70,8 +71,13 @@ internal static class CargoReportNet
         }
 
         bool ready = rpc != null && ReferenceEquals(rpc, _registeredOn);
-        ModLog.Every("CargoReportNet.EnsureRegistered", LogEvery,
-            $"CargoReportNet.EnsureRegistered: returns {ready} - fresh={fresh}");
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("CargoReportNet.EnsureRegistered", LogEvery,
+                $"CargoReportNet.EnsureRegistered: returns {ready} - fresh={fresh}");
+        }
+
         return ready;
     }
 
@@ -87,8 +93,12 @@ internal static class CargoReportNet
             ZRoutedRpc.instance.InvokeRoutedRPC(ZRoutedRpc.Everybody, RequestRpc);
         }
 
-        ModLog.Every("CargoReportNet.RequestIfDue", LogEvery,
-            $"CargoReportNet.RequestIfDue: returns {sent} - now={now}");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("CargoReportNet.RequestIfDue", LogEvery,
+                $"CargoReportNet.RequestIfDue: returns {sent} - now={now}");
+        }
+
         return sent;
     }
 
@@ -103,7 +113,12 @@ internal static class CargoReportNet
     internal static bool AdminSelf()
     {
         bool admin = KyAdmin.IsLocalAdmin; // never the game's own client check: it misses bare-number admins
-        ModLog.Every("CargoReportNet.AdminSelf", LogEvery, $"CargoReportNet.AdminSelf: returns {admin}");
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("CargoReportNet.AdminSelf", LogEvery, $"CargoReportNet.AdminSelf: returns {admin}");
+        }
+
         return admin;
     }
 
@@ -126,7 +141,12 @@ internal static class CargoReportNet
         }
 
         string shown = name ?? "peer " + peer;
-        ModLog.Every("CargoReportNet.NameOf", LogEvery, $"CargoReportNet.NameOf: returns {shown} - peer={peer}");
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("CargoReportNet.NameOf", LogEvery, $"CargoReportNet.NameOf: returns {shown} - peer={peer}");
+        }
+
         return shown;
     }
 
@@ -144,8 +164,13 @@ internal static class CargoReportNet
             else
             {
                 Refused++;
-                ModLog.Every("CargoReportNet.Refused", RefusedLogEvery,
-                    "Admin view: cargo request from " + NameOf(sender) + " refused (not the server, not an admin).");
+
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Every("CargoReportNet.Refused", RefusedLogEvery,
+                        "Admin view: cargo request from " + NameOf(sender)
+                            + " refused (not the server, not an admin).");
+                }
             }
 
             ModLog.Verbose($"CargoReportNet.OnRequest: answered={answer} - sender={sender}");
@@ -207,16 +232,26 @@ internal static class CargoReportNet
         }
 
         bool isServer = server != 0L && sender == server;
-        ModLog.Every("CargoReportNet.SenderIsServer", LogEvery,
-            $"CargoReportNet.SenderIsServer: returns {isServer} - sender={sender}, server={server}");
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("CargoReportNet.SenderIsServer", LogEvery,
+                $"CargoReportNet.SenderIsServer: returns {isServer} - sender={sender}, server={server}");
+        }
+
         return isServer;
     }
 
     private static bool SenderIsAdmin(long sender)
     {
         bool admin = KyAdmin.IsAdmin(sender); // KydlCore reads the admin list the way the server does
-        ModLog.Every("CargoReportNet.SenderIsAdmin", LogEvery,
-            $"CargoReportNet.SenderIsAdmin: returns {admin} - sender={sender}");
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("CargoReportNet.SenderIsAdmin", LogEvery,
+                $"CargoReportNet.SenderIsAdmin: returns {admin} - sender={sender}");
+        }
+
         return admin;
     }
 

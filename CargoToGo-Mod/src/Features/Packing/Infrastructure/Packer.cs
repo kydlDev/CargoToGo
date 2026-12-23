@@ -198,7 +198,7 @@ internal static class Packer
     private static bool IsRepeat(Player p, Piece piece)
     {
         bool repeat = Time.time - _lastPack < RepeatGuardSeconds;
-        if (repeat)
+        if (RuleLog.IsOn() && repeat)
         {
             ModLog.Every("Packer.RepeatGuard", RepeatLogSeconds, "Pack ignored for '" +
                                                                  (piece != null ? piece.name : "<none>") + "' by " +

@@ -104,8 +104,12 @@ internal static class PlayerCargosPage
         else
         {
             bool registered = !wanted || CargoReportNet.EnsureRegistered(); // a new world brings a new ZRoutedRpc
-            ModLog.Every("PlayerCargosPage.Apply", LogEvery,
-                $"PlayerCargosPage.Apply: no change - wanted={wanted}, shown={shown}, registered={registered}");
+
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("PlayerCargosPage.Apply", LogEvery,
+                    $"PlayerCargosPage.Apply: no change - wanted={wanted}, shown={shown}, registered={registered}");
+            }
         }
     }
 
@@ -143,16 +147,26 @@ internal static class PlayerCargosPage
     private static string PieceText(string token, string fallback)
     {
         string text = string.IsNullOrEmpty(token) ? fallback : Localized(token);
-        ModLog.Every("PlayerCargosPage.PieceText", LogEvery,
-            $"PlayerCargosPage.PieceText: returns {text} - token={token}");
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("PlayerCargosPage.PieceText", LogEvery,
+                $"PlayerCargosPage.PieceText: returns {text} - token={token}");
+        }
+
         return text;
     }
 
     private static string Localized(string token)
     {
         string text = Localization.instance != null ? Localization.instance.Localize(token) : token;
-        ModLog.Every("PlayerCargosPage.Localized", LogEvery,
-            $"PlayerCargosPage.Localized: returns {text} - token={token}");
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("PlayerCargosPage.Localized", LogEvery,
+                $"PlayerCargosPage.Localized: returns {text} - token={token}");
+        }
+
         return text;
     }
 }

@@ -95,26 +95,22 @@ internal static class ModSettings
             bool b;
             if (dict.Contains(def) && bool.TryParse((dict[def] as string ?? "").Trim(), out b))
             {
+                bool old = b;
+                if (RuleLog.IsOn())
                 {
-                    bool old = b;
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"ModSettings.Old: returns {old} (line 50)");
-                    }
-
-                    return old;
+                    ModLog.Verbose($"ModSettings.Old: returns {old} (line 50)");
                 }
+
+                return old;
             }
         }
 
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ModSettings.Old: returns true (line 54) - inputs (c={c})");
-            }
-
-            return true;
+            ModLog.Verbose($"ModSettings.Old: returns true (line 54) - inputs (c={c})");
         }
+
+        return true;
     }
 
     /// The number the player had in an entry that was renamed (still in the file as an orphan before DropRemoved
@@ -135,27 +131,23 @@ internal static class ModSettings
             if (dict.Contains(def) && float.TryParse((dict[def] as string ?? "").Trim(), NumberStyles.Float,
                     CultureInfo.InvariantCulture, out f))
             {
+                float oldFloat = f;
+                if (RuleLog.IsOn())
                 {
-                    float oldFloat = f;
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"ModSettings.OldFloat: returns {oldFloat} (line 70)");
-                    }
-
-                    return oldFloat;
+                    ModLog.Verbose($"ModSettings.OldFloat: returns {oldFloat} (line 70)");
                 }
+
+                return oldFloat;
             }
         }
 
+        float oldFloatResult = fallback;
+        if (RuleLog.IsOn())
         {
-            float oldFloatResult = fallback;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ModSettings.OldFloat: returns {oldFloatResult} (line 74)");
-            }
-
-            return oldFloatResult;
+            ModLog.Verbose($"ModSettings.OldFloat: returns {oldFloatResult} (line 74)");
         }
+
+        return oldFloatResult;
     }
 
     internal static void Bind(ConfigFile c)

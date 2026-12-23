@@ -44,15 +44,13 @@ internal static class Rules
         }
 
         Player me = Player.m_localPlayer;
+        bool blocked = me != null && target != me.GetInventory();
+        if (RuleLog.IsOn())
         {
-            bool blocked = me != null && target != me.GetInventory();
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"Rules.Blocked: returns {blocked} (line 20)");
-            }
-
-            return blocked;
+            ModLog.Verbose($"Rules.Blocked: returns {blocked} (line 20)");
         }
+
+        return blocked;
     }
 
     internal static void Warn(string text)

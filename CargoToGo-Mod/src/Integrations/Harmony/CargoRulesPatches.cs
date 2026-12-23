@@ -219,16 +219,14 @@ internal static class Hum_Drop
                 : "player gone");
         Rules.Warn(Loc.T(foreign ? "cg_cant_drop_foreign" : "cg_cant_drop"));
         __result = false;
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("Hum_Drop.Prefix:45", RuleLog.StatusSeconds,
-                    $"Hum_Drop.Prefix: returns false (line 45) - inputs (inventory={inventory}, item={item}, " +
-                    $"__result={__result})");
-            }
-
-            return false;
+            ModLog.Every("Hum_Drop.Prefix:45", RuleLog.StatusSeconds,
+                $"Hum_Drop.Prefix: returns false (line 45) - inputs (inventory={inventory}, item={item}, " +
+                $"__result={__result})");
         }
+
+        return false;
     }
 }
 
@@ -294,27 +292,23 @@ internal static class Gui_RightClick
             if (grid.GetInventory() != me.GetInventory())
             {
                 Rules.Warn(Loc.T("cg_unpack_own"));
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Every("Gui_RightClick.Prefix:64", RuleLog.StatusSeconds,
-                            $"Gui_RightClick.Prefix: returns false (line 64) - inputs (grid={grid}, item={item})");
-                    }
-
-                    return false;
-                }
-            }
-
-            CargoUnpacker.Unpack(me, item);
-            {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Gui_RightClick.Prefix:66", RuleLog.StatusSeconds,
-                        $"Gui_RightClick.Prefix: returns false (line 66) - inputs (grid={grid}, item={item})");
+                    ModLog.Every("Gui_RightClick.Prefix:64", RuleLog.StatusSeconds,
+                        $"Gui_RightClick.Prefix: returns false (line 64) - inputs (grid={grid}, item={item})");
                 }
 
                 return false;
             }
+
+            CargoUnpacker.Unpack(me, item);
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("Gui_RightClick.Prefix:66", RuleLog.StatusSeconds,
+                    $"Gui_RightClick.Prefix: returns false (line 66) - inputs (grid={grid}, item={item})");
+            }
+
+            return false;
         }
         catch (Exception e)
         {

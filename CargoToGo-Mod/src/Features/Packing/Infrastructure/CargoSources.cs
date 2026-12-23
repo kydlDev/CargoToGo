@@ -61,16 +61,14 @@ internal sealed class InventorySource : Source
                 $"InventorySource.Count(sharedName={sharedName}, itemPrefab={itemPrefab})");
         }
 
+        int countItems = _inv.CountItems(sharedName);
+        if (RuleLog.IsOn())
         {
-            int countItems = _inv.CountItems(sharedName);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("InventorySource.Count:43", RuleLog.StatusSeconds,
-                    $"InventorySource.Count: returns {countItems} (line 43)");
-            }
-
-            return countItems;
+            ModLog.Every("InventorySource.Count:43", RuleLog.StatusSeconds,
+                $"InventorySource.Count: returns {countItems} (line 43)");
         }
+
+        return countItems;
     }
 
     internal override int Take(string sharedName, string itemPrefab, int amount)
@@ -100,15 +98,13 @@ internal sealed class InventorySource : Source
         }
 
         _inv.RemoveItem(sharedName, take);
+        int takeResult = take;
+        if (RuleLog.IsOn())
         {
-            int takeResult = take;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("InventorySource.Take:53", RuleLog.StatusSeconds,
-                    $"InventorySource.Take: returns {takeResult} (line 53)");
-            }
-
-            return takeResult;
+            ModLog.Every("InventorySource.Take:53", RuleLog.StatusSeconds,
+                $"InventorySource.Take: returns {takeResult} (line 53)");
         }
+
+        return takeResult;
     }
 }
