@@ -8,6 +8,7 @@ namespace CargoToGo.Tests.Benchmarks;
 ///     Packing rules: run when the player loads a piece into a cargo stack (comparison axis: how many inventory stacks
 ///     are searched).
 /// </summary>
+// Runs: key press
 [MemoryDiagnoser]
 public class PackingBenchmarks
 {

@@ -13,6 +13,7 @@ namespace CargoToGo.Tests.Benchmarks;
 ///     SourceRules is asked once per container in range while the pack chord is held, and the admin page encodes /
 ///     decodes one cargo list per player every 5 s. Comparison axis: scale (how many stacks, containers, cargo lines).
 /// </summary>
+// Runs: key press
 [MemoryDiagnoser]
 public class StackSourceBenchmarks
 {
