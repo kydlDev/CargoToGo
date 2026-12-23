@@ -54,7 +54,7 @@ internal static class LargeBaseTestHooks
         double longest = took.Max();
         ModLog.Info(string.Format(CultureInfo.InvariantCulture,
             "LargeBase result: {0} searches among {1} built piece(s), {2} sources: mean {3:0.00} ms, longest " +
-            "{4:0.00} ms", times, Crowd.Built.Count, sources, took.Average(), longest));
+            "{4:0.00} ms", times, Crowd.Built().Count, sources, took.Average(), longest));
         return Math.Round(longest, Decimals);
     }
 }
