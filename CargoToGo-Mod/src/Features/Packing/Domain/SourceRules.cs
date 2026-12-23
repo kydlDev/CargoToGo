@@ -1,6 +1,5 @@
 // SourceRules.cs - the game-free decision whether a container may hand materials to a cargo.
 
-using CargoToGo.Core;
 
 namespace CargoToGo.Features.Packing.Domain;
 

@@ -3,7 +3,6 @@
 using System;
 using System.Collections.Generic;
 using CargoToGo.Configuration;
-using CargoToGo.Core;
 using CargoToGo.Features.Packing.Domain;
 using KydlCore.Common;
 using UnityEngine;

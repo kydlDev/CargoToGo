@@ -20,8 +20,6 @@ namespace CargoToGo.Testing;
 /// </summary>
 internal static class InGameTests
 {
-    private const string CoreGuid = "com.kydldev.KydlCore";
-
     /// Largest weight difference (kg) between a cargo and its materials that still counts as equal.
     private const float WeightTolerance = 0.01f;
 
@@ -49,16 +47,7 @@ internal static class InGameTests
     }
 
     /// KydlCore (hard dependency) is loaded: it owns the KY hub (F6) with this mod's Settings tab.
-    internal static string Startup_CoreLoaded()
-    {
-        bool loaded = Chainloader.PluginInfos.ContainsKey(CoreGuid);
-        ModLog.Verbose("InGameTests: Startup_CoreLoaded " + loaded);
-        return loaded
-            ? "PASS: " + CoreGuid + " is loaded"
-            : "FAIL: " +
-              CoreGuid +
-              " is not loaded (this mod requires it)";
-    }
+    internal static string Startup_CoreLoaded() => TestLabSupport.PluginLoaded("com.kydldev.KydlCore");
 
     /// All player-facing texts are registered (a missing key would show as the raw key in game).
     internal static string Startup_TextsRegistered()

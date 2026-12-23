@@ -1,6 +1,5 @@
 // PlaceState.cs - the piece and cargo of the build in progress with a cargo.
 
-using CargoToGo.Core;
 
 namespace CargoToGo.Features.Packing.Infrastructure;
 

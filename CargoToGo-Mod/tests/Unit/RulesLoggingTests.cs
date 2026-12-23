@@ -1,7 +1,6 @@
 // RulesLoggingTests.cs - checks that the stacking, source and admin-view rules write their debug lines.
 
 using System.Collections.Generic;
-using CargoToGo.Core;
 using CargoToGo.Features.AdminView.Domain;
 using CargoToGo.Features.Packing.Domain;
 

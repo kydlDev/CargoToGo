@@ -9,7 +9,6 @@ using AzuCraftyBoxes.Util;
 using AzuCraftyBoxes.Util.Functions;
 using BepInEx.Bootstrap;
 using CargoToGo.Configuration;
-using CargoToGo.Core;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;

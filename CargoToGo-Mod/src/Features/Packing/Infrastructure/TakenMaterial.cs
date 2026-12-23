@@ -1,6 +1,5 @@
 // TakenMaterial.cs - one material and the amount a pack really took from the sources.
 
-using CargoToGo.Core;
 
 namespace CargoToGo.Features.Packing.Infrastructure;
 

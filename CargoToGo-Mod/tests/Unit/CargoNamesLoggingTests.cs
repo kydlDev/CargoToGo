@@ -4,7 +4,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
-using CargoToGo.Core;
 using CargoToGo.Features.Packing.Domain;
 
 namespace CargoToGo.Tests.Unit;

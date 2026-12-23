@@ -1,6 +1,5 @@
 // Rules.cs - the game-side cargo rules: which inventory moves of a cargo are allowed.
 
-using CargoToGo.Core;
 using KydlCore.Common;
 
 namespace CargoToGo.Features.Packing.Infrastructure;

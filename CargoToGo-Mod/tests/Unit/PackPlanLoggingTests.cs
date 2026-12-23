@@ -1,7 +1,6 @@
 // PackPlanLoggingTests.cs - checks that PackPlan writes its debug lines when debug logging is on.
 
 using System.Collections.Generic;
-using CargoToGo.Core;
 using CargoToGo.Features.Packing.Domain;
 
 namespace CargoToGo.Tests.Unit;

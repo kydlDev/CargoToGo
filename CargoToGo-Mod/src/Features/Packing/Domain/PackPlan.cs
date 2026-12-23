@@ -1,7 +1,6 @@
 // PackPlan.cs - the game-free rules of a cargo: splitting a requirement over the sources.
 
 using System;
-using CargoToGo.Core;
 
 namespace CargoToGo.Features.Packing.Domain;
 

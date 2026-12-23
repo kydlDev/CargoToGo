@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using CargoToGo.Configuration;
-using CargoToGo.Core;
 using CargoToGo.Features.Packing.Domain;
 using HarmonyLib;
 using KydlCore.Common;

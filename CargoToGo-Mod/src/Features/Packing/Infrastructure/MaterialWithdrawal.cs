@@ -1,6 +1,5 @@
 // MaterialWithdrawal.cs - how much of one material a pack took from each kind of source.
 
-using CargoToGo.Core;
 
 namespace CargoToGo.Features.Packing.Infrastructure;
 

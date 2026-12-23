@@ -3,7 +3,6 @@
 using System.Collections.Generic;
 using System.Reflection;
 using CargoToGo.Configuration;
-using CargoToGo.Core;
 using HarmonyLib;
 using KydlCore.Common;
 using TMPro;

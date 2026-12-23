@@ -1,7 +1,6 @@
 // Gravestone.cs - the state and decisions behind the gravestone patches (cargos survive death).
 
 using System;
-using CargoToGo.Core;
 using CargoToGo.Features.Packing.Infrastructure;
 using KydlCore.Common;
 

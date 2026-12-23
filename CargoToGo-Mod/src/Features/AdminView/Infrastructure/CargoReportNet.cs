@@ -7,7 +7,6 @@ using CargoToGo.Features.AdminView.Domain;
 using CargoToGo.Features.Packing.Infrastructure;
 using KydlCore.Common;
 using UnityEngine;
-using CargoToGo.Core;
 
 namespace CargoToGo.Features.AdminView.Infrastructure;
 

@@ -1,7 +1,6 @@
 // CargoLookup.cs - finds cargo items, their prefabs and the pieces they stand for.
 
 using System.Collections.Generic;
-using CargoToGo.Core;
 using CargoToGo.Features.Packing.Domain;
 using KydlCore.Common;
 using UnityEngine;

@@ -2,7 +2,6 @@
 
 using System;
 using CargoToGo.Configuration;
-using CargoToGo.Core;
 using CargoToGo.Features.Packing.Infrastructure;
 using HarmonyLib;
 using KydlCore.Common;

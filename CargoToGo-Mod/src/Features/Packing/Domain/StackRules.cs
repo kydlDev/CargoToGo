@@ -1,7 +1,6 @@
 // StackRules.cs - the game-free rules of stacking cargos of the same piece in one slot.
 
 using System;
-using CargoToGo.Core;
 
 namespace CargoToGo.Features.Packing.Domain;
 

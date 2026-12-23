@@ -1,7 +1,6 @@
 // AdminViewFeature.cs - the admin-only "Player cargos" view as a feature of the FeatureRegistry, and its gate.
 
 using CargoToGo.Configuration;
-using CargoToGo.Core;
 using KydlCore.Common;
 using KydlCore.Core;
 

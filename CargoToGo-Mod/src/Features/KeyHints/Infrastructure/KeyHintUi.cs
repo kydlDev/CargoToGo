@@ -2,7 +2,6 @@
 
 using System;
 using CargoToGo.Configuration;
-using CargoToGo.Core;
 using KydlCore.Common;
 using TMPro;
 using UnityEngine;

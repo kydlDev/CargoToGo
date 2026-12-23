@@ -4,7 +4,6 @@ using System.Collections;
 using System.Globalization;
 using System.Reflection;
 using BepInEx.Configuration;
-using CargoToGo.Core;
 using CargoToGo.Features.Packing.Domain;
 using HarmonyLib;
 using KydlCore.Common;
@@ -18,9 +17,6 @@ namespace CargoToGo.Configuration;
 /// </summary>
 internal static class ModSettings
 {
-    /// One (section, key) pair of the params lists that Old / OldFloat read.
-    private const int PairStride = 2;
-
     /// Default radius (m) of the chest search around the player.
     private const float DefaultContainerRange = 20f;
 
@@ -63,101 +59,16 @@ internal static class ModSettings
 
     internal static bool Verbose => DebugLog != null && DebugLog.Value;
 
-    /// The orphaned lines of the config file (entries that are still in the file but no longer bound), or null when
-    /// this BepInEx build has no such member.
-    private static IDictionary Orphans(ConfigFile c)
-    {
-        // OrphanedEntries is not a public member of every BepInEx 5 build (ConfigTools.DropRemoved reaches it the same
-        // way)
-        PropertyInfo orphans = AccessTools.Property(typeof(ConfigFile), "OrphanedEntries");
-        IDictionary dict = orphans != null ? orphans.GetValue(c, null) as IDictionary : null;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.Orphans: member found {orphans != null}, orphaned lines {dict?.Count ?? 0}");
-        }
-
-        return dict;
-    }
-
-    /// The value the player had in an entry that moved (still in the file as an orphan before DropRemoved deletes it):
-    /// the first of the given (section, key, section, key, ...) pairs that holds a bool; true when there is none.
-    private static bool Old(ConfigFile c, params string[] sectionAndKey)
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.Old(c={c})");
-        }
-
-        IDictionary dict = Orphans(c);
-        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += PairStride)
-        {
-            var def = new ConfigDefinition(sectionAndKey[i], sectionAndKey[i + 1]);
-            bool b;
-            if (dict.Contains(def) && bool.TryParse((dict[def] as string ?? "").Trim(), out b))
-            {
-                bool old = b;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"ModSettings.Old: returns {old} (line 50)");
-                }
-
-                return old;
-            }
-        }
-
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.Old: returns true (line 54) - inputs (c={c})");
-        }
-
-        return true;
-    }
-
-    /// The number the player had in an entry that was renamed (still in the file as an orphan before DropRemoved
-    /// deletes it): the first of the given (section, key, section, key, ...) pairs that holds a number; the fallback
-    /// when there is none.
-    private static float OldFloat(ConfigFile c, float fallback, params string[] sectionAndKey)
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.OldFloat(c={c}, fallback={fallback})");
-        }
-
-        IDictionary dict = Orphans(c);
-        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += PairStride)
-        {
-            var def = new ConfigDefinition(sectionAndKey[i], sectionAndKey[i + 1]);
-            float f;
-            if (dict.Contains(def) && float.TryParse((dict[def] as string ?? "").Trim(), NumberStyles.Float,
-                    CultureInfo.InvariantCulture, out f))
-            {
-                float oldFloat = f;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"ModSettings.OldFloat: returns {oldFloat} (line 70)");
-                }
-
-                return oldFloat;
-            }
-        }
-
-        float oldFloatResult = fallback;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.OldFloat: returns {oldFloatResult} (line 74)");
-        }
-
-        return oldFloatResult;
-    }
-
     internal static void Bind(ConfigFile c)
     {
-        EnableMod = c.Bind("General", "Enable Mod", Old(c, "General", "Enable mod", "General", "EnableAll"),
+        EnableMod = c.Bind("General", "Enable Mod", KyMovedSettings.Old(c, true, "General", "Enable mod", "General",
+            "EnableAll"),
             ConfigOrder.First(
                 "Master switch. Off = CargoToGo does nothing new (no packing, repacking, key hints or tab); cargos " +
                 "you already carry stay safe and can still be unpacked."));
 
-        PullFromContainers = c.Bind("General", "Enable Containers", Old(c, "Containers", "Enable"),
+        PullFromContainers = c.Bind("General", "Enable Containers", KyMovedSettings.Old(c, true, "Containers",
+            "Enable"),
             "Allow packing materials from nearby chests.");
         ContainerRange = c.Bind("Containers", "Range", DefaultContainerRange,
             "Radius (m) around the player to search for chests when packing a cargo. 0 turns CargoToGo's own search " +
@@ -174,9 +85,9 @@ internal static class ModSettings
             new ConfigDescription("How many cargos of the same piece share one inventory slot (1 = no stacking). " +
                                   "Needs a game restart.", new AcceptableValueRange<int>(1, StackRules.MaxStackSize)));
 
-        PackInWorld = c.Bind("General", "Enable Pack In World", Old(c, "PackInWorld", "Enable"),
+        PackInWorld = c.Bind("General", "Enable Pack In World", KyMovedSettings.Old(c, true, "PackInWorld", "Enable"),
             "Ctrl+Alt + left click with a piece selected (in the world) packs a cargo instead of placing the piece.");
-        Repack = c.Bind("General", "Enable Repack", Old(c, "Repack", "Enable"),
+        Repack = c.Bind("General", "Enable Repack", KyMovedSettings.Old(c, true, "Repack", "Enable"),
             "ALT + destroy turns a piece that was built from a cargo back into a cargo.");
         PackPad = KyPadCombo.Bind(c, "General", "PackPad", "JoyLTrigger+JoyLBumper+JoyButtonX",
             "Held while you place or destroy: packs a piece into a cargo, unpacks a cargo (same as Ctrl + Alt)");
@@ -184,16 +95,16 @@ internal static class ModSettings
             "Held while you destroy a piece: it returns a cargo (same as Alt)");
         AltDestroyAnyPiece = c.Bind("Repack", "AnyPiece", false,
             "ALT + destroy returns a cargo even for pieces that were not built from a cargo.");
-        PackEffects = c.Bind("General", "Enable Effects", Old(c, "Effects", "Enable"),
+        PackEffects = c.Bind("General", "Enable Effects", KyMovedSettings.Old(c, true, "Effects", "Enable"),
             "Play build dust / sound / the piece's break effect when a cargo is packed.");
-        ShowKeyHints = c.Bind("General", "Enable Key Hints", Old(c, "KeyHints", "Enable"),
+        ShowKeyHints = c.Bind("General", "Enable Key Hints", KyMovedSettings.Old(c, true, "KeyHints", "Enable"),
             "Show the Pack cargo / Repack shortcuts in the build-mode key hint bar (keyboard only).");
-        ShowCargoTab = c.Bind("General", "Enable Cargo Tab", Old(c, "CargoTab", "Enable"),
+        ShowCargoTab = c.Bind("General", "Enable Cargo Tab", KyMovedSettings.Old(c, true, "CargoTab", "Enable"),
             "Add a 5th \"Cargos\" tab to the build menu that lists the pieces you currently hold a cargo for. Needs " +
             "a game restart.");
         // last in [General] (user 2026-11-17): bound after every switch, and the F1 order tag puts it at the bottom
         WeightMultiplier = c.Bind("General", "Weight multiplier",
-            OldFloat(c, 1f, "General", "Weight multiplier", "General", "WeightMultiplier"),
+            KyMovedSettings.Old(c, 1f, "General", "Weight multiplier", "General", "WeightMultiplier"),
             ConfigOrder.Last("Cargo weight = contents weight x this. Needs a game restart."));
 
         DebugLog = c.Bind("DebugLog", "Enable", false,

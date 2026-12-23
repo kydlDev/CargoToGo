@@ -3,7 +3,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using CargoToGo.Core;
 using CargoToGo.Features.Gravestone.Infrastructure;
 using CargoToGo.Features.Packing.Infrastructure;
 using HarmonyLib;

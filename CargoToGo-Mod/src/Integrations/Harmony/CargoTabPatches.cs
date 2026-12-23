@@ -1,7 +1,6 @@
 // CargoTabPatches.cs - Harmony patches that add the Cargos tab to the build menu.
 
 using System;
-using CargoToGo.Core;
 using CargoToGo.Features.CargoTab.Infrastructure;
 using HarmonyLib;
 using KydlCore.Common;

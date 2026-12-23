@@ -1,6 +1,5 @@
 // CargoSources.cs - the places a cargo can pull materials from (inventory, chests, AzuCraftyBoxes).
 
-using CargoToGo.Core;
 using KydlCore.Common;
 using UnityEngine;
 
