@@ -74,8 +74,8 @@ internal static class PackPlan
         if (RuleLog.IsOn())
         {
             RuleLog.Every("PackPlan.Covers:result", RuleLog.StatusSeconds,
-                $"PackPlan.Covers: returns {covered} - inputs (available={available}, wanted={wanted}, " +
-                $"nothing wanted {wanted <= 0}, no sources {available == null})");
+                $"PackPlan.Covers: returns {covered} - inputs (available={available}, wanted={wanted}, nothing " +
+                $"wanted {wanted <= 0}, no sources {available == null})");
         }
 
         return covered;

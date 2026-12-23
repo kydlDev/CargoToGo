@@ -252,8 +252,8 @@ internal static class AzuBridge
                 nv.ClaimOwnership();
             }
 
-            ModLog.Verbose($"AzuBridge.ClaimOwnership: chest at {c.GetPosition()} - inventory {inv != null}, " +
-                           $"chest found {cont != null}, ownership claimed {claimed}");
+            ModLog.Verbose($"AzuBridge.ClaimOwnership: chest at {c.GetPosition()} - inventory {inv != null}, chest " +
+                           $"found {cont != null}, ownership claimed {claimed}");
         }
         catch (Exception e)
         {

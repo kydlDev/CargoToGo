@@ -32,8 +32,8 @@ internal static class CargoSlots
         }
 
         bool room = StackRules.HasRoom(emptySlot, free);
-        ModLog.Verbose($"CargoSlots.HasRoomFor: returns {room} - cargo={cargoPrefab}, emptySlot={emptySlot}, " +
-                       $"free in matching stacks={free}");
+        ModLog.Verbose($"CargoSlots.HasRoomFor: returns {room} - cargo={cargoPrefab}, emptySlot={emptySlot}, free in " +
+                       $"matching stacks={free}");
         return room;
     }
 

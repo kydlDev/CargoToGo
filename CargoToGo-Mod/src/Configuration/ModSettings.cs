@@ -172,8 +172,8 @@ internal static class ModSettings
             "off (combine with UseAzuCraftyBoxes to rely only on AzuCraftyBoxes' range).");
         UseAzuCraftyBoxes = c.Bind("Containers", "UseAzuCraftyBoxes", true,
             "If AzuCraftyBoxes is installed, also pack from the containers it reaches: its own Container Range, " +
-            "chest toggles, item include/exclude rules, 'leave one', drawers and bags. Works even when Range is " +
-            "0. Needs Containers Enable.");
+            "chest toggles, item include/exclude rules, 'leave one', drawers and bags. Works even when Range is 0. " +
+            "Needs Containers Enable.");
         ContainersFirst = c.Bind("Containers", "ContainersFirst", true,
             "Take materials from chests before the player's inventory.");
         IncludeVehicles = c.Bind("Containers", "IncludeCartsAndShips", true,
@@ -187,10 +187,9 @@ internal static class ModSettings
         Repack = c.Bind("General", "Enable Repack", Old(c, "Repack", "Enable"),
             "ALT + destroy turns a piece that was built from a cargo back into a cargo.");
         PackPad = KyPadCombo.Bind(c, "General", "PackPad", "JoyLTrigger+JoyLBumper+JoyButtonX",
-            "Gamepad: hold LT + LB + X while you place / destroy, the same as holding Ctrl + Alt (pack a piece into " +
-            "a cargo, unpack a cargo).");
+            "Held while you place or destroy: packs a piece into a cargo, unpacks a cargo (same as Ctrl + Alt)");
         AltPad = KyPadCombo.Bind(c, "Repack", "AltPad", "JoyLTrigger+JoyLBumper+JoyButtonY",
-            "Gamepad: hold LT + LB + Y, the same as holding Alt (destroying a piece returns a cargo).");
+            "Held while you destroy a piece: it returns a cargo (same as Alt)");
         AltDestroyAnyPiece = c.Bind("Repack", "AnyPiece", false,
             "ALT + destroy returns a cargo even for pieces that were not built from a cargo.");
         PackEffects = c.Bind("General", "Enable Effects", Old(c, "Effects", "Enable"),

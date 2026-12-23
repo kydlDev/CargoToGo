@@ -215,8 +215,8 @@ internal static class CargoTabInstaller
         public override string ToString()
         {
             string text =
-                $"lists {(Lists != null ? Lists.Count : -1)}, buttons {(Buttons != null ? Buttons.Count : -1)}" +
-                $", container {Container != null}, handler {Handler != null}";
+                $"lists {(Lists != null ? Lists.Count : -1)}, buttons {(Buttons != null ? Buttons.Count : -1)}, " +
+                $"container {Container != null}, handler {Handler != null}";
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose("MenuParts.ToString: " + text);

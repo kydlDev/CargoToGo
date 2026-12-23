@@ -99,8 +99,8 @@ internal static class PackSources
         if (RuleLog.IsOn())
         {
             ModLog.Every("PackSources.CollectSources", RuleLog.StatusSeconds,
-                $"PackSources.CollectSources: returns {list.Count} sources - own chests={covered.Count}, " +
-                $"all chests={chests.Count}, containersFirst={containersFirst}, azu={AzuCompat.Active}");
+                $"PackSources.CollectSources: returns {list.Count} sources - own chests={covered.Count}, all " +
+                $"chests={chests.Count}, containersFirst={containersFirst}, azu={AzuCompat.Active}");
         }
 
         return list;

@@ -39,8 +39,7 @@ public class CargoToGoPlugin : BaseUnityPlugin
         ModLog.Info(ModName + " " + ModVersion + " starting. EnableMod=" + ModSettings.EnableMod.Value + " Range=" +
                     ModSettings.ContainerRange.Value + " PullFromContainers=" + ModSettings.PullFromContainers.Value +
                     " UseAzuCraftyBoxes=" + ModSettings.UseAzuCraftyBoxes.Value + " (AzuCraftyBoxes installed: " +
-                    AzuCompat.Installed + ")" +
-                    " ContainersFirst=" + ModSettings.ContainersFirst.Value + " PackInWorld=" +
+                    AzuCompat.Installed + ") ContainersFirst=" + ModSettings.ContainersFirst.Value + " PackInWorld=" +
                     ModSettings.PackInWorld.Value + " Repack=" + ModSettings.Repack.Value + " PackEffects=" +
                     ModSettings.PackEffects.Value + " ShowKeyHints=" + ModSettings.ShowKeyHints.Value +
                     " ShowCargoTab=" + ModSettings.ShowCargoTab.Value +

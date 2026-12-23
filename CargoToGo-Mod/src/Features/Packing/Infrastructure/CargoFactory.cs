@@ -113,8 +113,8 @@ internal static class CargoFactory
 
         // The cart crate is a world object, not an inventory item: in vanilla the base is the Stone item.
         scan.BasePrefab = crate != null ? crate : stone;
-        ModLog.Verbose($"CargoFactory.Scan: base={scan.BasePrefab}, items={scan.Existing.Count}, " +
-                       $"earlier cargos={scan.ExistingCargo.Count}, crate item found={crate != null}");
+        ModLog.Verbose($"CargoFactory.Scan: base={scan.BasePrefab}, items={scan.Existing.Count}, earlier " +
+                       $"cargos={scan.ExistingCargo.Count}, crate item found={crate != null}");
         return scan;
     }
 
@@ -233,8 +233,8 @@ internal static class CargoFactory
             upd.Invoke(db, null);
         }
 
-        ModLog.Info($"Registered {added} new cargo items in ObjectDB (cloned from '{baseName}'); " +
-                    $"{RestrictedCount} of them contain materials that can't pass through portals.");
+        ModLog.Info($"Registered {added} new cargo items in ObjectDB (cloned from '{baseName}'); {RestrictedCount} " +
+                    $"of them contain materials that can't pass through portals.");
     }
 
     private static bool Create(ObjectDB db, GameObject basePrefab, string cname, Piece piece)

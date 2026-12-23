@@ -118,8 +118,8 @@ internal sealed class CargoPieceList : IPieceList
 
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"CargoPieceList.AddHeldPieces: {resultOut.Count} of {pieceTable.m_pieces.Count} " +
-                           $"table piece(s) listed for {names.Count} cargo name(s)");
+            ModLog.Verbose($"CargoPieceList.AddHeldPieces: {resultOut.Count} of {pieceTable.m_pieces.Count} table " +
+                           $"piece(s) listed for {names.Count} cargo name(s)");
         }
     }
 }
@@ -163,8 +163,8 @@ internal static class CargoTab
 
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"CargoTab.CargoPieceNames: {list.Count} name(s) from {items.Count} item(s) " +
-                           $"(inventory {inv != null})");
+            ModLog.Verbose($"CargoTab.CargoPieceNames: {list.Count} name(s) from {items.Count} item(s) (inventory " +
+                           $"{inv != null})");
         }
 
         return list;
@@ -205,8 +205,8 @@ internal static class CargoTab
             if (RuleLog.IsOn())
             {
                 ModLog.Every("CargoTab.Tick:idle", RuleLog.StatusSeconds,
-                    $"CargoTab.Tick: nothing to poll (tab index {Index}, menu " +
-                    $"matches {InstalledOn == ui && ui != null})");
+                    $"CargoTab.Tick: nothing to poll (tab index {Index}, menu matches " +
+                    $"{InstalledOn == ui && ui != null})");
             }
 
             return;

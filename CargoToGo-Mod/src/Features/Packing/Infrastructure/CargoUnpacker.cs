@@ -68,8 +68,8 @@ internal static class CargoUnpacker
         }
 
         bool gone = p.GetInventory().CountItems(cargoName) == before - 1;
-        ModLog.Verbose($"CargoUnpacker.UnpackChecked: returns {gone} - piece={pieceName}, free={free}, " +
-                       $"cargos before={before}");
+        ModLog.Verbose($"CargoUnpacker.UnpackChecked: returns {gone} - piece={pieceName}, free={free}, cargos " +
+                       $"before={before}");
         return gone;
     }
 

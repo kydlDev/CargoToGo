@@ -32,8 +32,8 @@ internal static class Inv_Add1
         if (RuleLog.IsOn())
         {
             RuleLog.Every("Inv_Add1.Prefix:vetoed", RuleLog.StatusSeconds,
-                $"Inv_Add1.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's " +
-                $"inventory), original skipped");
+                $"Inv_Add1.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's inventory), " +
+                $"original skipped");
         }
 
         return false;
@@ -60,8 +60,8 @@ internal static class Inv_Add2
         if (RuleLog.IsOn())
         {
             RuleLog.Every("Inv_Add2.Prefix:vetoed", RuleLog.StatusSeconds,
-                $"Inv_Add2.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's " +
-                $"inventory), original skipped");
+                $"Inv_Add2.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's inventory), " +
+                $"original skipped");
         }
 
         return false;
@@ -89,8 +89,8 @@ internal static class Inv_Add3
         if (RuleLog.IsOn())
         {
             RuleLog.Every("Inv_Add3.Prefix:vetoed", RuleLog.StatusSeconds,
-                $"Inv_Add3.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's " +
-                $"inventory), original skipped");
+                $"Inv_Add3.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's inventory), " +
+                $"original skipped");
         }
 
         return false;
@@ -117,8 +117,8 @@ internal static class Inv_Move1
         if (RuleLog.IsOn())
         {
             RuleLog.Every("Inv_Move1.Prefix:vetoed", RuleLog.StatusSeconds,
-                $"Inv_Move1.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's " +
-                $"inventory), original skipped");
+                $"Inv_Move1.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's inventory), " +
+                $"original skipped");
         }
 
         return false;
@@ -147,8 +147,8 @@ internal static class Inv_Move2
         if (RuleLog.IsOn())
         {
             RuleLog.Every("Inv_Move2.Prefix:vetoed", RuleLog.StatusSeconds,
-                $"Inv_Move2.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's " +
-                $"inventory), original skipped");
+                $"Inv_Move2.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's inventory), " +
+                $"original skipped");
         }
 
         return false;
@@ -176,8 +176,8 @@ internal static class Grid_Drop
         if (RuleLog.IsOn())
         {
             RuleLog.Every("Grid_Drop.Prefix:vetoed", RuleLog.StatusSeconds,
-                $"Grid_Drop.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's " +
-                $"inventory), original skipped");
+                $"Grid_Drop.Prefix: item={item?.m_shared?.m_name} vetoed (a cargo stays in its owner's inventory), " +
+                $"original skipped");
         }
 
         return false;
