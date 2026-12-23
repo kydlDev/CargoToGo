@@ -23,11 +23,17 @@ internal static class LargeBaseTestHooks
 
     /// Puts `count` pieces of the prefab on the ground in front of the player. Expected outcome: "built N".
     [TestHook("CargoToGo.largeBuild")]
-    private static string Build(string prefab, int count) => Crowd.Build(prefab, count);
+    private static string Build(string prefab, int count)
+    {
+        return Crowd.Build(prefab, count);
+    }
 
     /// Takes every built piece away again. Expected outcome: "cleared N".
     [TestHook("CargoToGo.largeClear")]
-    private static string Clear() => Crowd.Clear();
+    private static string Clear()
+    {
+        return Crowd.Clear();
+    }
 
     /// The longest of `times` searches in milliseconds, each as in a new frame. Expected outcome: a small number.
     [TestHook("CargoToGo.largeSearchMs")]

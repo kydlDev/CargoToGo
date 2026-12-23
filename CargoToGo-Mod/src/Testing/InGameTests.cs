@@ -3,7 +3,6 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using BepInEx.Bootstrap;
 using CargoToGo.Configuration;
 using CargoToGo.Features.Packing.Domain;
 using CargoToGo.Features.Packing.Infrastructure;
@@ -47,7 +46,10 @@ internal static class InGameTests
     }
 
     /// KydlCore (hard dependency) is loaded: it owns the KY hub (F6) with this mod's Settings tab.
-    internal static string Startup_CoreLoaded() => TestLabSupport.PluginLoaded("com.kydldev.KydlCore");
+    internal static string Startup_CoreLoaded()
+    {
+        return TestLabSupport.PluginLoaded("com.kydldev.KydlCore");
+    }
 
     /// All player-facing texts are registered (a missing key would show as the raw key in game).
     internal static string Startup_TextsRegistered()

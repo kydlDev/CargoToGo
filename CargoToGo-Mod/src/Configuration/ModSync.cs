@@ -1,6 +1,5 @@
 // ModSync.cs - network compatibility and the server's say over the settings through KyNetwork.
 
-using BepInEx.Configuration;
 using CargoToGo.Bootstrap;
 using KydlCore.Common;
 using KydlCore.ServerSync;

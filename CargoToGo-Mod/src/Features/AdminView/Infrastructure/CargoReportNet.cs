@@ -168,7 +168,7 @@ internal static class CargoReportNet
                 {
                     ModLog.Every("CargoReportNet.Refused", RefusedLogEvery,
                         "Admin view: cargo request from " + NameOf(sender)
-                            + " refused (not the server, not an admin).");
+                                                          + " refused (not the server, not an admin).");
                 }
             }
 

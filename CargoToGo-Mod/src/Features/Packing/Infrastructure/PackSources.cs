@@ -18,8 +18,8 @@ namespace CargoToGo.Features.Packing.Infrastructure;
 /// </summary>
 internal static class PackSources
 {
-    private static readonly MethodInfo CheckAccess = AccessTools.Method(typeof(Container), "CheckAccess");
     private const float SearchSeconds = 0.5f;
+    private static readonly MethodInfo CheckAccess = AccessTools.Method(typeof(Container), "CheckAccess");
 
     private static readonly List<Container> InReach = new();
     private static readonly HashSet<Container> Seen = new();

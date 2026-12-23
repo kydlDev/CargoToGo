@@ -15,10 +15,6 @@ namespace CargoToGo.Tests.Unit;
 [TestFixture]
 public class CargoNamesLoggingTests
 {
-    private readonly List<string> _lines = new();
-    private Func<bool> _oldDebugOn;
-    private Action<string> _oldSink;
-
     [SetUp]
     public void Capture()
     {
@@ -38,6 +34,10 @@ public class CargoNamesLoggingTests
         RuleLog.Sink = _oldSink;
         RuleLog.DebugOn = _oldDebugOn;
     }
+
+    private readonly List<string> _lines = new();
+    private Func<bool> _oldDebugOn;
+    private Action<string> _oldSink;
 
     [Test]
     public void DebugOn_EveryMethodLogsItsResult()

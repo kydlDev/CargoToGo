@@ -1,11 +1,7 @@
 // ModSettings.cs - the player config of CargoToGo and its dev-only Tunable values.
 
-using System.Collections;
-using System.Globalization;
-using System.Reflection;
 using BepInEx.Configuration;
 using CargoToGo.Features.Packing.Domain;
-using HarmonyLib;
 using KydlCore.Common;
 
 namespace CargoToGo.Configuration;
@@ -62,13 +58,13 @@ internal static class ModSettings
     internal static void Bind(ConfigFile c)
     {
         EnableMod = c.Bind("General", "Enable Mod", KyMovedSettings.Old(c, true, "General", "Enable mod", "General",
-            "EnableAll"),
+                "EnableAll"),
             ConfigOrder.First(
                 "Master switch. Off = CargoToGo does nothing new (no packing, repacking, key hints or tab); cargos " +
                 "you already carry stay safe and can still be unpacked."));
 
         PullFromContainers = c.Bind("General", "Enable Containers", KyMovedSettings.Old(c, true, "Containers",
-            "Enable"),
+                "Enable"),
             "Allow packing materials from nearby chests.");
         ContainerRange = c.Bind("Containers", "Range", DefaultContainerRange,
             "Radius (m) around the player to search for chests when packing a cargo. 0 turns CargoToGo's own search " +
