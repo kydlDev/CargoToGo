@@ -1,7 +1,6 @@
 // Plugin.cs - the BepInEx entry point of CargoToGo (log, config, texts, features, Harmony).
 
 using System;
-using System.Reflection;
 using BepInEx;
 using CargoToGo.Configuration;
 using CargoToGo.Core;
@@ -10,6 +9,7 @@ using CargoToGo.Features.Packing.Infrastructure;
 using CargoToGo.Shared;
 using HarmonyLib;
 using KydlCore.Common;
+using KydlCore.Integrations.Harmony;
 
 namespace CargoToGo.Bootstrap;
 
@@ -46,33 +46,11 @@ public class CargoToGoPlugin : BaseUnityPlugin
                     " ShowCargoTab=" + ModSettings.ShowCargoTab.Value +
                     " AltDestroyAnyPiece=" + ModSettings.AltDestroyAnyPiece.Value + " WeightMultiplier=" +
                     ModSettings.WeightMultiplier.Value);
-        try
-        {
-            var harmony = new Harmony(ModGuid);
-            harmony.PatchAll();
-            int n = 0;
-            foreach (MethodBase m in harmony.GetPatchedMethods())
-            {
-                n++;
-            }
-
-            ModLog.Info("Harmony patched " + n + " methods.");
-        }
-        catch (Exception e)
-        {
-            ModLog.Error("Harmony patching failed, the mod will not work" + " | " + e);
-        }
+        KyPatches.ApplyAll(new Harmony(ModGuid), "the mod will not work");
 
         _installer = new ModInstaller(Config);
         bool installed = _installer.Install();
         KyConfigText.Register(Config); // after the last Bind: F6 / F1 texts come from English.json (1.3.0)
-        Config.SettingChanged += (s, e) =>
-        {
-            if (_installer != null)
-            {
-                _installer.Refresh();
-            }
-        };
         ModLog.Verbose("Plugin: Awake finished (architecture " + Architecture.Tag + ", features " +
                        (installed ? "started" : "had failures") + ")");
     }
