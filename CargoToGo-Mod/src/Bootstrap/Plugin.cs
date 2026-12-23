@@ -34,8 +34,8 @@ public class CargoToGoPlugin : BaseUnityPlugin
         int adminShared =
             KyNetwork.ShareAdminOnly(ModSync.Sync,
                 Config); // network check + server-decided settings (KydlCore KyNetwork)
-        RuleLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (PROJECT_RULES 8, KydlCore D-103)
-        RuleLog.DebugOn = () => ModSettings.Verbose;
+        // the pure code logs through ModLog (PROJECT_RULES 8)
+        RuleLog.Connect(ModLog.Verbose, () => ModSettings.Verbose);
 
         ModLog.Info(ModName + " " + ModVersion + " starting. EnableMod=" + ModSettings.EnableMod.Value + " Range=" +
                     ModSettings.ContainerRange.Value + " PullFromContainers=" + ModSettings.PullFromContainers.Value +
