@@ -3,6 +3,7 @@
   "description": "The hammer's build menu with the Cargos tab and the Pack cargo hints in the key hint bar, as pictures (user 2026-12-24: the agent looks at them). Runs by itself: lab-chain -Tests CargoToGo-Manual/build-menu-picture",
   "timeout": 180,
   "steps": [
+    {"do": "relog", "timeout": 60},
     {"do": "hook", "name": "CargoToGo.arena", "contains": "arena at"},
     {"do": "clearInventory"},
     {"do": "hook", "name": "CargoToGo.giveMaterials", "args": {"piece": "wood_floor"}, "contains": "gave"},
