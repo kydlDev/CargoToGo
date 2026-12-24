@@ -1,0 +1,39 @@
+{
+  "name": "cargo-tooltip",
+  "description": "User 2026-12-24: the tooltip of a cargo in the inventory, opened like a player does (the mouse rests on the slot): every material with its amount, how to unpack it, and the portal warning only when something inside may not go through",
+  "timeout": 90,
+  "steps": [
+    {"do": "hook", "name": "CargoToGo.arena", "contains": "arena at", "label": "start on the arena spot"},
+    {"do": "clearInventory"},
+    {"do": "hook", "name": "CargoToGo.giveMaterials", "args": {"piece": "wood_floor"}, "contains": "gave"},
+    {"do": "hook", "name": "CargoToGo.pack", "args": {"piece": "wood_floor"}, "expect": true},
+    {"do": "hook", "name": "CargoToGo.giveMaterials", "args": {"piece": "piece_chest"}, "contains": "gave"},
+    {"do": "hook", "name": "CargoToGo.pack", "args": {"piece": "piece_chest"}, "expect": true},
+    {"do": "pressKey", "button": "Inventory"},
+    {"do": "wait", "seconds": 1},
+    {"do": "uiHover", "icon": "CC_Cargo_wood_floor", "until": "Sealed materials", "wait": 2},
+    {"do": "check", "check": "screenText", "regex": "(?i)\\b2x Wood\\b", "label": "the wood floor holds its wood"},
+    {"do": "check", "check": "screenText", "contains": "Ctrl+Alt+Right-click", "label": "it says how to unpack"},
+    {"do": "check", "check": "screenText", "notContains": "can't pass through portals", "label": "wood may go through a portal: no warning"},
+    {"do": "check", "check": "screenText", "notContains": "$item_", "label": "no untranslated name is shown"},
+    {"do": "invoke", "method": "Kydl.GameProbe.ProbeApi.Screenshot", "label": "picture of the tooltip"},
+    {"do": "wait", "seconds": 1},
+    {"do": "uiRelease"},
+    {"do": "wait", "seconds": 0.5},
+    {"do": "uiHover", "icon": "CC_Cargo_piece_chest", "until": "Sealed materials", "wait": 2},
+    {"do": "check", "check": "screenText", "regex": "(?i)\\b10x Fine wood\\b", "label": "the chest holds its fine wood"},
+    {"do": "check", "check": "screenText", "regex": "(?i)\\b2x Iron\\b", "label": "and its iron"},
+    {"do": "check", "check": "screenText", "contains": "can't pass through portals", "label": "iron may not go through a portal: the warning"},
+    {"do": "check", "check": "screenText", "notContains": "$item_", "label": "no untranslated name is shown"},
+    {"do": "invoke", "method": "Kydl.GameProbe.ProbeApi.Screenshot", "label": "picture of the tooltip"},
+    {"do": "wait", "seconds": 1},
+    {"do": "uiRelease"},
+    {"do": "closeUi"},
+    {"do": "clearInventory"},
+    {"do": "console", "command": "killall"}
+  ],
+  "asserts": [
+    {"check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0"},
+    {"check": "noErrors", "source": "CargoToGo"}
+  ]
+}
