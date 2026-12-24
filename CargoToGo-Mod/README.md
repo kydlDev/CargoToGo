@@ -35,6 +35,8 @@ Press **F6** and pick CargoToGo, or edit `BepInEx/config/com.kydldev.CargoToGo.c
 | Enable Cargo Tab, Cargo stack size, Weight multiplier | true, 10, 1 | Need a game restart |
 | DebugLog / Enable | false | Detailed log lines for bug reports |
 
+The FAQ on the mod page explains every setting and answers the how-to and troubleshooting questions.
+
 ## Multiplayer
 Only you need it, together with KydlCore, on any server. If the server has it too, both need the same version. The Player cargos tab lists only players who have the mod.
 
